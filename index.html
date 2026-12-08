@@ -40,21 +40,21 @@ button{font:inherit;color:inherit}
 .zb{display:flex;gap:6px;margin-left:auto}
 .zb button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer}
 .zb button.wide{width:auto;padding:0 14px;font-size:15px}
-.note{font-size:13px;color:var(--mute);margin-top:10px}
+.note{font-size:14px;color:var(--mute);margin:12px 0 0;max-width:80ch}.note b{color:var(--ink);font-weight:600}
 </style>
 <header class="band top">
   <h1>Engineering Math Atlas</h1>
-  <p>Calc 1 through Calc 3, Engineering Analysis (EGN 3420), EE Science I: Electronic Materials (EEE 3394), Modeling &amp; Analysis (differential equations), Electrical Systems I, Material &amp; Energy Balances, Thermodynamics I, Transport Phenomena I, Physical Chemistry, Organic Chemistry I and II, Modern Physics, Intermediate Physics Lab, and Astrophysics Lab on one zoomable web, traced down to the algebra and trig underneath. Drag to pan, scroll or pinch to zoom, click a node to trace its connections.</p>
+  <p>Sixteen courses of engineering and science on one map. Every concept is wired to the math it is built on and to every place it shows up again: the same gradient runs through Calc 3, circuits, heat transfer, and semiconductors. Pick a course to light it up, click any topic to follow its lines.</p>
   <div class="tools">
     <input id="q" type="search" placeholder="Search a concept" aria-label="Search">
     <div class="courses" id="courses" role="group" aria-label="Highlight a course"></div>
     <div class="zb"><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button><button id="fit" class="wide">Fit</button></div>
   </div>
-  <p class="note">Calc 3 nodes carry Stewart, <i>Essential Calculus</i> 2e section numbers; EGN 3420 nodes carry the syllabus unit. Thermo nodes carry Elliott &amp; Lira 2e chapters, Modern Physics nodes carry Taylor, Zafiratos &amp; Dubson 2e chapters, and Transport follows the ECH 3266 outcomes (Hershey &amp; Brodkey). Material &amp; Energy Balances nodes carry Felder, Rousseau &amp; Bullard 4e sections, and Physical Chemistry nodes carry McQuarrie &amp; Simon chapters. Organic Chemistry nodes carry Klein 4e chapters, and Astrophysics Lab nodes carry the lab number. EEE 3394 nodes carry Kasap 4e chapters. Intermediate Physics Lab follows the lab handouts, with uncertainty nodes keyed to Taylor’s <i>Error Analysis</i>. Modeling &amp; Analysis nodes carry the learning module (LM) from Smith, Campbell &amp; Toomey 3e. Electrical Systems I follows standard course content, not a specific syllabus.</p>
+  <p class="note" id="src" hidden></p>
 </header>
 
 <style>
-.wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;max-width:1500px;margin:0 auto;border:1px solid var(--line);border-radius:16px;overflow:hidden;height:min(82vh,900px)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;width:100%;margin:0;border-block:1px solid var(--line);overflow:hidden;height:calc(100vh - 24px);min-height:520px}
 #map{position:relative;background:var(--ground);touch-action:none;cursor:grab;overflow:hidden}
 #map.drag{cursor:grabbing}
 #map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -84,7 +84,7 @@ button{font:inherit;color:inherit}
 .legend{display:grid;gap:7px;margin-top:12px}
 .legend div{display:flex;gap:10px;align-items:baseline}
 .legend b{width:11px;height:11px;border-radius:50%;flex:none;background:var(--cc);transform:translateY(1px)}
-@media(max-width:900px){.wrap{grid-template-columns:1fr;grid-template-rows:62vh auto;height:auto;margin:0 max(4vw,16px)}#panel{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;grid-template-rows:70vh auto;height:auto}#panel{border-left:0;border-top:1px solid var(--line)}}
 </style>
 <div class="wrap">
   <div id="map" tabindex="0" aria-label="Concept map. Use plus, minus and arrow keys to navigate."><svg id="svg"><g id="world"><g id="hulls"></g><g id="edges"></g><g id="elabs"></g><g id="nodes"></g></g></svg></div>
@@ -126,6 +126,7 @@ button{font:inherit;color:inherit}
 {
 const CL={alg:'Algebra & precalculus',trig:'Trigonometry',c1:'Calc 1 foundations',tech:'Integration techniques',app:'Applications of integration',seq:'Sequences & series',pp:'Parametric & polar',vg:'Vectors & space geometry',pd:'Partial derivatives',c3:'Multiple integrals & vector calculus',ea:'Complex numbers & linear algebra',de:'Differential equations & system modeling',es:'Electrical Systems I',em:'Electromagnetics',phy:'Mechanics',adv:'Beyond the core sequence',meb:'Material & energy balances',thm:'Thermodynamics I',trn:'Transport phenomena I',dat:'Measurement & data analysis',mph:'Modern physics',pch:'Physical chemistry',ast:'Astrophysics lab',org:'Organic chemistry',ipl:'Intermediate physics lab',eem:'Electronic materials'};
 const CO={all:'All',c1:'Calc 1',c2:'Calc 2',c3:'Calc 3',fin:'Calc 3 final',ea:'EGN 3420',de:'Modeling & Analysis',es:'Electrical Systems I',meb:'Mat. & Energy Bal.',thm:'Thermo I',trn:'Transport I',mph:'Modern Physics',pch:'Physical Chem',ast:'Astrophysics Lab',oc1:'Organic Chem I',oc2:'Organic Chem II',ipl:'Intermediate Physics Lab',eem:'EE Science I (EEE 3394)'};
+const SRC={c1:'Prerequisite review; follows standard Calc 1 content.',c2:'Follows standard Calc 2 content (integration techniques, series, parametric and polar).',c3:'Labels are section numbers in Stewart, <i>Essential Calculus</i>, 2e (ch. 10–13).',fin:'Calc 3 final: §13.2 line integrals, §13.3 conservative vector fields, §13.4 Green’s theorem.',ea:'Labels are EGN 3420 syllabus units: 1 complex numbers, 2 matrices and linear systems, 3 vectors, coordinates and vector spaces, 4 linear transformations, eigenvalues and vector calculus.',de:'Labels are learning modules LM 1–8 from Smith, Campbell &amp; Toomey, <i>A First Course in Differential Equations, Modeling, and Simulation</i>, 3e.',es:'Follows standard Electrical Systems I content; not keyed to a specific syllabus.',meb:'Labels are sections of Felder, Rousseau &amp; Bullard, <i>Elementary Principles of Chemical Processes</i>, 4e.',thm:'Labels are chapters of Elliott &amp; Lira, <i>Introductory Chemical Engineering Thermodynamics</i>, 2e.',trn:'Follows the ECH 3266 learning outcomes; text is Hershey &amp; Brodkey, <i>Transport Phenomena: A Unified Approach</i>.',mph:'Labels are chapters of Taylor, Zafiratos &amp; Dubson, <i>Modern Physics</i>, 2e.',pch:'Labels are chapters of McQuarrie &amp; Simon, <i>Physical Chemistry: A Molecular Approach</i>.',ast:'Labels are lab numbers (Labs 01–10); no required text.',oc1:'Labels are chapters of Klein, <i>Organic Chemistry</i>, 4e.',oc2:'Labels are chapters of Klein, <i>Organic Chemistry</i>, 4e.',ipl:'Follows the lab handouts; uncertainty nodes are keyed to Taylor, <i>An Introduction to Error Analysis</i>.',eem:'Labels are chapters of Kasap, <i>Principles of Electronic Materials and Devices</i>, 4e.'};
 const R=String.raw;
 const N=[
 // Algebra
@@ -528,7 +529,7 @@ $('q').addEventListener('keydown',ev=>{if(ev.key==='Enter'){const m=N.find(n=>n.
 
 $('courses').innerHTML=Object.keys(CO).map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c==='all'}">${CO[c]}</button>`).join('');
 $('courses').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;course=b.dataset.c;
- document.querySelectorAll('#courses .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));sel=null;panelHome();paint();
+ document.querySelectorAll('#courses .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));{const el=$('src');el.hidden=!SRC[course];el.innerHTML=SRC[course]?`<b>${CO[course]}:</b> ${SRC[course]}`:''}sel=null;panelHome();paint();
  if(course!=='all'){const ms=N.filter(inCourse),r=map.getBoundingClientRect(),x0=Math.min(...ms.map(n=>n.x-n.w/2))-70,x1=Math.max(...ms.map(n=>n.x+n.w/2))+20,y0=Math.min(...ms.map(n=>n.y))-80,y1=Math.max(...ms.map(n=>n.y))+60;
   k=Math.min(1.1,Math.min(r.width/(x1-x0+80),r.height/(y1-y0)));tx=r.width/2-(x0+x1)/2*k;ty=r.height/2-(y0+y1)/2*k;apply()}else fit()});
 
