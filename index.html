@@ -15,7 +15,7 @@
    LAYOUT: short title, course filter, map + panel, then checklists and a cue table. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1014);--ground:light-dark(#f5f6f8,#14171d);--card:light-dark(#ffffff,#1a1e26);--ink:light-dark(#14171f,#e9ecf2);--mute:light-dark(#5b6170,#9aa1b2);--line:light-dark(#c9ced8,#353b48);
 --alg:light-dark(#2563eb,#7aa7ff);--trig:light-dark(#d6336c,#ff7aa8);--c1:light-dark(#e8590c,#ff9f5a);--tech:light-dark(#0f8b8d,#4fd1c5);--app:light-dark(#7048e8,#a78bfa);--seq:light-dark(#5c940d,#a9e34b);--pp:light-dark(#1098ad,#66d9e8);
---vg:light-dark(#b07a00,#f2c14e);--pd:light-dark(#862e9c,#da77f2);--c3:light-dark(#8d5524,#e0a96d);--ea:light-dark(#2b8a3e,#69db7c);--de:light-dark(#364fc7,#91a7ff);--es:light-dark(#e67700,#ffc078);--em:light-dark(#9c36b5,#e599f7);--phy:light-dark(#c92a2a,#ff8787);--adv:light-dark(#495057,#b6bdc7);--meb:light-dark(#0c8599,#66d9e8);--thm:light-dark(#d9480f,#ffa94d);--trn:light-dark(#1971c2,#74c0fc);--ast:light-dark(#a61e4d,#faa2c1);--dat:light-dark(#495057,#ced4da);--org:light-dark(#9c6644,#e6b17e);--ipl:light-dark(#0b7285,#3bc9db);--eem:light-dark(#5c940d,#c0eb75);--mph:light-dark(#5f3dc4,#b197fc);--pch:light-dark(#087f5b,#63e6be)}
+--vg:light-dark(#b07a00,#f2c14e);--pd:light-dark(#862e9c,#da77f2);--c3:light-dark(#8d5524,#e0a96d);--ea:light-dark(#2b8a3e,#69db7c);--de:light-dark(#364fc7,#91a7ff);--es:light-dark(#e67700,#ffc078);--em:light-dark(#9c36b5,#e599f7);--phy:light-dark(#c92a2a,#ff8787);--adv:light-dark(#495057,#b6bdc7);--manila:light-dark(#efdcab,#cdb174);--manila2:light-dark(#dcc189,#a38955);--manink:#3d2e12;--meb:light-dark(#0c8599,#66d9e8);--thm:light-dark(#d9480f,#ffa94d);--trn:light-dark(#1971c2,#74c0fc);--ast:light-dark(#a61e4d,#faa2c1);--dat:light-dark(#495057,#ced4da);--org:light-dark(#9c6644,#e6b17e);--ipl:light-dark(#0b7285,#3bc9db);--eem:light-dark(#5c940d,#c0eb75);--mph:light-dark(#5f3dc4,#b197fc);--pch:light-dark(#087f5b,#63e6be)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -35,9 +35,6 @@ button{font:inherit;color:inherit}
 .top p{color:var(--mute);margin:8px 0 0;max-width:72ch}
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
 .tools input{font:16px Inter,sans-serif;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:min(280px,100%)}
-.courses{display:flex;flex-wrap:wrap;gap:6px}
-.chip{height:36px;padding:0 11px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);font-size:13.5px;cursor:pointer;white-space:nowrap}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .zb{display:flex;gap:6px;margin-left:auto}
 .zb button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer}
 .zb button.wide{width:auto;padding:0 14px;font-size:15px}
@@ -49,30 +46,46 @@ button{font:inherit;color:inherit}
   <p>Sixteen courses of engineering and science on one map. Every concept is wired to the math it is built on and to every place it shows up again: the same gradient runs through Calc 3, circuits, heat transfer, and semiconductors. Pick a course to light it up, click any topic to follow its lines.</p>
   <div class="tools">
     <input id="q" type="search" placeholder="Search a concept" aria-label="Search">
-    <div class="courses" id="courses" role="group" aria-label="Highlight a course"></div>
-    <div class="zb"><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button><button id="fit" class="wide">Fit</button></div>
+    <div class="zb"><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button><button id="fit" class="wide">Fit</button><button id="m3" class="wide" aria-pressed="false" title="Switch between flat and 3D map">3D</button></div>
   </div>
   <p class="note" id="src" hidden></p>
 </header>
 
 <style>
-.wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;width:calc(100% - 48px);margin:0 auto;border:1px solid var(--line);border-radius:14px;overflow:hidden;height:calc(100vh - 140px);min-height:480px}
+.tabs{display:flex;align-items:flex-end;gap:6px;width:calc(100% - 48px);margin:6px auto 0}
+.courses{display:flex;align-items:flex-end;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;flex:1;min-width:0;padding:8px 14px 0 6px;scroll-padding-inline:24px;overscroll-behavior-x:contain}
+.courses::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;position:relative;z-index:1;height:38px;padding:0 26px;margin-right:-10px;border:0;background:none;color:var(--manink);font:500 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.chip::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--manila2);border:1px solid rgba(61,46,18,.3);border-bottom:0;border-radius:11px 11px 0 0;transform:perspective(28px) rotateX(3.2deg);transform-origin:bottom;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.chip:hover::before{background:color-mix(in srgb,var(--manila2) 55%,var(--manila))}
+.chip[aria-pressed=true]{z-index:4;height:43px;font-weight:600}
+.chip[aria-pressed=true]::before{background:var(--manila);box-shadow:0 -3px 8px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.5)}
+.chip:focus-visible{outline:2px solid var(--manink);outline-offset:-6px}
+.tabnav{flex:none;width:36px;height:36px;margin-bottom:4px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;line-height:1;cursor:pointer}
+.band2{position:relative;z-index:2;width:calc(100% - 48px);height:12px;margin:0 auto;background:var(--manila);border-radius:0 10px 0 0;box-shadow:0 1px 0 rgba(61,46,18,.3)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;width:calc(100% - 48px);margin:0 auto;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;overflow:hidden;height:calc(100vh - 140px);min-height:480px}
 #map{position:relative;background:var(--ground);touch-action:none;cursor:grab;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #map.drag{cursor:grabbing}
 #map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 #map *,#map svg text{user-select:none;-webkit-user-select:none}
+#map canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hint3{display:none;position:absolute;left:14px;bottom:10px;margin:0;font-size:13px;color:var(--mute);background:color-mix(in srgb,var(--bg) 80%,transparent);padding:4px 10px;border-radius:8px;pointer-events:none}
+#map.is3d .hint3{display:block}
+#m3[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .node{cursor:pointer}
 .node rect{fill:var(--card);stroke:var(--nc);stroke-width:2}
 .node text{font:500 15px Inter,sans-serif;fill:var(--ink);pointer-events:none}
 .node:hover rect{stroke-width:3.5}
 .node.sel rect{fill:var(--nc)}.node.sel text{fill:var(--bg);font-weight:600}
 .node.match rect{stroke-width:4}
-.edge{fill:none;stroke:var(--line);stroke-width:1.6}
-.edge.hot{stroke:var(--ink);stroke-width:2.6}
+.edge{fill:none;stroke:var(--ink);stroke-opacity:.22;stroke-width:1;vector-effect:non-scaling-stroke}
+.edge.hot{stroke:var(--ink);stroke-opacity:.9;stroke-width:2}
 .elab{font:500 13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--ground);stroke-width:5px;display:none;pointer-events:none}
 .elab.hot{display:block}
 .dim{opacity:.12}
-.htitle{font-family:"Space Grotesk",sans-serif;font-weight:700;pointer-events:none}
+.htitle{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:96px;pointer-events:none;paint-order:stroke;stroke:var(--ground);stroke-width:6px}
+.web{fill:none;stroke:var(--ink);stroke-opacity:.09;stroke-width:1;vector-effect:non-scaling-stroke}.web.strong{stroke-opacity:.2;stroke-width:1.4}
+.webbg{opacity:.55;pointer-events:none}:root[data-theme=dark] .webbg{opacity:.45}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .webbg{opacity:.45}}
 #panel{border-left:1px solid var(--line);background:var(--bg);overflow-y:auto;padding:22px}
 #panel .tag{font-size:13px;font-weight:600;margin:0 0 6px}
 #panel h2{font-size:26px;margin-bottom:10px}
@@ -84,13 +97,17 @@ button{font:inherit;color:inherit}
 .links{display:flex;flex-wrap:wrap;gap:6px}
 .links button{border:1.5px solid var(--cc);background:none;border-radius:8px;padding:6px 10px;font-size:14px;cursor:pointer;min-height:36px;text-align:left}
 .links small{color:var(--mute);display:block;font-size:13px}
+#panel h3 .cnt{font:500 13px Inter,sans-serif;color:var(--mute);margin-left:4px}
+.tree h4.dir{font:600 15px Inter,sans-serif;margin:16px 0 4px;color:var(--mute)}
 .legend{display:grid;gap:7px;margin-top:12px}
 .legend div{display:flex;gap:10px;align-items:baseline}
 .legend b{width:11px;height:11px;border-radius:50%;flex:none;background:var(--cc);transform:translateY(1px)}
-@media(max-width:900px){.wrap{grid-template-columns:1fr;grid-template-rows:62vh auto;height:auto;width:calc(100% - 24px)}#panel{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:900px){.tabs,.band2{width:calc(100% - 24px)}.tabnav{display:none}.wrap{grid-template-columns:1fr;grid-template-rows:62vh auto;height:auto;width:calc(100% - 24px)}#panel{border-left:0;border-top:1px solid var(--line)}}
 </style>
+<nav class="tabs" aria-label="Courses"><button class="tabnav" id="tprev" aria-label="Scroll courses left">‹</button><div class="courses" id="courses" role="group" aria-label="Highlight a course"></div><button class="tabnav" id="tnext" aria-label="Scroll courses right">›</button></nav>
+<div class="band2"></div>
 <div class="wrap">
-  <div id="map" tabindex="0" aria-label="Concept map. Use plus, minus and arrow keys to navigate."><svg id="svg"><g id="world"><g id="hulls"></g><g id="edges"></g><g id="elabs"></g><g id="nodes"></g></g></svg></div>
+  <div id="map" tabindex="0" aria-label="Concept map. Use plus, minus and arrow keys to navigate."><canvas id="c3" hidden></canvas><p class="hint3">Drag to rotate · Shift-drag to pan · Scroll to zoom · Click a topic</p><svg id="svg"><g id="world"><g id="hulls"></g><g id="edges"></g><g id="elabs"></g><g id="nodes"></g></g></svg></div>
   <aside id="panel" aria-live="polite"></aside>
 </div>
 
@@ -129,7 +146,7 @@ button{font:inherit;color:inherit}
 {
 const CL={alg:'Algebra & precalculus',trig:'Trigonometry',c1:'Calc 1 foundations',tech:'Integration techniques',app:'Applications of integration',seq:'Sequences & series',pp:'Parametric & polar',vg:'Vectors & space geometry',pd:'Partial derivatives',c3:'Multiple integrals & vector calculus',ea:'Complex numbers & linear algebra',de:'Differential equations & system modeling',es:'Electrical Systems I',em:'Electromagnetics',phy:'Mechanics',adv:'Beyond the core sequence',meb:'Material & energy balances',thm:'Thermodynamics I',trn:'Transport phenomena I',dat:'Measurement & data analysis',mph:'Modern physics',pch:'Physical chemistry',ast:'Astrophysics lab',org:'Organic chemistry',ipl:'Intermediate physics lab',eem:'Electronic materials'};
 const CO={all:'All',c1:'Calc 1',c2:'Calc 2',c3:'Calc 3',fin:'Calc 3 final',ea:'EGN 3420',de:'Modeling & Analysis',es:'Electrical Systems I',meb:'Mat. & Energy Bal.',thm:'Thermo I',trn:'Transport I',mph:'Modern Physics',pch:'Physical Chem',ast:'Astrophysics Lab',oc1:'Organic Chem I',oc2:'Organic Chem II',ipl:'Intermediate Physics Lab',eem:'EE Science I (EEE 3394)'};
-const SRC={c1:'Prerequisite review; follows standard Calc 1 content.',c2:'Follows standard Calc 2 content (integration techniques, series, parametric and polar).',c3:'Labels are section numbers in Stewart, <i>Essential Calculus</i>, 2e (ch. 10–13).',fin:'Calc 3 final: §13.2 line integrals, §13.3 conservative vector fields, §13.4 Green’s theorem.',ea:'Labels are EGN 3420 syllabus units: 1 complex numbers, 2 matrices and linear systems, 3 vectors, coordinates and vector spaces, 4 linear transformations, eigenvalues and vector calculus.',de:'Labels are learning modules LM 1–8 from Smith, Campbell &amp; Toomey, <i>A First Course in Differential Equations, Modeling, and Simulation</i>, 3e.',es:'Follows standard Electrical Systems I content; not keyed to a specific syllabus.',meb:'Labels are sections of Felder, Rousseau &amp; Bullard, <i>Elementary Principles of Chemical Processes</i>, 4e.',thm:'Labels are chapters of Elliott &amp; Lira, <i>Introductory Chemical Engineering Thermodynamics</i>, 2e.',trn:'Follows the ECH 3266 learning outcomes; text is Hershey &amp; Brodkey, <i>Transport Phenomena: A Unified Approach</i>.',mph:'Labels are chapters of Taylor, Zafiratos &amp; Dubson, <i>Modern Physics</i>, 2e.',pch:'Labels are chapters of McQuarrie &amp; Simon, <i>Physical Chemistry: A Molecular Approach</i>.',ast:'Labels are lab numbers (Labs 01–10); no required text.',oc1:'Labels are chapters of Klein, <i>Organic Chemistry</i>, 4e.',oc2:'Labels are chapters of Klein, <i>Organic Chemistry</i>, 4e.',ipl:'Follows the lab handouts; uncertainty nodes are keyed to Taylor, <i>An Introduction to Error Analysis</i>.',eem:'Labels are chapters of Kasap, <i>Principles of Electronic Materials and Devices</i>, 4e.'};
+const SRC={c1:'Prerequisite review; follows standard Calc 1 content.',c2:'Follows standard Calc 2 content (integration techniques, series, parametric and polar).',c3:'Labels are section numbers in Stewart, <i>Essential Calculus</i>, 2e (ch. 10–13).',fin:'Covers §13.2 line integrals, §13.3 conservative vector fields, §13.4 Green’s theorem.',ea:'Labels are EGN 3420 syllabus units: 1 complex numbers, 2 matrices and linear systems, 3 vectors, coordinates and vector spaces, 4 linear transformations, eigenvalues and vector calculus.',de:'Labels are learning modules LM 1–8 from Smith, Campbell &amp; Toomey, <i>A First Course in Differential Equations, Modeling, and Simulation</i>, 3e.',es:'Follows standard Electrical Systems I content; not keyed to a specific syllabus.',meb:'Labels are sections of Felder, Rousseau &amp; Bullard, <i>Elementary Principles of Chemical Processes</i>, 4e.',thm:'Labels are chapters of Elliott &amp; Lira, <i>Introductory Chemical Engineering Thermodynamics</i>, 2e.',trn:'Follows the ECH 3266 learning outcomes; text is Hershey &amp; Brodkey, <i>Transport Phenomena: A Unified Approach</i>.',mph:'Labels are chapters of Taylor, Zafiratos &amp; Dubson, <i>Modern Physics</i>, 2e.',pch:'Labels are chapters of McQuarrie &amp; Simon, <i>Physical Chemistry: A Molecular Approach</i>.',ast:'Labels are lab numbers (Labs 01–10); no required text.',oc1:'Labels are chapters of Klein, <i>Organic Chemistry</i>, 4e.',oc2:'Labels are chapters of Klein, <i>Organic Chemistry</i>, 4e.',ipl:'Follows the lab handouts; uncertainty nodes are keyed to Taylor, <i>An Introduction to Error Analysis</i>.',eem:'Labels are chapters of Kasap, <i>Principles of Electronic Materials and Devices</i>, 4e.'};
 const R=String.raw;
 const N=[
 // Algebra
@@ -461,31 +478,66 @@ const E=[
 ['eas','arom',''],['eas','mech',''],['carbonyl','chemeq','hydrate equilibrium'],['carbonyl','acidderiv',''],['acidderiv','acidbase',''],['enol','carbonyl',''],['enol','chemeq','keto-enol K'],['enol','mech','kinetic vs thermodynamic']];
 
 // layout: rows of [group, columns]
-const LAY=[[['alg',1],['trig',1],['c1',1],['tech',2],['app',1],['seq',2],['pp',1]],[['vg',2],['pd',2],['c3',3],['ea',3]],[['de',3],['es',3],['em',2],['phy',1],['adv',1]],[['meb',2],['thm',3],['trn',2],['mph',3],['ipl',3]],[['pch',3],['ast',3],['dat',1],['org',3],['eem',3]]];
-const CW=380,RH=96,PAD=26,HEAD=72,GX=90,GY=130,ns='http://www.w3.org/2000/svg';
-const byId={};N.forEach(n=>{n.ox=0;n.oy=0;n.h=42;n.w=Math.min(CW-22,n.l.length*7.9+34);n.nb=[];n.ks=(n.k||'').split(' ').filter(Boolean);byId[n.id]=n});
-const box={};let W=0,y0=0;
-for(const row of LAY){let x0=0,rh=0;for(const [g,cols] of row){const ms=N.filter(n=>n.g===g),rows=Math.ceil(ms.length/cols);
- ms.forEach((n,i)=>{n.x=x0+PAD+(i%cols)*CW+CW/2;n.y=y0+HEAD+Math.floor(i/cols)*RH+RH/2-12});
- const w=cols*CW+2*PAD,h=HEAD+rows*RH+PAD-24;box[g]=[x0,y0,w,h];x0+=w+GX;rh=Math.max(rh,h)}
- W=Math.max(W,x0-GX);y0+=rh+GY}
-const H=y0-GY;
+const ns='http://www.w3.org/2000/svg';
+// group order around the web: neighbors are related, so colors blend sensibly
+const GO=['alg','trig','c1','tech','app','seq','pp','vg','pd','c3','em','eem','es','de','phy','ast','ipl','dat','mph','pch','thm','meb','trn','org','ea','adv'];
+const RANK={alg:0,trig:0,c1:1,tech:2,seq:2,pp:2,app:3,vg:3,pd:3,ea:3,c3:4,de:4,dat:4,es:5,em:5,phy:5,meb:5,adv:6,thm:6,trn:6,pch:6,mph:6,eem:7,org:7,ast:7,ipl:7};
+const gi={};GO.forEach((g,i)=>gi[g]=i);
+const byId={};N.forEach(n=>{n.ox=0;n.oy=0;n.h=42;n.w=Math.min(360,n.l.length*7.9+34);n.nb=[];n.ks=(n.k||'').split(' ').filter(Boolean);byId[n.id]=n});
 const bad=E.filter(e=>!byId[e[0]]||!byId[e[1]]);if(bad.length)console.error('bad edges',bad);
 const EE=E.filter(e=>byId[e[0]]&&byId[e[1]]);
 EE.forEach((e,i)=>{byId[e[0]].nb.push([e[1],e[2],i]);byId[e[1]].nb.push([e[0],e[2],i])});
+// ---- spider-web layout: most-connected topics at the center ----
+const TAU=Math.PI*2,SEC={};{let acc=0;GO.forEach(g=>{const c=N.filter(n=>n.g===g).length;SEC[g]=[acc/N.length*TAU,(acc+c)/N.length*TAU];acc+=c})}
+const order=[...N].sort((a,b)=>b.nb.length-a.nb.length||gi[a.g]-gi[b.g]);
+const RINGS=[];{let i=1,r=230;RINGS.push({r:0,ns:[order[0]]});
+ while(i<order.length){const cap=TAU*r*.5;let used=0;const ns=[];while(i<order.length&&(used+order[i].w+40<=cap||!ns.length)){used+=order[i].w+40;ns.push(order[i++])}RINGS.push({r,ns});r+=165}}
+RINGS.forEach(R=>{R.ns.forEach(n=>{n.rt=R.r;n.dg=n.nb.length});if(!R.r){R.ns[0].x=0;R.ns[0].y=0;R.ns[0].th=0;return}
+ const byG={};R.ns.forEach(n=>(byG[n.g]=byG[n.g]||[]).push(n));
+ for(const g in byG){const [s0,s1]=SEC[g],L=byG[g];L.forEach((n,j)=>n.th=s0+(s1-s0)*(j+.5)/L.length)}
+ const L=[...R.ns].sort((a,b)=>a.th-b.th),m=L.length;
+ for(let it=0;it<200&&m>1;it++)for(let j=0;j<m;j++){const A=L[j],B=L[(j+1)%m];let d=B.th-A.th;if(j===m-1)d+=TAU;const need=((A.w+B.w)/2+36)/R.r*.62;if(d<need){const s=(need-d)/2;A.th-=s;B.th+=s}}
+ L.forEach(n=>{n.x=Math.cos(n.th)*R.r;n.y=Math.sin(n.th)*R.r})});
+N.forEach(n=>{n.tx0=n.x;n.ty0=n.y});
+for(let it=0;it<220;it++){
+ for(let a=0;a<N.length;a++){const A=N[a];for(let b=a+1;b<N.length;b++){const B=N[b];
+  const ox=(A.w+B.w)/2+18-Math.abs(A.x-B.x);if(ox<=0)continue;const oy=(A.h+B.h)/2+16-Math.abs(A.y-B.y);if(oy<=0)continue;
+  const pa=A===order[0]?0:B===order[0]?1:.5,pb=1-pa;
+  if(ox<oy){const s=(A.x<B.x?-1:1)*ox;A.x+=s*pa;B.x-=s*pb}else{const s=(A.y<B.y?-1:1)*oy;A.y+=s*pa;B.y-=s*pb}}}
+ N.forEach(n=>{if(n===order[0])return;n.x+=(n.tx0-n.x)*.04;n.y+=(n.ty0-n.y)*.04})}
+const RMAX=Math.max(...N.map(n=>Math.hypot(n.x,n.y)+n.w/2))+60;
+let X0=-RMAX-200,Y0=-RMAX-120,W=2*RMAX+400,H=2*RMAX+240;
 const $=s=>document.getElementById(s),mk=(t,a)=>{const el=document.createElementNS(ns,t);for(const k in a)el.setAttribute(k,a[k]);return el};
 const cv=g=>`var(--${g})`;
-
+// ---- web background: color gradient, threads, family labels ----
+const probe=document.createElement('span');probe.style.display='none';document.body.append(probe);
+const rgb=c=>{probe.style.color=c;return getComputedStyle(probe).color};
+const bgImg=mk('image',{x:-RMAX,y:-RMAX,width:2*RMAX,height:2*RMAX,class:'webbg',preserveAspectRatio:'none'});$('hulls').append(bgImg);
+function paintBg(){const S=1024,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');if(!x.createConicGradient)return;
+ const g=x.createConicGradient(0,S/2,S/2);GO.forEach(k=>{const [s0,s1]=SEC[k],col=rgb(cv(k));g.addColorStop(Math.min(1,(s0+s1)/2/TAU),col)});g.addColorStop(1,rgb(cv(GO[0])));g.addColorStop(0,rgb(cv(GO[GO.length-1])));
+ x.fillStyle=g;x.fillRect(0,0,S,S);x.globalCompositeOperation='destination-in';const rg=x.createRadialGradient(S/2,S/2,0,S/2,S/2,S/2);rg.addColorStop(0,'rgba(0,0,0,.15)');rg.addColorStop(.25,'rgba(0,0,0,.55)');rg.addColorStop(.85,'rgba(0,0,0,.4)');rg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=rg;x.fillRect(0,0,S,S);
+ bgImg.setAttribute('href',c.toDataURL())}
+{const G=$('hulls'),SP=48,rs=[...RINGS.map(R=>R.r).filter(Boolean),RMAX];
+ for(let i=0;i<SP;i++){const t=i/SP*TAU;G.append(mk('line',{class:'web',x1:0,y1:0,x2:Math.cos(t)*RMAX,y2:Math.sin(t)*RMAX}))}
+ GO.forEach(g=>{const t=SEC[g][0];G.append(mk('line',{class:'web strong',x1:0,y1:0,x2:Math.cos(t)*RMAX,y2:Math.sin(t)*RMAX}))});
+ rs.forEach(r=>{const pts=[];for(let i=0;i<SP;i++){const t=i/SP*TAU,rr=r*(1-.025*Math.cos(i*2.1));pts.push((Math.cos(t)*rr).toFixed(1)+','+(Math.sin(t)*rr).toFixed(1))}G.append(mk('polygon',{class:'web',points:pts.join(' ')}))})}
 const hT={};
-for(const g in box){const [x,y,w,h]=box[g];const G=mk('g',{});G.append(mk('rect',{x,y,width:w,height:h,rx:26,style:`fill:color-mix(in srgb,${cv(g)} 9%,transparent)`}));
- const t=mk('text',{class:'htitle',x:x+22,y:y+44,style:`fill:${cv(g)}`});t.textContent=CL[g];t.mx=(w-44)/(CL[g].length*.6);G.append(t);hT[g]=t;$('hulls').append(G)}
-const geo=(ax,ay,bx,by)=>{const dx=bx-ax,dy=by-ay,L=Math.hypot(dx,dy)||1,o=Math.min(90,L*.1),cx=(ax+bx)/2-dy/L*o,cy=(ay+by)/2+dx/L*o;return{d:`M${ax},${ay} Q${cx},${cy} ${bx},${by}`,lx:(ax+bx)/4+cx/2,ly:(ay+by)/4+cy/2+4}};
+GO.forEach(g=>{const t=(SEC[g][0]+SEC[g][1])/2,r=RMAX+70,c=Math.cos(t),sn=Math.sin(t);
+ const el=mk('text',{class:'htitle',x:c*r,y:sn*r+(sn>.3?30:sn<-.3?-6:12),'text-anchor':c>.35?'start':c<-.35?'end':'middle',style:`fill:${cv(g)}`});el.textContent=CL[g];hT[g]=el;$('hulls').append(el)});
+{const placed=[];GO.forEach(g=>{const el=hT[g],t=(SEC[g][0]+SEC[g][1])/2;let r=RMAX+70;
+ for(let tries=0;tries<6;tries++){const c=Math.cos(t),sn=Math.sin(t);el.setAttribute('x',c*r);el.setAttribute('y',sn*r+(sn>.3?60:sn<-.3?-10:30));
+  const b=el.getBBox();if(!placed.some(p=>b.x<p.x+p.width+20&&p.x<b.x+b.width+20&&b.y<p.y+p.height+6&&p.y<b.y+b.height+6))break;r+=120}
+ placed.push(el.getBBox())})}
+{let x0=-RMAX,y0=-RMAX,x1=RMAX,y1=RMAX;for(const g in hT){const b=hT[g].getBBox();x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.width);y1=Math.max(y1,b.y+b.height)}X0=x0-30;Y0=y0-30;W=x1-x0+60;H=y1-y0+60}
+const geo=(ax,ay,bx,by)=>{const dx=bx-ax,dy=by-ay,L=Math.hypot(dx,dy)||1,o=Math.min(60,L*.06),cx=(ax+bx)/2-dy/L*o,cy=(ay+by)/2+dx/L*o;return{d:`M${ax},${ay} Q${cx},${cy} ${bx},${by}`,lx:(ax+bx)/4+cx/2,ly:(ay+by)/4+cy/2+4}};
 const EP=EE.map(e=>{const a=byId[e[0]],b=byId[e[1]],G=geo(a.x,a.y,b.x,b.y);
  const p=mk('path',{class:'edge',d:G.d});$('edges').append(p);
  const t=mk('text',{class:'elab',x:G.lx,y:G.ly,'text-anchor':'middle'});t.textContent=e[2];$('elabs').append(t);return{p,t,a:e[0],b:e[1],G}});
 N.forEach(n=>{const g=mk('g',{class:'node',tabindex:0,role:'button','aria-label':n.l,'data-id':n.id,style:`--nc:${cv(n.g)}`});
  g.append(mk('rect',{x:n.x-n.w/2,y:n.y-n.h/2,width:n.w,height:n.h,rx:12}));const t=mk('text',{x:n.x,y:n.y+5,'text-anchor':'middle'});t.textContent=n.l;g.append(t);
  g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();select(n.id,true)}});n.g2=g;$('nodes').append(g)});
+paintBg();new MutationObserver(()=>{paintBg();if(window.recolor3)recolor3()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{paintBg();if(window.recolor3)recolor3()});
 
 // view
 const map=$('map'),world=$('world');let k=1,tx=0,ty=0;
@@ -505,26 +557,26 @@ function boost(){boosted.forEach(n=>{n.g2.removeAttribute('transform');n.ox=n.oy
  const lf=Math.min(8,Math.max(1,12/(13*k)));
  n0.nb.forEach(([o,,i])=>{const e=EP[i],a=byId[e.a],b=byId[e.b],G=geo(a.x+a.ox,a.y+a.oy,b.x+b.ox,b.y+b.oy);e.p.setAttribute('d',G.d);e.t.setAttribute('x',G.lx);e.t.setAttribute('y',G.ly);shifted.add(i)});
  EP.forEach(e=>{e.t.style.fontSize=e.t.classList.contains('hot')?13*lf+'px':''})}
-const apply=()=>{world.setAttribute('transform',`translate(${tx},${ty}) scale(${k})`);boost();const fs=Math.min(90,Math.max(26,15/k));for(const g in hT)hT[g].style.fontSize=Math.min(fs,hT[g].mx)+'px'};
+const apply=()=>{world.setAttribute('transform',`translate(${tx},${ty}) scale(${k})`);boost();const fs=Math.min(96,Math.max(40,16/k));for(const g in hT)hT[g].style.fontSize=fs+'px'};
 const zoomAt=(px,py,f)=>{const k2=Math.min(3,Math.max(.06,k*f));tx=px-(px-tx)*(k2/k);ty=py-(py-ty)*(k2/k);k=k2;apply()};
-const fit=()=>{const r=map.getBoundingClientRect();k=Math.min(r.width/W,r.height/H)*.97;tx=(r.width-W*k)/2;ty=(r.height-H*k)/2;apply()};
-const center=(n,k2)=>{const r=map.getBoundingClientRect();k=k2||Math.max(k,.85);tx=r.width/2-n.x*k;ty=r.height/2-n.y*k;apply()};
-map.addEventListener('wheel',ev=>{ev.preventDefault();const r=map.getBoundingClientRect();zoomAt(ev.clientX-r.left,ev.clientY-r.top,Math.exp(-ev.deltaY*.0015))},{passive:false});
+const fit=()=>{const r=map.getBoundingClientRect();k=Math.min(r.width/W,r.height/H)*.98;tx=(r.width-W*k)/2-X0*k;ty=(r.height-H*k)/2-Y0*k;apply()};
+const center=(n,k2)=>{if(is3D)return center3(n);const r=map.getBoundingClientRect();k=k2||Math.max(k,.85);tx=r.width/2-n.x*k;ty=r.height/2-n.y*k;apply()};
+map.addEventListener('wheel',ev=>{ev.preventDefault();const r=map.getBoundingClientRect();if(is3D){zoom3(ev.clientX-r.left,ev.clientY-r.top,Math.exp(-ev.deltaY*.0015));return}zoomAt(ev.clientX-r.left,ev.clientY-r.top,Math.exp(-ev.deltaY*.0015))},{passive:false});
 const P=new Map();let moved=0,downNode=null,pinch=null;
 map.addEventListener('selectstart',ev=>ev.preventDefault());map.addEventListener('dragstart',ev=>ev.preventDefault());
 map.addEventListener('mousedown',ev=>{ev.preventDefault();map.focus({preventScroll:true})});
 map.addEventListener('pointerdown',ev=>{if(ev.pointerType==='mouse')ev.preventDefault();window.getSelection()?.removeAllRanges();P.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});moved=0;downNode=ev.target.closest('.node');map.setPointerCapture(ev.pointerId);map.classList.add('drag');
  if(P.size===2){const [a,b]=[...P.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y)}});
 map.addEventListener('pointermove',ev=>{if(!P.has(ev.pointerId))return;const pr=P.get(ev.pointerId),dx=ev.clientX-pr.x,dy=ev.clientY-pr.y;
- if(P.size===1){tx+=dx;ty+=dy;moved+=Math.abs(dx)+Math.abs(dy);apply()}
+ if(P.size===1){moved+=Math.abs(dx)+Math.abs(dy);if(is3D){if(ev.shiftKey||ev.buttons===2){V.px+=dx;V.py+=dy}else{V.yaw+=dx*.006;V.pitch=Math.min(1.5,Math.max(0,V.pitch+dy*.006))}req3()}else{tx+=dx;ty+=dy;apply()}}
  P.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
- if(P.size===2){const [a,b]=[...P.values()],d=Math.hypot(a.x-b.x,a.y-b.y),r=map.getBoundingClientRect();if(pinch)zoomAt((a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top,d/pinch);pinch=d;moved=99}});
-const up=ev=>{if(!P.has(ev.pointerId))return;P.delete(ev.pointerId);if(P.size<2)pinch=null;if(!P.size){map.classList.remove('drag');if(moved<5){downNode?select(downNode.dataset.id):select(null)}}};
+ if(P.size===2){const [a,b]=[...P.values()],d=Math.hypot(a.x-b.x,a.y-b.y),r=map.getBoundingClientRect();if(pinch){if(is3D)zoom3((a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top,d/pinch);else zoomAt((a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top,d/pinch)}pinch=d;moved=99}});
+const up=ev=>{if(!P.has(ev.pointerId))return;P.delete(ev.pointerId);if(P.size<2)pinch=null;if(!P.size){map.classList.remove('drag');if(moved<5){if(is3D){const r=map.getBoundingClientRect();select(pick3(ev.clientX-r.left,ev.clientY-r.top))}else downNode?select(downNode.dataset.id):select(null)}}};
 map.addEventListener('pointerup',up);map.addEventListener('pointercancel',up);
-map.addEventListener('keydown',ev=>{const s=60,r=map.getBoundingClientRect();const a={'+':()=>zoomAt(r.width/2,r.height/2,1.25),'=':()=>zoomAt(r.width/2,r.height/2,1.25),'-':()=>zoomAt(r.width/2,r.height/2,.8),'0':fit,ArrowLeft:()=>{tx+=s;apply()},ArrowRight:()=>{tx-=s;apply()},ArrowUp:()=>{ty+=s;apply()},ArrowDown:()=>{ty-=s;apply()},Escape:()=>select(null)}[ev.key];if(a){ev.preventDefault();a()}});
-$('zi').onclick=()=>{const r=map.getBoundingClientRect();zoomAt(r.width/2,r.height/2,1.3)};
-$('zo').onclick=()=>{const r=map.getBoundingClientRect();zoomAt(r.width/2,r.height/2,1/1.3)};
-$('fit').onclick=fit;
+map.addEventListener('keydown',ev=>{const s=60,r=map.getBoundingClientRect();if(is3D){const a={'+':()=>zoom3(r.width/2,r.height/2,1.25),'=':()=>zoom3(r.width/2,r.height/2,1.25),'-':()=>zoom3(r.width/2,r.height/2,.8),'0':reset3,ArrowLeft:()=>{V.yaw-=.12;req3()},ArrowRight:()=>{V.yaw+=.12;req3()},ArrowUp:()=>{V.pitch=Math.max(0,V.pitch-.1);req3()},ArrowDown:()=>{V.pitch=Math.min(1.5,V.pitch+.1);req3()},Escape:()=>select(null)}[ev.key];if(a){ev.preventDefault();a()}return}const a={'+':()=>zoomAt(r.width/2,r.height/2,1.25),'=':()=>zoomAt(r.width/2,r.height/2,1.25),'-':()=>zoomAt(r.width/2,r.height/2,.8),'0':fit,ArrowLeft:()=>{tx+=s;apply()},ArrowRight:()=>{tx-=s;apply()},ArrowUp:()=>{ty+=s;apply()},ArrowDown:()=>{ty-=s;apply()},Escape:()=>select(null)}[ev.key];if(a){ev.preventDefault();a()}});
+$('zi').onclick=()=>{const r=map.getBoundingClientRect();if(is3D)return zoom3(r.width/2,r.height/2,1.3);zoomAt(r.width/2,r.height/2,1.3)};
+$('zo').onclick=()=>{const r=map.getBoundingClientRect();if(is3D)return zoom3(r.width/2,r.height/2,1/1.3);zoomAt(r.width/2,r.height/2,1/1.3)};
+$('fit').onclick=()=>is3D?reset3():fit();
 
 // state: selection, course filter, search
 let sel=null,course='all',query='';
@@ -536,13 +588,17 @@ function paint(){
   n.g2.classList.toggle('dim',sel?!nbs.has(n.id):query?!m:!inCourse(n))});
  EP.forEach((e,i)=>{const hot=!!es&&es.has(i);e.p.classList.toggle('hot',hot);e.t.classList.toggle('hot',hot);
   e.p.classList.toggle('dim',sel?!hot:query?true:!(inCourse(byId[e.a])&&inCourse(byId[e.b])))});
- renderTree()}
+ renderTree();if(is3D)req3()}
 const tex=(el,s)=>{try{if(window.katex)katex.render(s,el,{throwOnError:false,displayMode:true});else el.textContent=s}catch(e){el.textContent=s}};
+// direction: does neighbor o sit underneath n (n builds on o)?
+const under=(o,n,i)=>{const a=byId[o],b=byId[n];if(RANK[a.g]!==RANK[b.g])return RANK[a.g]<RANK[b.g];return EE[i][0]===o};
+const byColor=(x,y)=>gi[byId[x[0]].g]-gi[byId[y[0]].g]||byId[x[0]].l.localeCompare(byId[y[0]].l);
+const split=(n,list)=>{const on=[],use=[];(list||n.nb).forEach(x=>(under(x[0],n.id,x[2])?on:use).push(x));return{on:on.sort(byColor),use:use.sort(byColor)}};
 const btn=id=>`<button data-go="${id}" style="--cc:${cv(byId[id].g)}">${byId[id].l}</button>`;
 const panelHome=()=>{const groups=Object.keys(CL);$('panel').innerHTML=`<h2>How to read the map</h2><p>${N.length} concepts and ${EE.length} connections. Each colour is a topic family; a line means one idea is used to build, evaluate, or apply the other.</p><p>Pick a course above to light up its topics, or click any node for its formula, the cue that tells you to use it, and everything it connects to.</p><h3>Topic families</h3><div class="legend">${groups.map(g=>`<div style="--cc:${cv(g)}"><b></b><span><strong>${CL[g]}</strong> · ${N.filter(n=>n.g===g).length}</span></div>`).join('')}</div><h3>Start with</h3><div class="links">${['lineS','ftcline','green','nodal','maxrel','schro1'].map(btn).join('')}</div>`};
 function select(id,go){sel=id;paint();if(id){const L=$('nodes');byId[id].nb.forEach(([o])=>L.append(byId[o].g2));L.append(byId[id].g2)}boost();if(!id){panelHome();return}
  const n=byId[id];
- $('panel').innerHTML=`<p class="tag" style="color:${cv(n.g)}">${CL[n.g]}</p><h2>${n.l}</h2><div class="badges">${n.ks.map(c=>`<span>${CO[c]}</span>`).join('')}${n.s?`<span>${n.s}</span>`:''}</div><p>${n.d}</p>${n.cue?`<h3>Use when</h3><p>${n.cue}</p>`:''}<h3>Key formula</h3><div class="eq" id="ef"></div>${n.ex?`<h3>Example</h3><div class="eq" id="ee"></div>`:''}<h3>Connects to</h3><div class="links">${n.nb.map(([o,lab])=>`<button data-go="${o}" style="--cc:${cv(byId[o].g)}">${byId[o].l}${lab?`<small>${lab}</small>`:''}</button>`).join('')}</div>`;
+ $('panel').innerHTML=`<p class="tag" style="color:${cv(n.g)}">${CL[n.g]}</p><h2>${n.l}</h2><div class="badges">${n.ks.map(c=>`<span>${CO[c]}</span>`).join('')}${n.s?`<span>${n.s}</span>`:''}</div><p>${n.d}</p>${n.cue?`<h3>Use when</h3><p>${n.cue}</p>`:''}<h3>Key formula</h3><div class="eq" id="ef"></div>${n.ex?`<h3>Example</h3><div class="eq" id="ee"></div>`:''}${(()=>{const S=split(n),B=L=>`<div class="links">${L.map(([o,lab])=>`<button data-go="${o}" style="--cc:${cv(byId[o].g)}">${byId[o].l}${lab?`<small>${lab}</small>`:''}</button>`).join('')}</div>`;return (S.on.length?`<h3>Builds on <span class="cnt">${S.on.length}</span></h3>${B(S.on)}`:'')+(S.use.length?`<h3>Used in <span class="cnt">${S.use.length}</span></h3>${B(S.use)}`:'')})()}`;
  tex($('ef'),n.f);if(n.ex)tex($('ee'),n.ex);$('panel').scrollTop=0;if(go)center(n)}
 $('panel').addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)select(b.dataset.go,true)});
 
@@ -550,7 +606,11 @@ $('q').addEventListener('input',ev=>{query=ev.target.value.trim().toLowerCase();
 $('q').addEventListener('keydown',ev=>{if(ev.key==='Enter'){const m=N.find(n=>n.g2.classList.contains('match'));if(m){$('q').value='';query='';select(m.id,true)}}});
 
 $('courses').innerHTML=Object.keys(CO).map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c==='all'}">${CO[c]}</button>`).join('');
-$('courses').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;course=b.dataset.c;
+$('tprev').onclick=()=>$('courses').scrollBy({left:-$('courses').clientWidth*.7,behavior:'smooth'});
+$('tnext').onclick=()=>$('courses').scrollBy({left:$('courses').clientWidth*.7,behavior:'smooth'});
+$('courses').addEventListener('keydown',ev=>{const c=[...document.querySelectorAll('#courses .chip')],i=c.indexOf(document.activeElement);if(i<0)return;const j=ev.key==='ArrowRight'?i+1:ev.key==='ArrowLeft'?i-1:-1;if(j>=0&&j<c.length){ev.preventDefault();c[j].focus();c[j].scrollIntoView({inline:'nearest',block:'nearest',behavior:'smooth'})}});
+$('courses').addEventListener('wheel',ev=>{if(Math.abs(ev.deltaY)>Math.abs(ev.deltaX)){$('courses').scrollLeft+=ev.deltaY;ev.preventDefault()}},{passive:false});
+$('courses').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;course=b.dataset.c;b.scrollIntoView({inline:'nearest',block:'nearest',behavior:'smooth'});
  document.querySelectorAll('#courses .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));{const el=$('src');el.hidden=!SRC[course];el.innerHTML=SRC[course]?`<b>${CO[course]}:</b> ${SRC[course]}`:''}sel=null;panelHome();paint();
  if(course!=='all'){const ms=N.filter(inCourse),r=map.getBoundingClientRect(),x0=Math.min(...ms.map(n=>n.x-n.w/2))-70,x1=Math.max(...ms.map(n=>n.x+n.w/2))+20,y0=Math.min(...ms.map(n=>n.y))-80,y1=Math.max(...ms.map(n=>n.y))+60;
   k=Math.min(1.1,Math.min(r.width/(x1-x0+80),r.height/(y1-y0)));tx=r.width/2-(x0+x1)/2*k;ty=r.height/2-(y0+y1)/2*k;apply()}else fit()});
@@ -561,12 +621,12 @@ const item=(id,why)=>{const n=byId[id];return `<details data-id="${id}" style="-
 function fillBody(d){const n=byId[d.dataset.id],b=d.querySelector(':scope>.body');if(b.dataset.done)return;b.dataset.done=1;
  const anc=new Set([sel]);let p=d.parentElement.closest('details[data-id]');while(p){anc.add(p.dataset.id);p=p.parentElement.closest('details[data-id]')}
  const nb=n.nb.filter(([o])=>!anc.has(o));
- b.innerHTML=`${meta(n)}<p>${esc(n.d)}</p>${n.cue?`<p><b>Use when:</b> ${esc(n.cue)}</p>`:''}<div class="eq" data-tex="${esc(n.f)}"></div>${n.ex?`<div class="eq" data-tex="${esc(n.ex)}"></div>`:''}<button class="go" data-go="${n.id}" style="--cc:${cv(n.g)}">Show on map</button><div class="sub"><h4>Connects to (${nb.length})</h4>${nb.map(([o,why])=>item(o,why)).join('')}</div>`;
+ b.innerHTML=`${meta(n)}<p>${esc(n.d)}</p>${n.cue?`<p><b>Use when:</b> ${esc(n.cue)}</p>`:''}<div class="eq" data-tex="${esc(n.f)}"></div>${n.ex?`<div class="eq" data-tex="${esc(n.ex)}"></div>`:''}<button class="go" data-go="${n.id}" style="--cc:${cv(n.g)}">Show on map</button><div class="sub">${(()=>{const S=split(n,nb);return (S.on.length?`<h4>Builds on (${S.on.length})</h4>${S.on.map(([o,why])=>item(o,why)).join('')}`:'')+(S.use.length?`<h4>Used in (${S.use.length})</h4>${S.use.map(([o,why])=>item(o,why)).join('')}`:'')})()}</div>`;
  b.querySelectorAll('.eq[data-tex]').forEach(e=>tex(e,e.dataset.tex))}
 let treeKey='';
 function renderTree(){const key=sel+'|'+course+'|'+query;if(key===treeKey)return;treeKey=key;const T=$('tree');
- if(sel){const n=byId[sel];$('treeTitle').textContent='Connections of '+n.l;$('treeLede').innerHTML=`<b>${n.nb.length}</b> direct connections. Open any one to see its formula and its own connections, and keep going as deep as you like.`;
-  T.innerHTML=`<div class="root" style="--cc:${cv(n.g)}">${meta(n)}<h3>${esc(n.l)}</h3><p>${esc(n.d)}</p>${n.cue?`<p><b>Use when:</b> ${esc(n.cue)}</p>`:''}<div class="eq" data-tex="${esc(n.f)}"></div>${n.ex?`<div class="eq" data-tex="${esc(n.ex)}"></div>`:''}</div>${n.nb.map(([o,why])=>item(o,why)).join('')}`;
+ if(sel){const n=byId[sel];$('treeTitle').textContent='Connections of '+n.l;$('treeLede').innerHTML=`<b>${n.nb.length}</b> direct connections, split into what it builds on and where it is used. Open any one to see its formula and its own connections, and keep going as deep as you like.`;
+  T.innerHTML=`<div class="root" style="--cc:${cv(n.g)}">${meta(n)}<h3>${esc(n.l)}</h3><p>${esc(n.d)}</p>${n.cue?`<p><b>Use when:</b> ${esc(n.cue)}</p>`:''}<div class="eq" data-tex="${esc(n.f)}"></div>${n.ex?`<div class="eq" data-tex="${esc(n.ex)}"></div>`:''}</div>${(()=>{const S=split(n);return (S.on.length?`<h4 class="dir">Builds on (${S.on.length})</h4>${S.on.map(([o,why])=>item(o,why)).join('')}`:'')+(S.use.length?`<h4 class="dir">Used in (${S.use.length})</h4>${S.use.map(([o,why])=>item(o,why)).join('')}`:'')})()}`;
   T.querySelectorAll('.root .eq[data-tex]').forEach(e=>tex(e,e.dataset.tex));return}
  const ms=N.filter(n=>query?(n.l+' '+n.d+' '+(n.cue||'')+' '+(n.s||'')).toLowerCase().includes(query):inCourse(n));
  $('treeTitle').textContent=query?'Search results':course==='all'?'Connections by topic':'Connections in '+CO[course];
@@ -575,8 +635,58 @@ function renderTree(){const key=sel+'|'+course+'|'+query;if(key===treeKey)return
 $('tree').addEventListener('toggle',ev=>{const d=ev.target;if(d.open&&d.matches('details[data-id]'))fillBody(d)},true);
 $('tree').addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b){ev.preventDefault();select(b.dataset.go,false);map.scrollIntoView({behavior:'smooth',block:'center'});center(byId[b.dataset.go])}});
 
-panelHome();paint();fit();
-const ro=new ResizeObserver(()=>{if(!sel&&course==='all')fit()});ro.observe(map);
+// ---- 3D mode: the web lifted into a tent, hubs highest ----
+let is3D=false;const C3=$('c3'),X3=C3.getContext('2d'),V={yaw:-.5,pitch:.95,zoom:1,px:0,py:0};
+const ZH=RMAX*.6;N.forEach(n=>{const rr=Math.min(1,Math.hypot(n.x,n.y)/RMAX);n.z=ZH*Math.pow(1-rr,1.7)});
+const COL={};let INK='rgb(0,0,0)',CARD='rgb(255,255,255)',BG='rgb(255,255,255)',raf=0,scr=[];
+const al=(c,a)=>{const m=c.match(/[\d.]+/g)||[0,0,0];return `rgba(${m[0]},${m[1]},${m[2]},${a})`};
+window.recolor3=()=>{GO.forEach(g=>COL[g]=rgb(cv(g)));INK=rgb('var(--ink)');CARD=rgb('var(--card)');BG=rgb('var(--ground)');req3()};
+function req3(){if(is3D&&!raf)raf=requestAnimationFrame(draw3)}
+function proj(x,y,z){const cy=Math.cos(V.yaw),sy=Math.sin(V.yaw),cp=Math.cos(V.pitch),sp=Math.sin(V.pitch),x1=x*cy-y*sy,y1=x*sy+y*cy,y2=y1*cp-z*sp,d=y1*sp+z*cp,F=RMAX*3.4,s=F/Math.max(F*.2,F-d);return[x1*s,y2*s,s,d]}
+let VB={};
+function draw3(){raf=0;const r=C3.getBoundingClientRect(),dpr=devicePixelRatio||1;if(!r.width)return;
+ if(C3.width!==Math.round(r.width*dpr)||C3.height!==Math.round(r.height*dpr)){C3.width=Math.round(r.width*dpr);C3.height=Math.round(r.height*dpr)}
+ X3.setTransform(dpr,0,0,dpr,0,0);X3.clearRect(0,0,r.width,r.height);
+ const base=Math.min(r.width,r.height)/(2.3*RMAX)*V.zoom,ox=r.width/2+V.px,oy=r.height/2+V.py;VB={base,ox,oy};
+ const S=(x,y,z)=>{const p=proj(x,y,z);return[ox+p[0]*base,oy+p[1]*base,p[2],p[3]]};
+ // ground web
+ X3.lineWidth=1;X3.strokeStyle=al(INK,.07);const SP=48;
+ [...RINGS.map(R=>R.r).filter(Boolean),RMAX].forEach(rr=>{X3.beginPath();for(let i=0;i<=SP;i++){const t=i/SP*TAU,q=S(Math.cos(t)*rr,Math.sin(t)*rr,0);i?X3.lineTo(q[0],q[1]):X3.moveTo(q[0],q[1])}X3.stroke()});
+ for(let i=0;i<SP;i++){const t=i/SP*TAU,a=S(0,0,0),b=S(Math.cos(t)*RMAX,Math.sin(t)*RMAX,0);X3.beginPath();X3.moveTo(a[0],a[1]);X3.lineTo(b[0],b[1]);X3.stroke()}
+ const GL=[];GO.forEach(g=>{const t=(SEC[g][0]+SEC[g][1])/2,q=S(Math.cos(t)*(RMAX+90),Math.sin(t)*(RMAX+90),0);GL.push([g,q])});
+ const P={};N.forEach(n=>{P[n.id]=S(n.x,n.y,n.z)});
+ const nbs=sel?new Set([sel,...byId[sel].nb.map(x=>x[0])]):null,es=sel?new Set(byId[sel].nb.map(x=>x[2])):null;
+ const mt=n=>(n.l+' '+n.d+' '+(n.cue||'')+' '+(n.s||'')+' '+CL[n.g]).toLowerCase().includes(query);
+ const vis=n=>sel?nbs.has(n.id):query?mt(n):inCourse(n);
+ // drop threads from each node to the ground
+ X3.strokeStyle=al(INK,.05);N.forEach(n=>{if(!vis(n))return;const a=P[n.id],b=S(n.x,n.y,0);X3.beginPath();X3.moveTo(a[0],a[1]);X3.lineTo(b[0],b[1]);X3.stroke()});
+ EE.forEach((e,i)=>{const A=byId[e[0]],B=byId[e[1]],a=P[e[0]],b=P[e[1]],hot=es&&es.has(i);
+  X3.strokeStyle=hot?al(INK,.85):al(INK,!sel&&!query&&vis(A)&&vis(B)?.14:.035);X3.lineWidth=hot?2:1;X3.beginPath();X3.moveTo(a[0],a[1]);X3.lineTo(b[0],b[1]);X3.stroke()});
+ const few=!sel&&N.filter(vis).length<=45;const ord=[...N].sort((a,b)=>P[a.id][3]-P[b.id][3]);scr=[];const LB=[],free=(x,y,w,h)=>{if(LB.some(q=>x<q[0]+q[2]&&q[0]<x+w&&y<q[1]+q[3]&&q[1]<y+h))return false;LB.push([x,y,w,h]);return true};
+ const hlL=[],hlD=[];
+ ord.forEach(n=>{const p=P[n.id],v=vis(n),hl=nbs&&nbs.has(n.id),rad=Math.max(2.5,(4+Math.sqrt(n.dg)*2.2)*p[2]*Math.min(3,Math.max(.7,V.zoom)));
+  X3.globalAlpha=v?1:.13;X3.fillStyle=COL[n.g];X3.beginPath();X3.arc(p[0],p[1],rad,0,TAU);X3.fill();
+  if(n.id===sel){X3.lineWidth=3;X3.strokeStyle=INK;X3.stroke()}
+  X3.globalAlpha=1;scr.push({id:n.id,x:p[0],y:p[1],r:rad+5});
+  let fs=15*base*p[2];if(hl){hlL.push([n,p,rad]);return}
+  if(v&&(fs>=9||n.dg>=11||few)){fs=Math.min(18,Math.max(fs,few?13:10));X3.font=`500 ${fs}px Inter,sans-serif`;const tw=X3.measureText(n.l).width;if(!free(p[0]-tw/2-2,p[1]-rad-5-fs,tw+4,fs+3))return;X3.textAlign='center';X3.lineWidth=4;X3.strokeStyle=al(BG,.85);X3.strokeText(n.l,p[0],p[1]-rad-5);X3.fillStyle=INK;X3.fillText(n.l,p[0],p[1]-rad-5)}});
+ const hb=[];hlL.sort((a,b)=>(b[0].id===sel)-(a[0].id===sel)).forEach(([n,p,rad])=>{const main=n.id===sel,fs=main?16:13;X3.font=`${main?700:500} ${fs}px Inter,sans-serif`;const w=X3.measureText(n.l).width+18,h=fs+12,x=p[0]-w/2;let y=p[1]-rad-8-h;
+  for(let t=0;t<14&&hb.some(q=>x<q[0]+q[2]+4&&q[0]<x+w+4&&y<q[1]+q[3]+3&&q[1]<y+h+3);t++)y-=h+4;hb.push([x,y,w,h]);LB.push([x,y,w,h]);hlD.push([n,p,rad,main,fs,w,h,x,y])});
+ hlD.reverse().forEach(([n,p,rad,main,fs,w,h,x,y])=>{X3.font=`${main?700:500} ${fs}px Inter,sans-serif`;
+  if(y+h<p[1]-rad-10){X3.strokeStyle=al(INK,.5);X3.lineWidth=1;X3.beginPath();X3.moveTo(p[0],p[1]-rad);X3.lineTo(p[0],y+h);X3.stroke()}
+  X3.fillStyle=main?COL[n.g]:CARD;X3.strokeStyle=COL[n.g];X3.lineWidth=2;X3.beginPath();X3.roundRect?X3.roundRect(x,y,w,h,8):X3.rect(x,y,w,h);X3.fill();X3.stroke();
+  X3.fillStyle=main?BG:INK;X3.textAlign='center';X3.fillText(n.l,p[0],y+h/2+fs*.36);scr.push({id:n.id,x:p[0],y:y+h/2,r:0,bx:x,by:y,bw:w,bh:h})});
+ GL.forEach(([g,q])=>{const fs=Math.max(12,Math.min(22,90*base*q[2]));X3.font=`700 ${fs}px "Space Grotesk",Inter,sans-serif`;const tw=X3.measureText(CL[g]).width;if(!free(q[0]-tw/2,q[1]-fs,tw,fs+4))return;X3.textAlign='center';X3.globalAlpha=sel?.35:1;X3.lineWidth=5;X3.strokeStyle=al(BG,.9);X3.strokeText(CL[g],q[0],q[1]);X3.fillStyle=COL[g];X3.fillText(CL[g],q[0],q[1]);X3.globalAlpha=1})}
+function pick3(x,y){for(let i=scr.length-1;i>=0;i--){const q=scr[i];if(q.bw?(x>=q.bx&&x<=q.bx+q.bw&&y>=q.by&&y<=q.by+q.bh):Math.hypot(x-q.x,y-q.y)<=q.r)return q.id}return null}
+function zoom3(mx,my,f){const r=C3.getBoundingClientRect(),z=Math.min(14,Math.max(.35,V.zoom*f));f=z/V.zoom;const cx=mx-r.width/2,cy=my-r.height/2;V.px=cx-(cx-V.px)*f;V.py=cy-(cy-V.py)*f;V.zoom=z;req3()}
+function reset3(){Object.assign(V,{yaw:-.5,pitch:.95,zoom:1,px:0,py:0});req3()}
+function center3(n){const p=proj(n.x,n.y,n.z);V.zoom=Math.max(V.zoom,2.2);const r=C3.getBoundingClientRect(),base=Math.min(r.width,r.height)/(2.3*RMAX)*V.zoom;V.px=-p[0]*base;V.py=-p[1]*base;req3()}
+function set3D(on){is3D=on;$('svg').style.display=on?'none':'';C3.hidden=!on;map.classList.toggle('is3d',on);$('m3').setAttribute('aria-pressed',on);$('m3').textContent=on?'2D':'3D';if(on)recolor3();else fit();try{localStorage.setItem('xl-3d',on?'1':'')}catch(e){}}
+$('m3').onclick=()=>set3D(!is3D);
+C3.addEventListener('contextmenu',ev=>ev.preventDefault());
+
+panelHome();paint();fit();try{if(localStorage.getItem('xl-3d'))set3D(true)}catch(e){}
+const ro=new ResizeObserver(()=>{if(is3D)req3();else if(!sel&&course==='all')fit()});ro.observe(map);
 }
 </script>
 </body>

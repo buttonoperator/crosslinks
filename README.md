@@ -10,18 +10,19 @@ Also published on claude.ai: [Crosslinks](https://claude.ai/artifact/VzBxcBUXuER
 
 ## Contents
 
-- 267 concept nodes and 598 labeled edges in 26 topic families: algebra, trigonometry, Calc 1 foundations, integration techniques, applications of integration, sequences and series, parametric and polar, vectors and space geometry, partial derivatives, multiple integrals and vector calculus, complex numbers and linear algebra, differential equations, Electrical Systems I, electromagnetics, mechanics, topics beyond the core sequence, material and energy balances, thermodynamics, transport phenomena, modern physics, physical chemistry, astrophysics lab, measurement and data analysis, organic chemistry, intermediate physics lab, and electronic materials.
-- Course filter: All, Calc 1, Calc 2, Calc 3, Calc 3 final (13.2 to 13.4), EGN 3420, Modeling & Analysis, Electrical Systems I, Material & Energy Balances, Thermo I, Transport I, Modern Physics, Physical Chem, Astrophysics Lab, Organic Chem I, Organic Chem II, Intermediate Physics Lab, EE Science I (EEE 3394). Selecting a course highlights its nodes, zooms to them, and filters the connection tree.
-- Detail panel per node: course and section tags, description, usage cue, key formula (KaTeX), worked example where applicable, and linked neighbors with the reason for each link.
-- Expandable connection tree below the map: select a node to list every connection with its reason; open any connection to see its formula and its own connections, nested to any depth. With no node selected, the tree lists topic families filtered by the current course.
+- 267 concept nodes and 598 labeled edges in 26 topic families, laid out as a spider web: the most-connected topics sit at the center and less-connected ones move outward ring by ring. Each topic family owns a wedge of the web, and a color gradient blends across the wedges.
+- Course tabs styled as manila folder tabs in a scrolling carousel: All, Calc 1, Calc 2, Calc 3, Calc 3 final (13.2 to 13.4), EGN 3420, Modeling & Analysis, Electrical Systems I, Material & Energy Balances, Thermo I, Transport I, Modern Physics, Physical Chem, Astrophysics Lab, Organic Chem I, Organic Chem II, Intermediate Physics Lab, EE Science I (EEE 3394). Selecting a course highlights its topics and shows its textbook or syllabus source.
+- 2D and 3D modes. In 3D the web becomes a tent with the hubs highest; drag to rotate, shift-drag to pan, scroll to zoom, click to select.
+- Detail panel per topic: course and section tags, description, usage cue, key formula (KaTeX), worked example, and connections split into **Builds on** and **Used in**, each sorted by topic color.
+- Expandable connection tree below the map with the same Builds on / Used in split, nested to any depth.
 
-Calc 3 nodes carry Stewart section numbers, EGN 3420 nodes the syllabus unit, Material & Energy Balances nodes Felder sections, Physical Chemistry nodes McQuarrie & Simon chapters, Thermo nodes Elliott & Lira chapters, and Modern Physics nodes Taylor, Zafiratos & Dubson chapters. Transport follows the ECH 3266 learning outcomes, Organic Chemistry nodes Klein chapters, and Astrophysics Lab nodes carry the lab number. Modeling & Analysis nodes carry the learning module (LM). Electrical Systems I follows standard course content rather than a specific syllabus.
+Direction (builds on vs. used in) comes from a course-level rank per topic family, then from edge order within the same level.
 
 ## Usage
 
 Open `index.html` in a browser. No build step. KaTeX and Google Fonts load from CDNs; without them formulas display as raw LaTeX.
 
-- Drag: pan. Scroll or pinch: zoom. `+` / `-` / `0`: zoom in, out, fit. Arrow keys: pan. `Esc`: clear selection.
+- 2D: drag to pan, scroll or pinch to zoom; `+` / `-` / `0` zoom in, out, fit; arrow keys pan. 3D: drag to rotate, shift-drag to pan, scroll to zoom; arrow keys rotate. `Esc` clears the selection.
 - Click a node to highlight its connections and open its details.
 - Search filters nodes; Enter jumps to the first match.
 
@@ -31,4 +32,4 @@ All content is in the `N` (nodes) and `E` (edges) arrays in the script at the bo
 
 - Node: `{id, l (label), g (topic family), k (space-separated course tags: c1 c2 c3 fin ea de (Modeling & Analysis) es meb thm trn mph pch ast oc1 oc2 ipl eem), s (section), d (description), f (LaTeX formula), cue?, ex?}`
 - Edge: `[fromId, toId, label]`
-- Layout is automatic: `LAY` lists each row of topic families with a column count. Nodes fill each family's grid in array order.
+- Layout is automatic: `GO` sets the order of topic-family wedges around the web, and `RANK` sets each family's level for the Builds on / Used in split.
