@@ -2,6 +2,8 @@
 
 Interactive, zoomable concept map of the math in a first-year-plus EE sequence: Calc 1 through Calc 3 (MAC 2313, Stewart *Essential Calculus* 2e), Engineering Analysis (EGN 3420), Differential Equations, and Electrical Systems I. Each concept is linked to the algebra, trigonometry, and calculus it is built on and to where it is applied in circuits, electromagnetics, and mechanics.
 
+**Live version:** [Engineering Math Atlas](https://claude.ai/artifact/VzBxcBUXuER4jH1LrYGRJf)
+
 ## Contents
 
 - 159 concept nodes and 280 labeled edges in 16 topic families: algebra, trigonometry, Calc 1 foundations, integration techniques, applications of integration, sequences and series, parametric and polar, vectors and space geometry, partial derivatives, multiple integrals and vector calculus, complex numbers and linear algebra, differential equations, Electrical Systems I, electromagnetics, mechanics, and topics beyond the core sequence.
