@@ -1,6 +1,6 @@
 # Engineering Math Atlas
 
-Interactive, zoomable concept map of the math across an EE, chemical engineering, and physical sciences sequence: Calc 1 through Calc 3 (MAC 2313, Stewart *Essential Calculus* 2e), Engineering Analysis (EGN 3420), Differential Equations, Electrical Systems I, Material & Energy Balances, Thermodynamics I (Elliott & Lira 2e), Transport Phenomena I (ECH 3266, Hershey & Brodkey), Analytical Chemistry, and Modern Physics (Taylor, Zafiratos & Dubson 2e). Each concept is linked to the math it is built on and to where it is applied.
+Interactive, zoomable concept map of the math across an EE, chemical engineering, and physical sciences sequence: Calc 1 through Calc 3 (MAC 2313, Stewart *Essential Calculus* 2e), Engineering Analysis (EGN 3420), Differential Equations, Electrical Systems I, Material & Energy Balances (Felder, Rousseau & Bullard 4e), Thermodynamics I (Elliott & Lira 2e), Transport Phenomena I (ECH 3266, Hershey & Brodkey), Analytical Chemistry, and Modern Physics (Taylor, Zafiratos & Dubson 2e). Each concept is linked to the math it is built on and to where it is applied.
 
 **Live version:** [buttonoperator.github.io/engineering-math-atlas](https://buttonoperator.github.io/engineering-math-atlas/)
 
@@ -8,12 +8,12 @@ Also published on claude.ai: [Engineering Math Atlas](https://claude.ai/artifact
 
 ## Contents
 
-- 201 concept nodes and 385 labeled edges in 21 topic families: algebra, trigonometry, Calc 1 foundations, integration techniques, applications of integration, sequences and series, parametric and polar, vectors and space geometry, partial derivatives, multiple integrals and vector calculus, complex numbers and linear algebra, differential equations, Electrical Systems I, electromagnetics, mechanics, topics beyond the core sequence, material and energy balances, thermodynamics, transport phenomena, analytical chemistry, and modern physics.
+- 205 concept nodes and 399 labeled edges in 21 topic families: algebra, trigonometry, Calc 1 foundations, integration techniques, applications of integration, sequences and series, parametric and polar, vectors and space geometry, partial derivatives, multiple integrals and vector calculus, complex numbers and linear algebra, differential equations, Electrical Systems I, electromagnetics, mechanics, topics beyond the core sequence, material and energy balances, thermodynamics, transport phenomena, analytical chemistry, and modern physics.
 - Course filter: All, Calc 1, Calc 2, Calc 3, Calc 3 final (13.2 to 13.4), EGN 3420, Diff Eq, Electrical Systems I, Material & Energy Balances, Thermo I, Transport I, Analytical Chem, Modern Physics. Selecting a course highlights its nodes, zooms to them, and filters the cue table.
 - Detail panel per node: course and section tags, description, usage cue, key formula (KaTeX), worked example where applicable, and linked neighbors with the reason for each link.
 - Checklists for choosing an integration method and an ODE solution method, plus a cue table generated from the node data.
 
-Calc 3 nodes carry Stewart section numbers, EGN 3420 nodes the syllabus unit, Thermo nodes Elliott & Lira chapters, and Modern Physics nodes Taylor, Zafiratos & Dubson chapters. Transport follows the ECH 3266 learning outcomes. Electrical Systems I, Diff Eq, Material & Energy Balances, and Analytical Chemistry follow standard course content rather than a specific syllabus.
+Calc 3 nodes carry Stewart section numbers, EGN 3420 nodes the syllabus unit, Material & Energy Balances nodes Felder sections, Thermo nodes Elliott & Lira chapters, and Modern Physics nodes Taylor, Zafiratos & Dubson chapters. Transport follows the ECH 3266 learning outcomes. Electrical Systems I, Diff Eq, and Analytical Chemistry follow standard course content rather than a specific syllabus.
 
 ## Usage
 
