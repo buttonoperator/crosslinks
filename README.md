@@ -1,6 +1,6 @@
 # Engineering Math Atlas
 
-Interactive, zoomable concept map of the math across an EE, chemical engineering, and physical sciences sequence: Calc 1 through Calc 3 (MAC 2313, Stewart *Essential Calculus* 2e), Engineering Analysis (EGN 3420), Differential Equations, Electrical Systems I, Material & Energy Balances (Felder, Rousseau & Bullard 4e), Thermodynamics I (Elliott & Lira 2e), Transport Phenomena I (ECH 3266, Hershey & Brodkey), Physical Chemistry (McQuarrie & Simon), Modern Physics (Taylor, Zafiratos & Dubson 2e), and Astrophysics Lab. Each concept is linked to the math it is built on and to where it is applied.
+Interactive, zoomable concept map of the math across an EE, chemical engineering, and physical sciences sequence: Calc 1 through Calc 3 (MAC 2313, Stewart *Essential Calculus* 2e), Engineering Analysis (EGN 3420), Differential Equations, Electrical Systems I, Material & Energy Balances (Felder, Rousseau & Bullard 4e), Thermodynamics I (Elliott & Lira 2e), Transport Phenomena I (ECH 3266, Hershey & Brodkey), Physical Chemistry (McQuarrie & Simon), Organic Chemistry I and II (Klein 4e), Modern Physics (Taylor, Zafiratos & Dubson 2e), and Astrophysics Lab. Each concept is linked to the math it is built on and to where it is applied.
 
 **Live version:** [buttonoperator.github.io/engineering-math-atlas](https://buttonoperator.github.io/engineering-math-atlas/)
 
@@ -8,12 +8,12 @@ Also published on claude.ai: [Engineering Math Atlas](https://claude.ai/artifact
 
 ## Contents
 
-- 224 concept nodes and 463 labeled edges in 23 topic families: algebra, trigonometry, Calc 1 foundations, integration techniques, applications of integration, sequences and series, parametric and polar, vectors and space geometry, partial derivatives, multiple integrals and vector calculus, complex numbers and linear algebra, differential equations, Electrical Systems I, electromagnetics, mechanics, topics beyond the core sequence, material and energy balances, thermodynamics, transport phenomena, modern physics, physical chemistry, astrophysics lab, and measurement and data analysis.
-- Course filter: All, Calc 1, Calc 2, Calc 3, Calc 3 final (13.2 to 13.4), EGN 3420, Diff Eq, Electrical Systems I, Material & Energy Balances, Thermo I, Transport I, Modern Physics, Physical Chem, Astrophysics Lab. Selecting a course highlights its nodes, zooms to them, and filters the cue table.
+- 242 concept nodes and 510 labeled edges in 24 topic families: algebra, trigonometry, Calc 1 foundations, integration techniques, applications of integration, sequences and series, parametric and polar, vectors and space geometry, partial derivatives, multiple integrals and vector calculus, complex numbers and linear algebra, differential equations, Electrical Systems I, electromagnetics, mechanics, topics beyond the core sequence, material and energy balances, thermodynamics, transport phenomena, modern physics, physical chemistry, astrophysics lab, measurement and data analysis, and organic chemistry.
+- Course filter: All, Calc 1, Calc 2, Calc 3, Calc 3 final (13.2 to 13.4), EGN 3420, Diff Eq, Electrical Systems I, Material & Energy Balances, Thermo I, Transport I, Modern Physics, Physical Chem, Astrophysics Lab, Organic Chem I, Organic Chem II. Selecting a course highlights its nodes, zooms to them, and filters the cue table.
 - Detail panel per node: course and section tags, description, usage cue, key formula (KaTeX), worked example where applicable, and linked neighbors with the reason for each link.
 - Checklists for choosing an integration method and an ODE solution method, plus a cue table generated from the node data.
 
-Calc 3 nodes carry Stewart section numbers, EGN 3420 nodes the syllabus unit, Material & Energy Balances nodes Felder sections, Physical Chemistry nodes McQuarrie & Simon chapters, Thermo nodes Elliott & Lira chapters, and Modern Physics nodes Taylor, Zafiratos & Dubson chapters. Transport follows the ECH 3266 learning outcomes, and Astrophysics Lab nodes carry the lab number. Electrical Systems I and Diff Eq follow standard course content rather than a specific syllabus.
+Calc 3 nodes carry Stewart section numbers, EGN 3420 nodes the syllabus unit, Material & Energy Balances nodes Felder sections, Physical Chemistry nodes McQuarrie & Simon chapters, Thermo nodes Elliott & Lira chapters, and Modern Physics nodes Taylor, Zafiratos & Dubson chapters. Transport follows the ECH 3266 learning outcomes, Organic Chemistry nodes Klein chapters, and Astrophysics Lab nodes carry the lab number. Electrical Systems I and Diff Eq follow standard course content rather than a specific syllabus.
 
 ## Usage
 
@@ -27,6 +27,6 @@ Open `index.html` in a browser. No build step. KaTeX and Google Fonts load from 
 
 All content is in the `N` (nodes) and `E` (edges) arrays in the script at the bottom of `index.html`.
 
-- Node: `{id, l (label), g (topic family), k (space-separated course tags: c1 c2 c3 fin ea de es meb thm trn mph pch ast), s (section), d (description), f (LaTeX formula), cue?, ex?}`
+- Node: `{id, l (label), g (topic family), k (space-separated course tags: c1 c2 c3 fin ea de es meb thm trn mph pch ast oc1 oc2), s (section), d (description), f (LaTeX formula), cue?, ex?}`
 - Edge: `[fromId, toId, label]`
 - Layout is automatic: `LAY` lists each row of topic families with a column count. Nodes fill each family's grid in array order.
