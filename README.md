@@ -1,10 +1,12 @@
-# Engineering Math Atlas
+# Crosslinks
+
+*An atlas of engineering and science.*
 
 Interactive, zoomable concept map of the math across an EE, chemical engineering, and physical sciences sequence: Calc 1 through Calc 3 (MAC 2313, Stewart *Essential Calculus* 2e), Engineering Analysis (EGN 3420), EE Science I: Electronic Materials (EEE 3394, Kasap 4e), Modeling & Analysis (Smith, Campbell & Toomey 3e), Electrical Systems I, Material & Energy Balances (Felder, Rousseau & Bullard 4e), Thermodynamics I (Elliott & Lira 2e), Transport Phenomena I (ECH 3266, Hershey & Brodkey), Physical Chemistry (McQuarrie & Simon), Organic Chemistry I and II (Klein 4e), Modern Physics (Taylor, Zafiratos & Dubson 2e), Intermediate Physics Lab (uncertainty analysis per Taylor, *An Introduction to Error Analysis*), and Astrophysics Lab. Each concept is linked to the math it is built on and to where it is applied.
 
 **Live version:** [buttonoperator.github.io/engineering-math-atlas](https://buttonoperator.github.io/engineering-math-atlas/)
 
-Also published on claude.ai: [Engineering Math Atlas](https://claude.ai/artifact/VzBxcBUXuER4jH1LrYGRJf) (visible only to accounts it is shared with).
+Also published on claude.ai: [Crosslinks](https://claude.ai/artifact/VzBxcBUXuER4jH1LrYGRJf) (visible only to accounts it is shared with).
 
 ## Contents
 
