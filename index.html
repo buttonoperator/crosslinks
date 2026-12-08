@@ -94,49 +94,31 @@ button{font:inherit;color:inherit}
 <style>
 .ref{max-width:1500px;margin:auto}
 .ref h2{font-size:clamp(26px,3vw,36px);margin-bottom:6px}
-.ref h3{font-size:20px;margin:22px 0 10px}
-.ref>p{color:var(--mute);margin:0 0 8px;max-width:70ch}
-.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px)}
-ol.steps{margin:0;padding-left:1.4em;display:grid;gap:9px}
-ol.steps b{font-weight:600}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
-td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top}
-td button{background:none;border:0;padding:0;font-weight:600;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:var(--cc);text-decoration-thickness:2px;text-underline-offset:3px}
-td.dep{color:var(--mute);font-size:14px;white-space:nowrap}
-@media(max-width:900px){.cols{grid-template-columns:1fr}td.dep{white-space:normal}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+.ref .lede{color:var(--mute);margin:0 0 16px;max-width:72ch}
+.ref .lede b{color:var(--ink)}
+.tree details{border-left:3px solid var(--cc);margin:6px 0;background:var(--card);border-radius:0 10px 10px 0}
+.tree summary{cursor:pointer;padding:10px 14px;min-height:44px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;list-style:none}
+.tree summary::-webkit-details-marker{display:none}
+.tree summary::before{content:"▸";color:var(--cc);font-size:13px;width:12px;flex:none}
+.tree details[open]>summary::before{content:"▾"}
+.tree summary b{font-weight:600}
+.tree summary small{color:var(--mute);font-size:13px}
+.tree .body{padding:2px 14px 12px 36px}
+.tree .body p{margin:0 0 8px;max-width:75ch}
+.tree .meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.tree .meta span{font-size:12.5px;padding:2px 8px;border-radius:10px;background:var(--ground);border:1px solid var(--line)}
+.tree .go{font-size:13.5px;border:1.5px solid var(--cc);background:none;border-radius:8px;padding:5px 10px;cursor:pointer;min-height:34px;margin:4px 0 8px}
+.tree .sub{margin-top:6px}
+.tree .sub>h4{font:600 14px Inter,sans-serif;margin:8px 0 2px;color:var(--mute)}
+.tree .root{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.tree .root h3{font-size:24px;margin:0 0 8px}
+.tree .fam>summary b{font-family:"Space Grotesk",sans-serif;font-size:18px}
+@media(max-width:600px){.tree .body{padding-left:18px}}
 </style>
 <section class="band ref">
-  <h2>Choosing a method</h2>
-  <p>Two checklists to run in order, and a table of every concept that has a recognizable trigger. The table follows the course filter above.</p>
-  <div class="cols">
-    <div>
-      <h3>Evaluating an integral</h3>
-      <ol class="steps">
-        <li><b>Simplify first:</b> expand, divide, split the fraction, or apply a trig identity.</li>
-        <li><b>Table and symmetry.</b> Odd integrand on [−a, a] integrates to 0.</li>
-        <li><b>u-substitution:</b> an inner function whose derivative is also present.</li>
-        <li><b>Unlike product:</b> parts by LIATE; repeated parts by the tabular method or a reduction formula.</li>
-        <li><b>Trig powers:</b> odd power, peel one off; both even, power-reduce.</li>
-        <li><b>√(quadratic):</b> complete the square, then trig substitution.</li>
-        <li><b>Rational function:</b> long division if improper, then partial fractions.</li>
-        <li><b>No elementary antiderivative:</b> series, numerical rule, or reverse the order in a double integral.</li>
-        <li><b>Several variables:</b> match coordinates to the region; for a hard boundary integral switch dimension with Green, Stokes, or Divergence.</li>
-      </ol>
-      <h3>Solving an ODE</h3>
-      <ol class="steps">
-        <li><b>Classify:</b> order, linear or nonlinear, constant or variable coefficients, homogeneous or forced.</li>
-        <li><b>First order:</b> separable? linear (integrating factor)? exact (M<sub>y</sub> = N<sub>x</sub>)? Bernoulli or homogeneous substitution?</li>
-        <li><b>Second order, constant coefficients:</b> characteristic equation for y<sub>h</sub>.</li>
-        <li><b>Forcing:</b> undetermined coefficients for polynomial, exponential, sinusoid; variation of parameters otherwise.</li>
-        <li><b>Piecewise or impulsive forcing, or an IVP:</b> Laplace transform, then partial fractions.</li>
-        <li><b>Coupled equations:</b> write x′ = Ax and use eigenvalues.</li>
-        <li><b>Check:</b> substitute back and verify the initial conditions.</li>
-      </ol>
-    </div>
-    <div><h3>Cue table</h3><table class="stack"><thead><tr><th>Concept</th><th>Use when</th><th>Course</th></tr></thead><tbody id="tb"></tbody></table></div>
-  </div>
+  <h2 id="treeTitle">Connections</h2>
+  <p class="lede" id="treeLede"></p>
+  <div class="tree" id="tree"></div>
 </section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
@@ -531,7 +513,7 @@ function paint(){
   n.g2.classList.toggle('dim',sel?!nbs.has(n.id):query?!m:!inCourse(n))});
  EP.forEach((e,i)=>{const hot=!!es&&es.has(i);e.p.classList.toggle('hot',hot);e.t.classList.toggle('hot',hot);
   e.p.classList.toggle('dim',sel?!hot:query?true:!(inCourse(byId[e.a])&&inCourse(byId[e.b])))});
- renderTable()}
+ renderTree()}
 const tex=(el,s)=>{try{if(window.katex)katex.render(s,el,{throwOnError:false,displayMode:true});else el.textContent=s}catch(e){el.textContent=s}};
 const btn=id=>`<button data-go="${id}" style="--cc:${cv(byId[id].g)}">${byId[id].l}</button>`;
 const panelHome=()=>{const groups=Object.keys(CL);$('panel').innerHTML=`<h2>How to read the map</h2><p>${N.length} concepts and ${EE.length} connections. Each colour is a topic family; a line means one idea is used to build, evaluate, or apply the other.</p><p>Pick a course above to light up its topics, or click any node for its formula, the cue that tells you to use it, and everything it connects to.</p><h3>Topic families</h3><div class="legend">${groups.map(g=>`<div style="--cc:${cv(g)}"><b></b><span><strong>${CL[g]}</strong> · ${N.filter(n=>n.g===g).length}</span></div>`).join('')}</div><h3>Start with</h3><div class="links">${['lineS','ftcline','green','nodal','maxrel','schro1'].map(btn).join('')}</div>`};
@@ -550,8 +532,25 @@ $('courses').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if
  if(course!=='all'){const ms=N.filter(inCourse),r=map.getBoundingClientRect(),x0=Math.min(...ms.map(n=>n.x-n.w/2))-70,x1=Math.max(...ms.map(n=>n.x+n.w/2))+20,y0=Math.min(...ms.map(n=>n.y))-80,y1=Math.max(...ms.map(n=>n.y))+60;
   k=Math.min(1.1,Math.min(r.width/(x1-x0+80),r.height/(y1-y0)));tx=r.width/2-(x0+x1)/2*k;ty=r.height/2-(y0+y1)/2*k;apply()}else fit()});
 
-function renderTable(){$('tb').innerHTML=N.filter(n=>n.cue&&inCourse(n)).map(n=>`<tr><td><button data-go="${n.id}" style="--cc:${cv(n.g)}">${n.l}</button></td><td>${n.cue}</td><td class="dep">${n.ks.filter(c=>c!=='fin').map(c=>CO[c]).join(', ')||CL[n.g]}${n.s?` · ${n.s}`:''}</td></tr>`).join('')}
-$('tb').addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b){map.scrollIntoView({behavior:'smooth',block:'center'});select(b.dataset.go,true)}});
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const meta=n=>`<div class="meta"><span>${CL[n.g]}</span>${n.ks.filter(c=>c!=='fin').map(c=>`<span>${CO[c]}</span>`).join('')}${n.ks.includes('fin')?'<span>Calc 3 final</span>':''}${n.s?`<span>${esc(n.s)}</span>`:''}</div>`;
+const item=(id,why)=>{const n=byId[id];return `<details data-id="${id}" style="--cc:${cv(n.g)}"><summary><b>${esc(n.l)}</b><small>${why?esc(why)+' · ':''}${CL[n.g]}</small></summary><div class="body"></div></details>`};
+function fillBody(d){const n=byId[d.dataset.id],b=d.querySelector(':scope>.body');if(b.dataset.done)return;b.dataset.done=1;
+ const anc=new Set([sel]);let p=d.parentElement.closest('details[data-id]');while(p){anc.add(p.dataset.id);p=p.parentElement.closest('details[data-id]')}
+ const nb=n.nb.filter(([o])=>!anc.has(o));
+ b.innerHTML=`${meta(n)}<p>${esc(n.d)}</p>${n.cue?`<p><b>Use when:</b> ${esc(n.cue)}</p>`:''}<div class="eq" data-tex="${esc(n.f)}"></div>${n.ex?`<div class="eq" data-tex="${esc(n.ex)}"></div>`:''}<button class="go" data-go="${n.id}" style="--cc:${cv(n.g)}">Show on map</button><div class="sub"><h4>Connects to (${nb.length})</h4>${nb.map(([o,why])=>item(o,why)).join('')}</div>`;
+ b.querySelectorAll('.eq[data-tex]').forEach(e=>tex(e,e.dataset.tex))}
+let treeKey='';
+function renderTree(){const key=sel+'|'+course+'|'+query;if(key===treeKey)return;treeKey=key;const T=$('tree');
+ if(sel){const n=byId[sel];$('treeTitle').textContent='Connections of '+n.l;$('treeLede').innerHTML=`<b>${n.nb.length}</b> direct connections. Open any one to see its formula and its own connections, and keep going as deep as you like.`;
+  T.innerHTML=`<div class="root" style="--cc:${cv(n.g)}">${meta(n)}<h3>${esc(n.l)}</h3><p>${esc(n.d)}</p>${n.cue?`<p><b>Use when:</b> ${esc(n.cue)}</p>`:''}<div class="eq" data-tex="${esc(n.f)}"></div>${n.ex?`<div class="eq" data-tex="${esc(n.ex)}"></div>`:''}</div>${n.nb.map(([o,why])=>item(o,why)).join('')}`;
+  T.querySelectorAll('.root .eq[data-tex]').forEach(e=>tex(e,e.dataset.tex));return}
+ const ms=N.filter(n=>query?(n.l+' '+n.d+' '+(n.cue||'')+' '+(n.s||'')).toLowerCase().includes(query):inCourse(n));
+ $('treeTitle').textContent=query?'Search results':course==='all'?'Connections by topic':'Connections in '+CO[course];
+ $('treeLede').innerHTML=`Select a node on the map to see its connections here, or open a family below. <b>${ms.length}</b> concepts${course!=='all'&&!query?' in this course':''}.`;
+ T.innerHTML=Object.keys(CL).map(g=>{const gs=ms.filter(n=>n.g===g);if(!gs.length)return'';return `<details class="fam" style="--cc:${cv(g)}"${query?' open':''}><summary><b>${CL[g]}</b><small>${gs.length}</small></summary><div class="body">${gs.map(n=>item(n.id,'')).join('')}</div></details>`}).join('')}
+$('tree').addEventListener('toggle',ev=>{const d=ev.target;if(d.open&&d.matches('details[data-id]'))fillBody(d)},true);
+$('tree').addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b){ev.preventDefault();select(b.dataset.go,false);map.scrollIntoView({behavior:'smooth',block:'center'});center(byId[b.dataset.go])}});
 
 panelHome();paint();fit();
 const ro=new ResizeObserver(()=>{if(!sel&&course==='all')fit()});ro.observe(map);
