@@ -485,7 +485,12 @@ N.forEach(n=>{const g=mk('g',{class:'node',tabindex:0,role:'button','aria-label'
 
 // view
 const map=$('map'),world=$('world');let k=1,tx=0,ty=0;
-const apply=()=>{world.setAttribute('transform',`translate(${tx},${ty}) scale(${k})`);const fs=Math.min(90,Math.max(26,15/k));for(const g in hT)hT[g].style.fontSize=Math.min(fs,hT[g].mx)+'px'};
+let boosted=[];
+function boost(){boosted.forEach(n=>n.g2.removeAttribute('transform'));boosted=[];if(!sel)return;
+ const n0=byId[sel],grow=(n,f)=>{f=Math.min(8,f);if(f>1.001){n.g2.setAttribute('transform',`translate(${n.x},${n.y}) scale(${f}) translate(${-n.x},${-n.y})`);boosted.push(n)}};
+ n0.nb.forEach(([o])=>grow(byId[o],12/(15*k)));grow(n0,Math.max(1.12,15/(15*k)));
+ const lf=Math.min(8,Math.max(1,12/(13*k)));EP.forEach(e=>{if(e.t.classList.contains('hot'))e.t.style.fontSize=13*lf+'px';else e.t.style.fontSize=''})}
+const apply=()=>{world.setAttribute('transform',`translate(${tx},${ty}) scale(${k})`);boost();const fs=Math.min(90,Math.max(26,15/k));for(const g in hT)hT[g].style.fontSize=Math.min(fs,hT[g].mx)+'px'};
 const zoomAt=(px,py,f)=>{const k2=Math.min(3,Math.max(.06,k*f));tx=px-(px-tx)*(k2/k);ty=py-(py-ty)*(k2/k);k=k2;apply()};
 const fit=()=>{const r=map.getBoundingClientRect();k=Math.min(r.width/W,r.height/H)*.97;tx=(r.width-W*k)/2;ty=(r.height-H*k)/2;apply()};
 const center=(n,k2)=>{const r=map.getBoundingClientRect();k=k2||Math.max(k,.85);tx=r.width/2-n.x*k;ty=r.height/2-n.y*k;apply()};
@@ -518,7 +523,7 @@ function paint(){
 const tex=(el,s)=>{try{if(window.katex)katex.render(s,el,{throwOnError:false,displayMode:true});else el.textContent=s}catch(e){el.textContent=s}};
 const btn=id=>`<button data-go="${id}" style="--cc:${cv(byId[id].g)}">${byId[id].l}</button>`;
 const panelHome=()=>{const groups=Object.keys(CL);$('panel').innerHTML=`<h2>How to read the map</h2><p>${N.length} concepts and ${EE.length} connections. Each colour is a topic family; a line means one idea is used to build, evaluate, or apply the other.</p><p>Pick a course above to light up its topics, or click any node for its formula, the cue that tells you to use it, and everything it connects to.</p><h3>Topic families</h3><div class="legend">${groups.map(g=>`<div style="--cc:${cv(g)}"><b></b><span><strong>${CL[g]}</strong> · ${N.filter(n=>n.g===g).length}</span></div>`).join('')}</div><h3>Start with</h3><div class="links">${['lineS','ftcline','green','nodal','maxrel','schro1'].map(btn).join('')}</div>`};
-function select(id,go){sel=id;paint();if(!id){panelHome();return}
+function select(id,go){sel=id;paint();if(id){const L=$('nodes');byId[id].nb.forEach(([o])=>L.append(byId[o].g2));L.append(byId[id].g2)}boost();if(!id){panelHome();return}
  const n=byId[id];
  $('panel').innerHTML=`<p class="tag" style="color:${cv(n.g)}">${CL[n.g]}</p><h2>${n.l}</h2><div class="badges">${n.ks.map(c=>`<span>${CO[c]}</span>`).join('')}${n.s?`<span>${n.s}</span>`:''}</div><p>${n.d}</p>${n.cue?`<h3>Use when</h3><p>${n.cue}</p>`:''}<h3>Key formula</h3><div class="eq" id="ef"></div>${n.ex?`<h3>Example</h3><div class="eq" id="ee"></div>`:''}<h3>Connects to</h3><div class="links">${n.nb.map(([o,lab])=>`<button data-go="${o}" style="--cc:${cv(byId[o].g)}">${byId[o].l}${lab?`<small>${lab}</small>`:''}</button>`).join('')}</div>`;
  tex($('ef'),n.f);if(n.ex)tex($('ee'),n.ex);$('panel').scrollTop=0;if(go)center(n)}
