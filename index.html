@@ -46,7 +46,7 @@ button{font:inherit;color:inherit}
   <p>Sixteen courses of engineering and science on one map. Every concept is wired to the math it is built on and to every place it shows up again: the same gradient runs through Calc 3, circuits, heat transfer, and semiconductors. Pick a course to light it up, click any topic to follow its lines.</p>
   <div class="tools">
     <input id="q" type="search" placeholder="Search a concept" aria-label="Search">
-    <div class="zb"><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button><button id="fit" class="wide">Fit</button><button id="m3" class="wide" aria-pressed="false" title="Switch between flat and 3D map">3D</button></div>
+    <div class="zb"><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button><button id="fit" class="wide">Fit</button><button id="lay" class="wide" aria-pressed="false" title="Switch between the web and the original box layout">Boxes</button><button id="m3" class="wide" aria-pressed="false" title="Switch between flat and 3D map">3D</button></div>
   </div>
   <p class="note" id="src" hidden></p>
 </header>
@@ -71,7 +71,7 @@ button{font:inherit;color:inherit}
 #map canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hint3{display:none;position:absolute;left:14px;bottom:10px;margin:0;font-size:13px;color:var(--mute);background:color-mix(in srgb,var(--bg) 80%,transparent);padding:4px 10px;border-radius:8px;pointer-events:none}
 #map.is3d .hint3{display:block}
-#m3[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#lay[aria-pressed=true],#m3[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .node{cursor:pointer}
 .node rect{fill:var(--card);stroke:var(--nc);stroke-width:2}
 .node text{font:500 15px Inter,sans-serif;fill:var(--ink);pointer-events:none}
@@ -84,7 +84,7 @@ button{font:inherit;color:inherit}
 .elab.hot{display:block}
 .dim{opacity:.12}
 .htitle{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:96px;pointer-events:none;paint-order:stroke;stroke:var(--ground);stroke-width:6px}
-.web{fill:none;stroke:var(--ink);stroke-opacity:.09;stroke-width:1;vector-effect:non-scaling-stroke}.web.strong{stroke-opacity:.2;stroke-width:1.4}
+.btitle{font-family:"Space Grotesk",sans-serif;font-weight:700;pointer-events:none}
 .webbg{opacity:.55;pointer-events:none}:root[data-theme=dark] .webbg{opacity:.45}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .webbg{opacity:.45}}
 #panel{border-left:1px solid var(--line);background:var(--bg);overflow-y:auto;padding:22px}
 #panel .tag{font-size:13px;font-weight:600;margin:0 0 6px}
@@ -512,30 +512,49 @@ const cv=g=>`var(--${g})`;
 // ---- web background: color gradient, threads, family labels ----
 const probe=document.createElement('span');probe.style.display='none';document.body.append(probe);
 const rgb=c=>{probe.style.color=c;return getComputedStyle(probe).color};
-const bgImg=mk('image',{x:-RMAX,y:-RMAX,width:2*RMAX,height:2*RMAX,class:'webbg',preserveAspectRatio:'none'});$('hulls').append(bgImg);
+const gWeb=mk('g',{}),gBox=mk('g',{});$('hulls').append(gWeb,gBox);
+const bgImg=mk('image',{x:-RMAX,y:-RMAX,width:2*RMAX,height:2*RMAX,class:'webbg',preserveAspectRatio:'none'});gWeb.append(bgImg);
+const CENTER=order[0];
+// each family's wedge color fades inward to the center topic's color
 function paintBg(){const S=1024,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');if(!x.createConicGradient)return;
  const g=x.createConicGradient(0,S/2,S/2);GO.forEach(k=>{const [s0,s1]=SEC[k],col=rgb(cv(k));g.addColorStop(Math.min(1,(s0+s1)/2/TAU),col)});g.addColorStop(1,rgb(cv(GO[0])));g.addColorStop(0,rgb(cv(GO[GO.length-1])));
- x.fillStyle=g;x.fillRect(0,0,S,S);x.globalCompositeOperation='destination-in';const rg=x.createRadialGradient(S/2,S/2,0,S/2,S/2,S/2);rg.addColorStop(0,'rgba(0,0,0,.15)');rg.addColorStop(.25,'rgba(0,0,0,.55)');rg.addColorStop(.85,'rgba(0,0,0,.4)');rg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=rg;x.fillRect(0,0,S,S);
+ x.fillStyle=g;x.fillRect(0,0,S,S);
+ const cc=rgb(cv(CENTER.g)).match(/[\d.]+/g),cg=x.createRadialGradient(S/2,S/2,0,S/2,S/2,S/2);
+ [[0,1],[.12,.95],[.35,.6],[.62,.22],[.85,0]].forEach(([o,a])=>cg.addColorStop(o,`rgba(${cc[0]},${cc[1]},${cc[2]},${a})`));x.fillStyle=cg;x.fillRect(0,0,S,S);
+ x.globalCompositeOperation='destination-in';const rg=x.createRadialGradient(S/2,S/2,0,S/2,S/2,S/2);rg.addColorStop(0,'rgba(0,0,0,.55)');rg.addColorStop(.8,'rgba(0,0,0,.45)');rg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=rg;x.fillRect(0,0,S,S);
  bgImg.setAttribute('href',c.toDataURL())}
-{const G=$('hulls'),SP=48,rs=[...RINGS.map(R=>R.r).filter(Boolean),RMAX];
- for(let i=0;i<SP;i++){const t=i/SP*TAU;G.append(mk('line',{class:'web',x1:0,y1:0,x2:Math.cos(t)*RMAX,y2:Math.sin(t)*RMAX}))}
- GO.forEach(g=>{const t=SEC[g][0];G.append(mk('line',{class:'web strong',x1:0,y1:0,x2:Math.cos(t)*RMAX,y2:Math.sin(t)*RMAX}))});
- rs.forEach(r=>{const pts=[];for(let i=0;i<SP;i++){const t=i/SP*TAU,rr=r*(1-.025*Math.cos(i*2.1));pts.push((Math.cos(t)*rr).toFixed(1)+','+(Math.sin(t)*rr).toFixed(1))}G.append(mk('polygon',{class:'web',points:pts.join(' ')}))})}
 const hT={};
 GO.forEach(g=>{const t=(SEC[g][0]+SEC[g][1])/2,r=RMAX+70,c=Math.cos(t),sn=Math.sin(t);
- const el=mk('text',{class:'htitle',x:c*r,y:sn*r+(sn>.3?30:sn<-.3?-6:12),'text-anchor':c>.35?'start':c<-.35?'end':'middle',style:`fill:${cv(g)}`});el.textContent=CL[g];hT[g]=el;$('hulls').append(el)});
+ const el=mk('text',{class:'htitle',x:c*r,y:sn*r+(sn>.3?30:sn<-.3?-6:12),'text-anchor':c>.35?'start':c<-.35?'end':'middle',style:`fill:${cv(g)}`});el.textContent=CL[g];hT[g]=el;gWeb.append(el)});
 {const placed=[];GO.forEach(g=>{const el=hT[g],t=(SEC[g][0]+SEC[g][1])/2;let r=RMAX+70;
  for(let tries=0;tries<6;tries++){const c=Math.cos(t),sn=Math.sin(t);el.setAttribute('x',c*r);el.setAttribute('y',sn*r+(sn>.3?60:sn<-.3?-10:30));
   const b=el.getBBox();if(!placed.some(p=>b.x<p.x+p.width+20&&p.x<b.x+b.width+20&&b.y<p.y+p.height+6&&p.y<b.y+b.height+6))break;r+=120}
  placed.push(el.getBBox())})}
-{let x0=-RMAX,y0=-RMAX,x1=RMAX,y1=RMAX;for(const g in hT){const b=hT[g].getBBox();x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.width);y1=Math.max(y1,b.y+b.height)}X0=x0-30;Y0=y0-30;W=x1-x0+60;H=y1-y0+60}
+const VIEW={};
+{let x0=-RMAX,y0=-RMAX,x1=RMAX,y1=RMAX;for(const g in hT){const b=hT[g].getBBox();x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.width);y1=Math.max(y1,b.y+b.height)}VIEW.web=[x0-30,y0-30,x1-x0+60,y1-y0+60]}
+N.forEach(n=>{n.wx=n.x;n.wy=n.y});
+// ---- original box layout: one box per topic family, in rows ----
+const LAY=[[['alg',1],['trig',1],['c1',1],['tech',2],['app',1],['seq',2],['pp',1]],[['vg',2],['pd',2],['c3',3],['ea',3]],[['de',3],['es',3],['em',2],['phy',1],['adv',1]],[['meb',2],['thm',3],['trn',2],['mph',3],['ipl',3]],[['pch',3],['ast',3],['dat',1],['org',3],['eem',3]]];
+const bT={};{const CW=380,RH=96,PAD=26,HEAD=72,GX=90,GY=130;let Wb=0,y0=0;
+ for(const row of LAY){let x0=0,rh=0;for(const [g,cols] of row){const ms=N.filter(n=>n.g===g),rows=Math.ceil(ms.length/cols);
+  ms.forEach((n,i)=>{n.gx=x0+PAD+(i%cols)*CW+CW/2;n.gy=y0+HEAD+Math.floor(i/cols)*RH+RH/2-12});
+  const w=cols*CW+2*PAD,h=HEAD+rows*RH+PAD-24;
+  gBox.append(mk('rect',{x:x0,y:y0,width:w,height:h,rx:26,style:`fill:color-mix(in srgb,${cv(g)} 9%,transparent)`}));
+  const t=mk('text',{class:'btitle',x:x0+22,y:y0+44,style:`fill:${cv(g)}`});t.textContent=CL[g];t.mx=(w-44)/(CL[g].length*.6);gBox.append(t);bT[g]=t;
+  x0+=w+GX;rh=Math.max(rh,h)}Wb=Math.max(Wb,x0-GX);y0+=rh+GY}
+ VIEW.box=[-40,-40,Wb+80,y0-GY+80]}
 const geo=(ax,ay,bx,by)=>{const dx=bx-ax,dy=by-ay,L=Math.hypot(dx,dy)||1,o=Math.min(60,L*.06),cx=(ax+bx)/2-dy/L*o,cy=(ay+by)/2+dx/L*o;return{d:`M${ax},${ay} Q${cx},${cy} ${bx},${by}`,lx:(ax+bx)/4+cx/2,ly:(ay+by)/4+cy/2+4}};
-const EP=EE.map(e=>{const a=byId[e[0]],b=byId[e[1]],G=geo(a.x,a.y,b.x,b.y);
- const p=mk('path',{class:'edge',d:G.d});$('edges').append(p);
- const t=mk('text',{class:'elab',x:G.lx,y:G.ly,'text-anchor':'middle'});t.textContent=e[2];$('elabs').append(t);return{p,t,a:e[0],b:e[1],G}});
+const EP=EE.map(e=>{const p=mk('path',{class:'edge'});$('edges').append(p);
+ const t=mk('text',{class:'elab','text-anchor':'middle'});t.textContent=e[2];$('elabs').append(t);return{p,t,a:e[0],b:e[1],G:null}});
 N.forEach(n=>{const g=mk('g',{class:'node',tabindex:0,role:'button','aria-label':n.l,'data-id':n.id,style:`--nc:${cv(n.g)}`});
- g.append(mk('rect',{x:n.x-n.w/2,y:n.y-n.h/2,width:n.w,height:n.h,rx:12}));const t=mk('text',{x:n.x,y:n.y+5,'text-anchor':'middle'});t.textContent=n.l;g.append(t);
+ n.r2=mk('rect',{width:n.w,height:n.h,rx:12});n.t2=mk('text',{'text-anchor':'middle'});n.t2.textContent=n.l;g.append(n.r2,n.t2);
  g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();select(n.id,true)}});n.g2=g;$('nodes').append(g)});
+let LAYOUT='web';
+function setLayout(m){LAYOUT=m;const web=m==='web';gWeb.style.display=web?'':'none';gBox.style.display=web?'none':'';
+ N.forEach(n=>{n.x=web?n.wx:n.gx;n.y=web?n.wy:n.gy;n.r2.setAttribute('x',n.x-n.w/2);n.r2.setAttribute('y',n.y-n.h/2);n.t2.setAttribute('x',n.x);n.t2.setAttribute('y',n.y+5)});
+ EP.forEach(e=>{const a=byId[e.a],b=byId[e.b];e.G=geo(a.x,a.y,b.x,b.y);e.p.setAttribute('d',e.G.d);e.t.setAttribute('x',e.G.lx);e.t.setAttribute('y',e.G.ly)});
+ [X0,Y0,W,H]=VIEW[m];const btn=document.getElementById('lay');if(btn){btn.setAttribute('aria-pressed',!web);btn.textContent=web?'Boxes':'Web'}}
+setLayout('web');
 paintBg();new MutationObserver(()=>{paintBg();if(window.recolor3)recolor3()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{paintBg();if(window.recolor3)recolor3()});
 
@@ -557,7 +576,7 @@ function boost(){boosted.forEach(n=>{n.g2.removeAttribute('transform');n.ox=n.oy
  const lf=Math.min(8,Math.max(1,12/(13*k)));
  n0.nb.forEach(([o,,i])=>{const e=EP[i],a=byId[e.a],b=byId[e.b],G=geo(a.x+a.ox,a.y+a.oy,b.x+b.ox,b.y+b.oy);e.p.setAttribute('d',G.d);e.t.setAttribute('x',G.lx);e.t.setAttribute('y',G.ly);shifted.add(i)});
  EP.forEach(e=>{e.t.style.fontSize=e.t.classList.contains('hot')?13*lf+'px':''})}
-const apply=()=>{world.setAttribute('transform',`translate(${tx},${ty}) scale(${k})`);boost();const fs=Math.min(96,Math.max(40,16/k));for(const g in hT)hT[g].style.fontSize=fs+'px'};
+const apply=()=>{world.setAttribute('transform',`translate(${tx},${ty}) scale(${k})`);boost();const fs=Math.min(96,Math.max(40,16/k));for(const g in hT)hT[g].style.fontSize=fs+'px';const fb=Math.min(90,Math.max(26,15/k));for(const g in bT)bT[g].style.fontSize=Math.min(fb,bT[g].mx)+'px'};
 const zoomAt=(px,py,f)=>{const k2=Math.min(3,Math.max(.06,k*f));tx=px-(px-tx)*(k2/k);ty=py-(py-ty)*(k2/k);k=k2;apply()};
 const fit=()=>{const r=map.getBoundingClientRect();k=Math.min(r.width/W,r.height/H)*.98;tx=(r.width-W*k)/2-X0*k;ty=(r.height-H*k)/2-Y0*k;apply()};
 const center=(n,k2)=>{if(is3D)return center3(n);const r=map.getBoundingClientRect();k=k2||Math.max(k,.85);tx=r.width/2-n.x*k;ty=r.height/2-n.y*k;apply()};
@@ -637,7 +656,7 @@ $('tree').addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');i
 
 // ---- 3D mode: the web lifted into a tent, hubs highest ----
 let is3D=false;const C3=$('c3'),X3=C3.getContext('2d'),V={yaw:-.5,pitch:.95,zoom:1,px:0,py:0};
-const ZH=RMAX*.6;N.forEach(n=>{const rr=Math.min(1,Math.hypot(n.x,n.y)/RMAX);n.z=ZH*Math.pow(1-rr,1.7)});
+const ZH=RMAX*.6;N.forEach(n=>{const rr=Math.min(1,Math.hypot(n.wx,n.wy)/RMAX);n.z=ZH*Math.pow(1-rr,1.7)});
 const COL={};let INK='rgb(0,0,0)',CARD='rgb(255,255,255)',BG='rgb(255,255,255)',raf=0,scr=[];
 const al=(c,a)=>{const m=c.match(/[\d.]+/g)||[0,0,0];return `rgba(${m[0]},${m[1]},${m[2]},${a})`};
 window.recolor3=()=>{GO.forEach(g=>COL[g]=rgb(cv(g)));INK=rgb('var(--ink)');CARD=rgb('var(--card)');BG=rgb('var(--ground)');req3()};
@@ -650,16 +669,13 @@ function draw3(){raf=0;const r=C3.getBoundingClientRect(),dpr=devicePixelRatio||
  const base=Math.min(r.width,r.height)/(2.3*RMAX)*V.zoom,ox=r.width/2+V.px,oy=r.height/2+V.py;VB={base,ox,oy};
  const S=(x,y,z)=>{const p=proj(x,y,z);return[ox+p[0]*base,oy+p[1]*base,p[2],p[3]]};
  // ground web
- X3.lineWidth=1;X3.strokeStyle=al(INK,.07);const SP=48;
- [...RINGS.map(R=>R.r).filter(Boolean),RMAX].forEach(rr=>{X3.beginPath();for(let i=0;i<=SP;i++){const t=i/SP*TAU,q=S(Math.cos(t)*rr,Math.sin(t)*rr,0);i?X3.lineTo(q[0],q[1]):X3.moveTo(q[0],q[1])}X3.stroke()});
- for(let i=0;i<SP;i++){const t=i/SP*TAU,a=S(0,0,0),b=S(Math.cos(t)*RMAX,Math.sin(t)*RMAX,0);X3.beginPath();X3.moveTo(a[0],a[1]);X3.lineTo(b[0],b[1]);X3.stroke()}
  const GL=[];GO.forEach(g=>{const t=(SEC[g][0]+SEC[g][1])/2,q=S(Math.cos(t)*(RMAX+90),Math.sin(t)*(RMAX+90),0);GL.push([g,q])});
- const P={};N.forEach(n=>{P[n.id]=S(n.x,n.y,n.z)});
+ const P={};N.forEach(n=>{P[n.id]=S(n.wx,n.wy,n.z)});
  const nbs=sel?new Set([sel,...byId[sel].nb.map(x=>x[0])]):null,es=sel?new Set(byId[sel].nb.map(x=>x[2])):null;
  const mt=n=>(n.l+' '+n.d+' '+(n.cue||'')+' '+(n.s||'')+' '+CL[n.g]).toLowerCase().includes(query);
  const vis=n=>sel?nbs.has(n.id):query?mt(n):inCourse(n);
  // drop threads from each node to the ground
- X3.strokeStyle=al(INK,.05);N.forEach(n=>{if(!vis(n))return;const a=P[n.id],b=S(n.x,n.y,0);X3.beginPath();X3.moveTo(a[0],a[1]);X3.lineTo(b[0],b[1]);X3.stroke()});
+ X3.strokeStyle=al(INK,.05);N.forEach(n=>{if(!vis(n))return;const a=P[n.id],b=S(n.wx,n.wy,0);X3.beginPath();X3.moveTo(a[0],a[1]);X3.lineTo(b[0],b[1]);X3.stroke()});
  EE.forEach((e,i)=>{const A=byId[e[0]],B=byId[e[1]],a=P[e[0]],b=P[e[1]],hot=es&&es.has(i);
   X3.strokeStyle=hot?al(INK,.85):al(INK,!sel&&!query&&vis(A)&&vis(B)?.14:.035);X3.lineWidth=hot?2:1;X3.beginPath();X3.moveTo(a[0],a[1]);X3.lineTo(b[0],b[1]);X3.stroke()});
  const few=!sel&&N.filter(vis).length<=45;const ord=[...N].sort((a,b)=>P[a.id][3]-P[b.id][3]);scr=[];const LB=[],free=(x,y,w,h)=>{if(LB.some(q=>x<q[0]+q[2]&&q[0]<x+w&&y<q[1]+q[3]&&q[1]<y+h))return false;LB.push([x,y,w,h]);return true};
@@ -680,12 +696,13 @@ function draw3(){raf=0;const r=C3.getBoundingClientRect(),dpr=devicePixelRatio||
 function pick3(x,y){for(let i=scr.length-1;i>=0;i--){const q=scr[i];if(q.bw?(x>=q.bx&&x<=q.bx+q.bw&&y>=q.by&&y<=q.by+q.bh):Math.hypot(x-q.x,y-q.y)<=q.r)return q.id}return null}
 function zoom3(mx,my,f){const r=C3.getBoundingClientRect(),z=Math.min(14,Math.max(.35,V.zoom*f));f=z/V.zoom;const cx=mx-r.width/2,cy=my-r.height/2;V.px=cx-(cx-V.px)*f;V.py=cy-(cy-V.py)*f;V.zoom=z;req3()}
 function reset3(){Object.assign(V,{yaw:-.5,pitch:.95,zoom:1,px:0,py:0});req3()}
-function center3(n){const p=proj(n.x,n.y,n.z);V.zoom=Math.max(V.zoom,2.2);const r=C3.getBoundingClientRect(),base=Math.min(r.width,r.height)/(2.3*RMAX)*V.zoom;V.px=-p[0]*base;V.py=-p[1]*base;req3()}
+function center3(n){const p=proj(n.wx,n.wy,n.z);V.zoom=Math.max(V.zoom,2.2);const r=C3.getBoundingClientRect(),base=Math.min(r.width,r.height)/(2.3*RMAX)*V.zoom;V.px=-p[0]*base;V.py=-p[1]*base;req3()}
 function set3D(on){is3D=on;$('svg').style.display=on?'none':'';C3.hidden=!on;map.classList.toggle('is3d',on);$('m3').setAttribute('aria-pressed',on);$('m3').textContent=on?'2D':'3D';if(on)recolor3();else fit();try{localStorage.setItem('xl-3d',on?'1':'')}catch(e){}}
 $('m3').onclick=()=>set3D(!is3D);
+$('lay').onclick=()=>{if(is3D)set3D(false);setLayout(LAYOUT==='web'?'box':'web');try{localStorage.setItem('xl-layout',LAYOUT)}catch(e){}select(sel);fit()};
 C3.addEventListener('contextmenu',ev=>ev.preventDefault());
 
-panelHome();paint();fit();try{if(localStorage.getItem('xl-3d'))set3D(true)}catch(e){}
+panelHome();paint();fit();try{if(localStorage.getItem('xl-layout')==='box'){setLayout('box');fit()}if(localStorage.getItem('xl-3d'))set3D(true)}catch(e){}
 const ro=new ResizeObserver(()=>{if(is3D)req3();else if(!sel&&course==='all')fit()});ro.observe(map);
 }
 </script>
