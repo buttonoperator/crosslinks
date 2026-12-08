@@ -100,7 +100,8 @@ button{font:inherit;color:inherit}
 .lod-far .node rect,.lod-mid .node rect{fill:color-mix(in srgb,var(--nc) 30%,var(--card))}
 .lod-far .node.st-future rect,.lod-mid .node.st-future rect{fill:var(--ground)}
 .lod-far .glabel{display:none}.lod-far .edge:not(.hot){stroke-opacity:.07}.lod-far .thread{stroke-opacity:.18}
-.lod-mid .flabel{opacity:.55}.lod-mid .edge:not(.hot){stroke-opacity:.12}
+.lod-mid .flabel{opacity:.4}.lod-mid .glabel{opacity:.75}.lod-mid .edge:not(.hot){stroke-opacity:.12}
+.tl{display:none;font-family:Inter,sans-serif;font-weight:500;fill:var(--ink);paint-order:stroke;stroke:var(--ground);stroke-width:.32em;stroke-linejoin:round;pointer-events:none}.tl.on{display:block}
 .lod-near .flabel{opacity:.16}.lod-near .glabel{opacity:.3}.lod-near .bridge{stroke-opacity:.12}
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;width:calc(100% - 48px);margin:0 auto;border:1px solid var(--line);border-radius:14px;overflow:hidden;height:calc(100vh - 140px);min-height:480px}
 #map{position:relative;background:var(--ground);touch-action:none;cursor:grab;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -718,15 +719,16 @@ const EE=E.filter(e=>byId[e[0]]&&byId[e[1]]);
 EE.forEach((e,i)=>{byId[e[0]].nb.push([e[1],e[2],i]);byId[e[1]].nb.push([e[0],e[2],i])});N.forEach(n=>n.dg=n.nb.length);
 
 // ---------- layout: topics orbit their family, families orbit their field, fields form a web ----------
-function layoutFamily(ms,cw,ch){ms.sort((a,b)=>b.dg-a.dg||a.l.localeCompare(b.l));
+const SC=1.6;
+function layoutFamily(ms,cw,ch){ms.forEach(n=>{n.cw=n.w*SC;n.ch=n.h*SC});ms.sort((a,b)=>b.dg-a.dg||a.l.localeCompare(b.l));
  let r=Math.max(130,cw/2+50),i=0,ring=0;
- while(i<ms.length){const cap=TAU*r*.62;let used=0;const L=[];while(i<ms.length&&(used+ms[i].w+28<=cap||!L.length)){used+=ms[i].w+28;L.push(ms[i++])}
-  L.forEach((n,j)=>{const t=ring*.55+j/L.length*TAU;n.lx=n.tlx=Math.cos(t)*r*1.25;n.ly=n.tly=Math.sin(t)*r*.8});r+=100;ring++}
- const C={lx:0,ly:0,w:cw,h:ch,fixed:true},A=[C,...ms];
- for(let it=0;it<170;it++){for(let a=0;a<A.length;a++)for(let b=a+1;b<A.length;b++){const P=A[a],Q=A[b];const ox=(P.w+Q.w)/2+16-Math.abs(P.lx-Q.lx);if(ox<=0)continue;const oy=(P.h+Q.h)/2+14-Math.abs(P.ly-Q.ly);if(oy<=0)continue;
+ while(i<ms.length){const cap=TAU*r*.62;let used=0;const L=[];while(i<ms.length&&(used+ms[i].cw+28<=cap||!L.length)){used+=ms[i].cw+28;L.push(ms[i++])}
+  L.forEach((n,j)=>{const t=ring*.55+j/L.length*TAU;n.lx=n.tlx=Math.cos(t)*r*1.25;n.ly=n.tly=Math.sin(t)*r*.8});r+=100*SC;ring++}
+ const C={lx:0,ly:0,cw,ch,fixed:true},A=[C,...ms];
+ for(let it=0;it<170;it++){for(let a=0;a<A.length;a++)for(let b=a+1;b<A.length;b++){const P=A[a],Q=A[b];const ox=(P.cw+Q.cw)/2+16-Math.abs(P.lx-Q.lx);if(ox<=0)continue;const oy=(P.ch+Q.ch)/2+14-Math.abs(P.ly-Q.ly);if(oy<=0)continue;
    const pa=P.fixed?0:Q.fixed?1:.5,pb=1-pa;if(ox<oy){const s=(P.lx<Q.lx?-1:1)*ox;P.lx+=s*pa;Q.lx-=s*pb}else{const s=(P.ly<Q.ly?-1:1)*oy;P.ly+=s*pa;Q.ly-=s*pb}}
   ms.forEach(n=>{n.lx+=(n.tlx-n.lx)*.03;n.ly+=(n.tly-n.ly)*.03})}
- return Math.max(...ms.map(n=>Math.hypot(n.lx,n.ly)+n.w/2))+34}
+ return Math.max(...ms.map(n=>Math.hypot(n.lx,n.ly)+n.cw/2))+34}
 const FAM={};
 FIELDS.forEach(F=>{F.fams=F.fams.filter(g=>N.some(n=>n.g===g));const flw=F.name.length*21+60;F.flw=flw;
  if(F.fams.length===1){const g=F.fams[0];FAM[g]={rf:layoutFamily(N.filter(n=>n.g===g),flw,80),x:0,y:0,solo:true}}
@@ -791,8 +793,9 @@ const EP=EE.map(e=>{const p=mk('path',{class:'edge'});$('edges').append(p);const
 N.forEach(n=>{const g=mk('g',{class:'node',tabindex:0,role:'button','aria-label':n.l,'data-id':n.id,style:`--nc:${cv(n.g)}`});
  n.r2=mk('rect',{width:n.w,height:n.h,rx:12});n.t2=mk('text',{'text-anchor':'middle'});n.t2.textContent=n.l;g.append(n.r2,n.t2);
  g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();select(n.id,true)}});n.g2=g;$('nodes').append(g)});
+const gTL=mk('g',{class:'tlabels'});$('world').append(gTL);N.forEach(n=>{n.tl=mk('text',{class:'tl','text-anchor':'middle','dominant-baseline':'central'});n.tl.textContent=n.l;n.tl.style.setProperty('--nc',cv(n.g));gTL.append(n.tl)});
 let LAYOUT='web';
-function setLayout(m){LAYOUT=m;const web=m==='web';gWeb.style.display=gLab.style.display=web?'':'none';gBox.style.display=web?'none':'';
+function setLayout(m){LAYOUT=m;const web=m==='web';gWeb.style.display=gLab.style.display=web?'':'none';N.forEach(n=>{n.tl.setAttribute('x',web?n.wx:n.gx);n.tl.setAttribute('y',web?n.wy:n.gy)});gBox.style.display=web?'none':'';
  N.forEach(n=>{n.x=web?n.wx:n.gx;n.y=web?n.wy:n.gy;n.r2.setAttribute('x',n.x-n.w/2);n.r2.setAttribute('y',n.y-n.h/2);n.t2.setAttribute('x',n.x);n.t2.setAttribute('y',n.y+5)});
  EP.forEach(e=>{const a=byId[e.a],b=byId[e.b];e.G=geo(a.x,a.y,b.x,b.y);e.p.setAttribute('d',e.G.d);e.t.setAttribute('x',e.G.lx);e.t.setAttribute('y',e.G.ly)});
  [X0,Y0,W,H]=VIEW[m];const b=$('lay');b.setAttribute('aria-pressed',!web);b.textContent=web?'Boxes':'Web'}
@@ -800,11 +803,13 @@ setLayout('web');
 
 // ---------- view ----------
 const map=$('map'),world=$('world'),svg=$('svg');let k=1,tx=0,ty=0,LOD='';
-let boosted=[],shifted=new Set();
-function boost(){boosted.forEach(n=>{n.g2.removeAttribute('transform');n.ox=n.oy=0});boosted=[];
+let boosted=[],shifted=new Set(),BS=1;
+const setT=(n,s)=>{if(s===1&&!n.ox&&!n.oy)n.g2.removeAttribute('transform');else n.g2.setAttribute('transform',`translate(${n.x+n.ox},${n.y+n.oy}) scale(${s}) translate(${-n.x},${-n.y})`)};
+function baseScale(){const s=LAYOUT==='web'&&LOD==='near'?Math.min(SC,Math.max(1,11/(15*k))):1;if(Math.abs(s-BS)>.01){BS=s;N.forEach(n=>{if(!boosted.includes(n))setT(n,BS)})}}
+function boost(){boosted.forEach(n=>{n.ox=n.oy=0;setT(n,BS)});boosted=[];
  shifted.forEach(i=>{const e=EP[i];e.p.setAttribute('d',e.G.d);e.t.setAttribute('x',e.G.lx);e.t.setAttribute('y',e.G.ly)});shifted=new Set();if(!sel)return;
  const n0=byId[sel],set=[n0,...n0.nb.map(([o])=>byId[o])];
- set.forEach(n=>{n.sf=Math.min(10,Math.max(1,(n===n0?15:12)/(15*k)));if(n===n0)n.sf=Math.max(1.12,n.sf);n.ox=n.oy=0});
+ set.forEach(n=>{n.sf=Math.min(10,Math.max(BS,(n===n0?15:12)/(15*k)));if(n===n0)n.sf=Math.max(1.12*BS,n.sf);n.ox=n.oy=0});
  const gap=6/k;
  for(let it=0;it<60;it++){let any=false;
   for(let a=0;a<set.length;a++)for(let b=a+1;b<set.length;b++){const A=set[a],B=set[b];
@@ -812,16 +817,16 @@ function boost(){boosted.forEach(n=>{n.g2.removeAttribute('transform');n.ox=n.oy
    if(ox>0&&oy>0){any=true;const dir=((B.y+B.oy)>=(A.y+A.oy))?1:-1,push=oy/2+.5;
     if(A===n0){B.oy+=dir*oy+dir}else if(B===n0){A.oy-=dir*oy+dir}else{A.oy-=dir*push;B.oy+=dir*push}}}
   if(!any)break}
- set.forEach(n=>{if(n.sf>1.001||n.ox||n.oy){n.g2.setAttribute('transform',`translate(${n.x+n.ox},${n.y+n.oy}) scale(${n.sf}) translate(${-n.x},${-n.y})`);boosted.push(n)}});
+ set.forEach(n=>{setT(n,n.sf);boosted.push(n)});
  const lf=Math.min(10,Math.max(1,12/(13*k)));
  n0.nb.forEach(([o,,i])=>{const e=EP[i],a=byId[e.a],b=byId[e.b],G=geo(a.x+a.ox,a.y+a.oy,b.x+b.ox,b.y+b.oy);e.p.setAttribute('d',G.d);e.t.setAttribute('x',G.lx);e.t.setAttribute('y',G.ly);shifted.add(i)});
  EP.forEach(e=>{e.t.style.fontSize=e.t.classList.contains('hot')?13*lf+'px':''})}
-const apply=()=>{world.setAttribute('transform',`translate(${tx},${ty}) scale(${k})`);boost();
- const lod=k<.085?'far':k<.32?'mid':'near';if(lod!==LOD){LOD=lod;svg.setAttribute('class','lod-'+lod)}
+const apply=()=>{world.setAttribute('transform',`translate(${tx},${ty}) scale(${k})`);
+ const lod=k<.085?'far':k<.42?'mid':'near';if(lod!==LOD){LOD=lod;svg.setAttribute('class','lod-'+lod)}baseScale();boost();reqTL();
  const fm=map.clientWidth<640?9:16;for(const f in fT)fT[f].style.fontSize=Math.max(fm/k,Math.min(28/k,fT[f].mx))+'px';
  for(const g in hT)hT[g].style.fontSize=Math.max(11/k,Math.min(15/k,hT[g].mx))+'px';
  const fb=Math.min(90,Math.max(26,15/k));for(const g in bT)bT[g].style.fontSize=Math.min(fb,bT[g].mx)+'px'};
-const kMin=()=>{const r=map.getBoundingClientRect();return Math.min(r.width/W,r.height/H)*.75};
+const kMin=()=>{const r=map.getBoundingClientRect();return Math.min(r.width/W,r.height/H)/1.1};
 const zoomAt=(px,py,f)=>{const k2=Math.min(3,Math.max(kMin(),k*f));tx=px-(px-tx)*(k2/k);ty=py-(py-ty)*(k2/k);k=k2;apply()};
 const zoomBox=(x0,y0,x1,y1,cap)=>{const r=map.getBoundingClientRect();k=Math.min(cap||1.1,r.width/(x1-x0),r.height/(y1-y0))*.96;tx=r.width/2-(x0+x1)/2*k;ty=r.height/2-(y0+y1)/2*k;apply()};
 const fit=()=>zoomBox(X0,Y0,X0+W,Y0+H,3);
@@ -844,6 +849,15 @@ $('zi').onclick=()=>{const r=map.getBoundingClientRect();if(is3D)return zoom3(r.
 $('zo').onclick=()=>{const r=map.getBoundingClientRect();if(is3D)return zoom3(r.width/2,r.height/2,1/1.3);zoomAt(r.width/2,r.height/2,1/1.3)};
 $('fit').onclick=()=>is3D?reset3():fit();
 
+let tlRaf=0;const reqTL=()=>{if(!tlRaf)tlRaf=requestAnimationFrame(placeTL)};let tlOn=[];
+function placeTL(){tlRaf=0;tlOn.forEach(n=>n.tl.classList.remove('on'));tlOn=[];if(LOD!=='mid'||is3D)return;
+ const r=map.getBoundingClientRect(),fs=11,box=[],hit=(x0,y0,x1,y1)=>box.some(b=>x0<b[2]&&b[0]<x1&&y0<b[3]&&b[1]<y1);gTL.style.fontSize=fs/k+'px';
+ boosted.forEach(n=>{const cx=(n.x+n.ox)*k+tx,cy=(n.y+n.oy)*k+ty,hw=n.w*n.sf*k/2,hh=n.h*n.sf*k/2;box.push([cx-hw,cy-hh,cx+hw,cy+hh])});
+ if(LAYOUT==='web')for(const g in hT){const F=FBY[F2[g]];if(F.lel.classList.contains('off'))continue;const b=hT[g].getBBox();box.push([b.x*k+tx-4,b.y*k+ty-2,(b.x+b.width)*k+tx+4,(b.y+b.height)*k+ty+2])}
+ const nbs=sel?new Set([sel,...byId[sel].nb.map(x=>x[0])]):null;
+ const C=N.filter(n=>!n.g2.classList.contains('dim')&&!(nbs&&nbs.has(n.id))).sort((a,b)=>(b.g2.classList.contains('match')-a.g2.classList.contains('match'))||(a.st==='future')-(b.st==='future')||b.dg-a.dg);
+ for(const n of C){const cx=n.x*k+tx,cy=n.y*k+ty;if(cx<-150||cy<-20||cx>r.width+150||cy>r.height+20)continue;const hw=n.l.length*fs*.29+3,hh=fs*.62;
+  if(hit(cx-hw,cy-hh,cx+hw,cy+hh))continue;box.push([cx-hw,cy-hh,cx+hw,cy+hh]);n.tl.classList.add('on');tlOn.push(n)}}
 // ---------- state ----------
 let sel=null,query='',FSEL=null,EDIT=false;const CSEL=new Set();
 const inCourse=n=>!CSEL.size||n.ks.some(c=>CSEL.has(c));
@@ -860,7 +874,7 @@ function paint(){
   e.p.classList.toggle('dim',sel?!hot:query?true:!(vis(byId[e.a])&&vis(byId[e.b])))});
  FIELDS.forEach(F=>{const on=N.some(n=>F2[n.g]===F.id&&vis(n));F.el.classList.toggle('off',!!(sel||query)||!on);F.lel.classList.toggle('off',!!(sel||query)||!on)});
  gBridge.querySelectorAll('.bridge').forEach(b=>{b.classList.toggle('off',!!(sel||query)||(!!FSEL&&b.dataset.a!==FSEL&&b.dataset.b!==FSEL))});
- renderTree();if(is3D)req3()}
+ renderTree();reqTL();if(is3D)req3()}
 const tex=(el,s)=>{try{if(window.katex)katex.render(s,el,{throwOnError:false,displayMode:true});else el.textContent=s}catch(e){el.textContent=s}};
 const under=(o,n,i)=>{const a=byId[o],b=byId[n];if(RANK[a.g]!==RANK[b.g])return RANK[a.g]<RANK[b.g];return EE[i][0]===o};
 const byColor=(x,y)=>gi[byId[x[0]].g]-gi[byId[y[0]].g]||byId[x[0]].l.localeCompare(byId[y[0]].l);
@@ -872,7 +886,7 @@ const fieldCount=F=>{const ms=N.filter(n=>F2[n.g]===F.id);return[ms.filter(n=>n.
 const panelHome=()=>{const u=N.filter(n=>n.st!=='future').length;$('panel').innerHTML=`<h2>How to read the map</h2>
  <p>${N.length} topics and ${EE.length} connections. <b>${u}</b> are unlocked by courses you have taken or are taking; the rest unlock as you mark courses done.</p>
  <p>Each field sits at the center of its own web. Topic families orbit the field, and topics orbit their family. Lines tie a topic to what it builds on and where it is used again.</p>
- <p><b>Zoom</b> to change the level of detail: far shows fields and the bridges between them, mid adds topic families, near shows every topic.</p>
+ <p><b>Zoom</b> to change the level of detail: the full map shows fields and the bridges between them; a field view adds family names and as many topic names as fit without overlap, most-connected first; closer in, every topic.</p>
  <h3>Topic states</h3><div class="legend">${['done','now','next','future'].map(s=>`<div>${stBadge(s)}</div>`).join('')}</div>
  <h3>Fields</h3><div class="legend">${FIELDS.map(F=>{const [a,b]=fieldCount(F);return `<div style="--cc:${cv(F.c)}"><b></b><span><strong>${F.name}</strong> · ${a}/${b} unlocked</span></div>`}).join('')}</div>
  <h3>Start with</h3><div class="links">${['lineS','green','grad','ctft','tline','pe'].map(btn).join('')}</div>`};
@@ -988,11 +1002,11 @@ function reset3(){Object.assign(V,{yaw:-.5,pitch:.95,zoom:1,px:0,py:0});req3()}
 function center3(n){const p=proj(n.wx,n.wy,n.z);V.zoom=Math.max(V.zoom,3);const r=C3.getBoundingClientRect(),base=Math.min(r.width,r.height)/(2.15*RMAX)*V.zoom;V.px=-p[0]*base;V.py=-p[1]*base;req3()}
 function set3D(on){is3D=on;svg.style.display=on?'none':'';C3.hidden=!on;map.classList.toggle('is3d',on);$('m3').setAttribute('aria-pressed',on);$('m3').textContent=on?'2D':'3D';if(on)recolor3();else fit()}
 $('m3').onclick=()=>{set3D(!is3D);try{localStorage.setItem('xl-3d',is3D?'1':'')}catch(e){}};
-$('lay').onclick=()=>{if(is3D)set3D(false);setLayout(LAYOUT==='web'?'box':'web');try{localStorage.setItem('xl-layout',LAYOUT)}catch(e){}select(sel);fit()};
+$('lay').onclick=()=>{if(is3D)set3D(false);setLayout(LAYOUT==='web'?'box':'web');try{localStorage.setItem('xl-layout',LAYOUT)}catch(e){}BS=0;select(sel);fit()};
 C3.addEventListener('contextmenu',ev=>ev.preventDefault());
 
 refreshStatus();renderCourses();renderFields();renderBrief();panelHome();paint();fit();
-try{if(localStorage.getItem('xl-layout')==='box'){setLayout('box');fit()}if(localStorage.getItem('xl-3d'))set3D(true)}catch(e){}
+try{if(localStorage.getItem('xl-layout')==='box'){setLayout('box');BS=0;fit()}if(localStorage.getItem('xl-3d'))set3D(true)}catch(e){}
 const ro=new ResizeObserver(()=>{if(is3D)req3();else if(!sel&&!CSEL.size&&!FSEL)fit()});ro.observe(map);
 
 }
