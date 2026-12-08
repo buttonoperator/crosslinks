@@ -658,13 +658,6 @@ const E=[
 ['modarith','numsys',''],['rsa','modarith',''],['rsa','explog','modular exponentiation'],['hashsec','rsa',''],['hashsec','cbits',''],['qcomp','schro1','superposition'],['qcomp','cplx','complex amplitudes'],['qcomp','linmap','unitary gates'],['qcomp','spin','two-level system']
 ];
 // ---------- courses: the USF BSEE flowchart plus prior ChemE and physics coursework ----------
-// ---------- courses: the USF BSEE flowchart plus prior ChemE and physics coursework ----------
-// ---------- courses: the USF BSEE flowchart plus prior ChemE and physics coursework ----------
-// ---------- courses: the USF BSEE flowchart plus prior ChemE and physics coursework ----------
-// ---------- courses: the USF BSEE flowchart plus prior ChemE and physics coursework ----------
-// ---------- courses: the USF BSEE flowchart plus prior ChemE and physics coursework ----------
-// ---------- courses: the USF BSEE flowchart plus prior ChemE and physics coursework ----------
-// ---------- courses: the USF BSEE flowchart plus prior ChemE and physics coursework ----------
 const COURSES=[
  ['c3','MAC 2313','Calculus III','now'],['fin','§13.2–13.4','Calc 3 final','now'],['ea','EGN 3420','Engineering Analysis','now'],
  ['es2','EGN 3374','Electrical Systems II','next'],['sig','EEL 4102','Signals & Systems','next'],['emg','EEL 3472C','Electromagnetics','next'],['ctl','EEL 3163C','Computer Tool Lab','next'],
@@ -828,7 +821,8 @@ const apply=()=>{world.setAttribute('transform',`translate(${tx},${ty}) scale(${
  const fm=map.clientWidth<640?9:16;for(const f in fT)fT[f].style.fontSize=Math.max(fm/k,Math.min(28/k,fT[f].mx))+'px';
  for(const g in hT)hT[g].style.fontSize=Math.max(11/k,Math.min(15/k,hT[g].mx))+'px';
  const fb=Math.min(90,Math.max(26,15/k));for(const g in bT)bT[g].style.fontSize=Math.min(fb,bT[g].mx)+'px'};
-const zoomAt=(px,py,f)=>{const k2=Math.min(3,Math.max(.02,k*f));tx=px-(px-tx)*(k2/k);ty=py-(py-ty)*(k2/k);k=k2;apply()};
+const kMin=()=>{const r=map.getBoundingClientRect();return Math.min(r.width/W,r.height/H)*.75};
+const zoomAt=(px,py,f)=>{const k2=Math.min(3,Math.max(kMin(),k*f));tx=px-(px-tx)*(k2/k);ty=py-(py-ty)*(k2/k);k=k2;apply()};
 const zoomBox=(x0,y0,x1,y1,cap)=>{const r=map.getBoundingClientRect();k=Math.min(cap||1.1,r.width/(x1-x0),r.height/(y1-y0))*.96;tx=r.width/2-(x0+x1)/2*k;ty=r.height/2-(y0+y1)/2*k;apply()};
 const fit=()=>zoomBox(X0,Y0,X0+W,Y0+H,3);
 const center=(n,k2)=>{if(is3D)return center3(n);const r=map.getBoundingClientRect();k=k2||Math.max(k,.85);tx=r.width/2-n.x*k;ty=r.height/2-n.y*k;apply()};
@@ -988,7 +982,7 @@ function draw3(){raf=0;const r=C3.getBoundingClientRect(),dpr=devicePixelRatio||
  FIELDS.forEach(F=>{if(!N.some(n=>F2[n.g]===F.id&&v3(n))&&!sel)return;LBL(F.name,FP[F.id],Math.max(13,Math.min(26,120*base*FP[F.id][2])),COL[F.c],700)});
  if(base*V.zoom>.04||V.zoom>1.6)for(const g in FAM){if(FAM[g].solo)continue;LBL(CL[g],GP[g],Math.max(11,Math.min(18,60*base*GP[g][2])),COL[g],600)}}
 function pick3(x,y){for(let i=scr.length-1;i>=0;i--){const q=scr[i];if(q.bw?(x>=q.bx&&x<=q.bx+q.bw&&y>=q.by&&y<=q.by+q.bh):Math.hypot(x-q.x,y-q.y)<=q.r)return q.id}return null}
-function zoom3(mx,my,f){const r=C3.getBoundingClientRect(),z=Math.min(20,Math.max(.35,V.zoom*f));f=z/V.zoom;const cx=mx-r.width/2,cy=my-r.height/2;V.px=cx-(cx-V.px)*f;V.py=cy-(cy-V.py)*f;V.zoom=z;req3()}
+function zoom3(mx,my,f){const r=C3.getBoundingClientRect(),z=Math.min(20,Math.max(.7,V.zoom*f));f=z/V.zoom;const cx=mx-r.width/2,cy=my-r.height/2;V.px=cx-(cx-V.px)*f;V.py=cy-(cy-V.py)*f;V.zoom=z;req3()}
 function reset3(){Object.assign(V,{yaw:-.5,pitch:.95,zoom:1,px:0,py:0});req3()}
 function center3(n){const p=proj(n.wx,n.wy,n.z);V.zoom=Math.max(V.zoom,3);const r=C3.getBoundingClientRect(),base=Math.min(r.width,r.height)/(2.15*RMAX)*V.zoom;V.px=-p[0]*base;V.py=-p[1]*base;req3()}
 function set3D(on){is3D=on;svg.style.display=on?'none':'';C3.hidden=!on;map.classList.toggle('is3d',on);$('m3').setAttribute('aria-pressed',on);$('m3').textContent=on?'2D':'3D';if(on)recolor3();else fit()}
