@@ -491,15 +491,15 @@ let boosted=[],shifted=new Set();
 function boost(){boosted.forEach(n=>{n.g2.removeAttribute('transform');n.ox=n.oy=0});boosted=[];
  shifted.forEach(i=>{const e=EP[i];e.p.setAttribute('d',e.G.d);e.t.setAttribute('x',e.G.lx);e.t.setAttribute('y',e.G.ly)});shifted=new Set();if(!sel)return;
  const n0=byId[sel],set=[n0,...n0.nb.map(([o])=>byId[o])];
- set.forEach(n=>{n.f=Math.min(8,Math.max(1,(n===n0?15:12)/(15*k)));if(n===n0)n.f=Math.max(1.12,n.f);n.ox=n.oy=0});
+ set.forEach(n=>{n.sf=Math.min(8,Math.max(1,(n===n0?15:12)/(15*k)));if(n===n0)n.sf=Math.max(1.12,n.sf);n.ox=n.oy=0});
  const gap=6/k;
  for(let it=0;it<60;it++){let any=false;
   for(let a=0;a<set.length;a++)for(let b=a+1;b<set.length;b++){const A=set[a],B=set[b];
-   const ox=(A.w*A.f+B.w*B.f)/2+gap-Math.abs((A.x+A.ox)-(B.x+B.ox)),oy=(A.h*A.f+B.h*B.f)/2+gap-Math.abs((A.y+A.oy)-(B.y+B.oy));
+   const ox=(A.w*A.sf+B.w*B.sf)/2+gap-Math.abs((A.x+A.ox)-(B.x+B.ox)),oy=(A.h*A.sf+B.h*B.sf)/2+gap-Math.abs((A.y+A.oy)-(B.y+B.oy));
    if(ox>0&&oy>0){any=true;const dir=((B.y+B.oy)>=(A.y+A.oy))?1:-1,push=oy/2+.5;
     if(A===n0){B.oy+=dir*oy+dir}else if(B===n0){A.oy-=dir*oy+dir}else{A.oy-=dir*push;B.oy+=dir*push}}}
   if(!any)break}
- set.forEach(n=>{if(n.f>1.001||n.ox||n.oy){n.g2.setAttribute('transform',`translate(${n.x+n.ox},${n.y+n.oy}) scale(${n.f}) translate(${-n.x},${-n.y})`);boosted.push(n)}});
+ set.forEach(n=>{if(n.sf>1.001||n.ox||n.oy){n.g2.setAttribute('transform',`translate(${n.x+n.ox},${n.y+n.oy}) scale(${n.sf}) translate(${-n.x},${-n.y})`);boosted.push(n)}});
  const lf=Math.min(8,Math.max(1,12/(13*k)));
  n0.nb.forEach(([o,,i])=>{const e=EP[i],a=byId[e.a],b=byId[e.b],G=geo(a.x+a.ox,a.y+a.oy,b.x+b.ox,b.y+b.oy);e.p.setAttribute('d',G.d);e.t.setAttribute('x',G.lx);e.t.setAttribute('y',G.ly);shifted.add(i)});
  EP.forEach(e=>{e.t.style.fontSize=e.t.classList.contains('hot')?13*lf+'px':''})}
