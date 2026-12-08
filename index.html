@@ -14,7 +14,7 @@
    COLOUR and TYPE: white drafting ground with a faint grid, seven line colours, one per topic family; Space Grotesk + Inter.
    LAYOUT: short title, toolbar, map + panel, then a method-selection checklist and a cue table. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1014);--ground:light-dark(#f5f6f8,#14171d);--grid:light-dark(#e6e8ec,#1f232b);--card:light-dark(#ffffff,#1a1e26);--ink:light-dark(#14171f,#e9ecf2);--mute:light-dark(#5b6170,#9aa1b2);--line:light-dark(#c9ced8,#353b48);
---alg:light-dark(#2563eb,#7aa7ff);--trig:light-dark(#d6336c,#ff7aa8);--c1:light-dark(#e8590c,#ff9f5a);--tech:light-dark(#0f8b8d,#4fd1c5);--app:light-dark(#7048e8,#a78bfa);--c3:light-dark(#b07a00,#f2c14e);--adv:light-dark(#495057,#b6bdc7)}
+--alg:light-dark(#2563eb,#7aa7ff);--trig:light-dark(#d6336c,#ff7aa8);--c1:light-dark(#e8590c,#ff9f5a);--tech:light-dark(#0f8b8d,#4fd1c5);--app:light-dark(#7048e8,#a78bfa);--c3:light-dark(#b07a00,#f2c14e);--adv:light-dark(#495057,#b6bdc7);--la:light-dark(#2b8a3e,#69db7c);--phy:light-dark(#c92a2a,#ff8787);--em:light-dark(#9c36b5,#e599f7)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -42,7 +42,7 @@ button{font:inherit;color:inherit}
 </style>
 <header class="band top">
   <h1>Integration Atlas</h1>
-  <p>Every major integration method, from Calc 1 through vector calculus and beyond, wired to the algebra and trig it depends on. Drag to pan, scroll or pinch to zoom, click a node to trace its connections.</p>
+  <p>Every major integration method, from Calc 1 through vector calculus and beyond, wired to the algebra and trig it depends on and to where it is used in linear algebra, mechanics, and electromagnetics. Drag to pan, scroll or pinch to zoom, click a node to trace its connections.</p>
   <div class="tools">
     <input id="q" type="search" placeholder="Search a method or idea" aria-label="Search">
     <div id="chips" style="display:flex;flex-wrap:wrap;gap:6px"></div>
@@ -125,7 +125,7 @@ td.dep{color:var(--mute);font-size:14px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
 <script>
 {
-const CL={alg:['Algebra','--alg'],trig:['Trigonometry','--trig'],c1:['Calc 1 foundations','--c1'],tech:['Single-variable techniques','--tech'],app:['Applications','--app'],c3:['Multivariable & vector (Calc 3)','--c3'],adv:['Beyond the core sequence','--adv']};
+const CL={alg:['Algebra','--alg'],trig:['Trigonometry','--trig'],c1:['Calc 1 foundations','--c1'],tech:['Single-variable techniques','--tech'],app:['Applications','--app'],c3:['Multivariable & vector (Calc 3)','--c3'],adv:['Beyond the core sequence','--adv'],la:['Linear algebra','--la'],phy:['Physics: mechanics','--phy'],em:['Electromagnetics','--em']};
 const R=String.raw;
 const N=[
 // Algebra
@@ -193,16 +193,45 @@ const N=[
 {id:'cylsph',l:'Cylindrical & spherical',c:'c3',x:1420,y:1440,cue:'Cylinders, cones, spheres',d:'Cylindrical for symmetry about an axis; spherical for spheres and cones.',f:R`dV=r\,dz\,dr\,d\theta,\qquad dV=\rho^2\sin\phi\,d\rho\,d\phi\,d\theta`},
 {id:'jac',l:'Change of variables (Jacobian)',c:'c3',x:1740,y:1440,cue:'Region bounded by lines like x+y=c, x−y=c',d:'General multivariable substitution. Polar, cylindrical, and spherical are special cases; u-substitution is the 1D version.',f:R`dA=\left|\frac{\partial(x,y)}{\partial(u,v)}\right|du\,dv`},
 {id:'surf',l:'Surface integrals',c:'c3',x:2060,y:1440,cue:'Flux through a surface; ∬_S',d:'Integrate over a parametrized surface r(u, v). Flux uses the normal vector r_u × r_v.',f:R`\iint_S\mathbf F\cdot d\mathbf S=\iint_D\mathbf F\cdot(\mathbf r_u\times\mathbf r_v)\,dA`},
-{id:'div',l:'Divergence theorem',c:'c3',x:2370,y:1440,cue:'Flux through a closed surface',d:'Outward flux through a closed surface equals the volume integral of the divergence.',f:R`\iint_S\mathbf F\cdot d\mathbf S=\iiint_E\nabla\cdot\mathbf F\,dV`}
+{id:'div',l:'Divergence theorem',c:'c3',x:2370,y:1440,cue:'Flux through a closed surface',d:'Outward flux through a closed surface equals the volume integral of the divergence.',f:R`\iint_S\mathbf F\cdot d\mathbf S=\iiint_E\nabla\cdot\mathbf F\,dV`},
+// Linear algebra
+{id:'det',l:'Determinants',c:'la',x:260,y:1680,d:'Signed volume scale factor of a linear map. Appears as the Jacobian and as the cross product.',f:R`\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc,\qquad\mathbf a\times\mathbf b=\begin{vmatrix}\mathbf i&\mathbf j&\mathbf k\\a_1&a_2&a_3\\b_1&b_2&b_3\end{vmatrix}`},
+{id:'linmap',l:'Linear maps & matrices',c:'la',x:620,y:1680,d:'A matrix maps vectors linearly. The Jacobian matrix is the best local linear approximation of a coordinate change.',f:R`J=\begin{bmatrix}x_u&x_v\\y_u&y_v\end{bmatrix},\qquad d\mathbf x\approx J\,d\mathbf u`},
+{id:'gauss',l:'Gaussian elimination',c:'la',x:260,y:1800,d:'Row reduction solves Ax = b. Partial-fraction coefficient matching is a small linear system.',f:R`[A\,|\,\mathbf b]\ \to\ \text{RREF},\qquad A\mathbf x=\mathbf b`},
+{id:'eig',l:'Eigenvalues & eigenvectors',c:'la',x:620,y:1800,d:'Directions a matrix only scales. They decouple linear ODE systems and give natural frequencies.',f:R`A\mathbf v=\lambda\mathbf v,\qquad\det(A-\lambda I)=0`},
+{id:'inner',l:'Inner products & orthogonality',c:'la',x:260,y:1920,d:'The integral of a product is an inner product on functions. Fourier coefficients are projections onto an orthogonal basis.',f:R`\langle f,g\rangle=\int_a^b f(x)\,g(x)\,dx,\qquad\int_{-\pi}^{\pi}\sin mx\,\sin nx\,dx=\pi\,\delta_{mn}`},
+{id:'odesys',l:'Linear ODE systems',c:'la',x:620,y:1920,d:'x′ = Ax, solved by eigen-decomposition or by Laplace transform. Models coupled circuits and mechanical systems.',f:R`\mathbf x'=A\mathbf x\ \Rightarrow\ \mathbf x(t)=\sum_i c_i\,e^{\lambda_i t}\,\mathbf v_i`},
+{id:'lsq',l:'Least squares & projection',c:'la',x:260,y:2040,d:'Best approximation in an inner-product space. The continuous version fits functions using integrals.',f:R`A^TA\,\hat{\mathbf x}=A^T\mathbf b,\qquad\operatorname{proj}_g f=\frac{\langle f,g\rangle}{\langle g,g\rangle}\,g`},
+// Physics
+{id:'kin',l:'Kinematics',c:'phy',x:1060,y:1680,d:'Velocity from acceleration and position from velocity: the FTC applied twice with initial conditions.',f:R`v(t)=v_0+\int_0^t a\,d\tau,\qquad x(t)=x_0+\int_0^t v\,d\tau`},
+{id:'impulse',l:'Impulse & momentum',c:'phy',x:1380,y:1680,d:'Net impulse is the time integral of force and equals the change in momentum.',f:R`\mathbf J=\int_{t_1}^{t_2}\mathbf F\,dt=\Delta\mathbf p`},
+{id:'workE',l:'Work-energy theorem',c:'phy',x:1060,y:1800,d:'Net work along a path equals the change in kinetic energy. A position-dependent force requires a line integral.',f:R`W_{\text{net}}=\int_C\mathbf F\cdot d\mathbf r=\Delta K`},
+{id:'consF',l:'Conservative forces & potential',c:'phy',x:1380,y:1800,d:'If F = −∇U, work is path independent and mechanical energy is conserved.',f:R`\mathbf F=-\nabla U,\qquad W_{A\to B}=U(A)-U(B)`},
+{id:'inertia',l:'Moment of inertia & center of mass',c:'phy',x:1060,y:1920,d:'Mass-weighted integrals over a body. Cylindrical and spherical coordinates handle most standard shapes.',f:R`I=\iiint_E r_\perp^2\,\rho\,dV,\qquad I_{\text{sphere}}=\tfrac25MR^2`},
+{id:'shm',l:'Oscillations (SHM, damped)',c:'phy',x:1380,y:1920,d:'Second-order linear ODEs, solved by characteristic roots, Laplace transform, or as an eigenvalue problem.',f:R`m\ddot x+c\dot x+kx=F(t),\qquad\omega_0=\sqrt{k/m}`},
+{id:'fluid',l:'Fluid flux & continuity',c:'phy',x:1060,y:2040,d:'Flow rate through a surface is a flux integral. The divergence theorem turns mass conservation into the continuity equation.',f:R`Q=\iint_S\mathbf v\cdot d\mathbf S,\qquad\frac{\partial\rho}{\partial t}+\nabla\cdot(\rho\mathbf v)=0`},
+// Electromagnetics
+{id:'coul',l:'Field of a charge distribution',c:'em',x:1780,y:1680,d:'Superpose Coulomb fields from elements dq = λ ds, σ dA, or ρ dV. Symmetry usually cancels all but one component.',f:R`\mathbf E=\frac{1}{4\pi\varepsilon_0}\int\frac{dq}{r^2}\,\hat{\mathbf r}`,ex:R`\text{Ring on axis: }E_z=\frac{1}{4\pi\varepsilon_0}\,\frac{Qz}{(z^2+R^2)^{3/2}}`},
+{id:'gausslaw',l:"Gauss's law",c:'em',x:2100,y:1680,d:'Flux of E through a closed surface equals the enclosed charge over ε₀. The divergence theorem gives the differential form ∇·E = ρ/ε₀.',f:R`\oint_S\mathbf E\cdot d\mathbf A=\frac{Q_{\text{enc}}}{\varepsilon_0}`},
+{id:'pot',l:'Electric potential',c:'em',x:2420,y:1680,d:'Potential difference is a line integral of E, path independent because the electrostatic field is conservative.',f:R`V_B-V_A=-\int_A^B\mathbf E\cdot d\boldsymbol\ell,\qquad\mathbf E=-\nabla V`},
+{id:'bs',l:'Biot-Savart law',c:'em',x:1780,y:1800,d:'Magnetic field of a current: a cross product inside a line integral along the conductor.',f:R`\mathbf B=\frac{\mu_0 I}{4\pi}\int_C\frac{d\boldsymbol\ell\times\hat{\mathbf r}}{r^2}`},
+{id:'amp',l:"Ampère's law",c:'em',x:2100,y:1800,d:'Circulation of B equals μ₀ times the enclosed current. Stokes gives the differential form ∇×B = μ₀J.',f:R`\oint_C\mathbf B\cdot d\boldsymbol\ell=\mu_0 I_{\text{enc}}`},
+{id:'faraday',l:"Faraday's law",c:'em',x:2420,y:1800,d:'Induced EMF equals the negative rate of change of magnetic flux. Differentiating the flux integral uses the Leibniz rule.',f:R`\mathcal E=\oint_C\mathbf E\cdot d\boldsymbol\ell=-\frac{d}{dt}\iint_S\mathbf B\cdot d\mathbf A`},
+{id:'maxwell',l:"Maxwell's equations",c:'em',x:1780,y:1920,d:'The four laws in differential form, obtained from the integral forms through the Stokes and Divergence theorems.',f:R`\nabla\cdot\mathbf E=\tfrac{\rho}{\varepsilon_0},\ \ \nabla\cdot\mathbf B=0,\ \ \nabla\times\mathbf E=-\partial_t\mathbf B,\ \ \nabla\times\mathbf B=\mu_0\mathbf J+\mu_0\varepsilon_0\,\partial_t\mathbf E`},
+{id:'rlc',l:'RLC circuits',c:'em',x:2100,y:1920,d:'Capacitor voltage integrates current; inductor voltage differentiates it. Transient analysis uses the Laplace transform and partial fractions.',f:R`v_C=\frac1C\int i\,dt,\qquad v_L=L\frac{di}{dt},\qquad Z(s)=R+sL+\frac{1}{sC}`},
+{id:'rms',l:'RMS & average power',c:'em',x:2420,y:1920,d:'RMS and average power are average-value integrals over one period; sin² integrates by power reduction.',f:R`V_{\text{rms}}=\sqrt{\tfrac1T\int_0^T v^2\,dt}=\tfrac{V_m}{\sqrt2},\qquad P_{\text{avg}}=\tfrac12V_mI_m\cos\phi`}
 ];
 const E=[['fact','pf','factor the denominator'],['longdiv','pf','make it proper first'],['sys','pf','solve for A, B, C'],['csq','quad','vertex form'],['csq','trigsub','reach a² ± u²'],['explog','table','ln|x| and eˣ forms'],['explog','parts','∫ln x dx'],['rat','ratsub','clear radicals'],
 ['unit','trigsub','triangle back-substitution'],['pyth','trigsub','eliminate the root'],['pyth','trigint','convert odd powers'],['dblang','trigint','power reduction'],['p2s','trigint','sin mx cos nx'],['p2s','fourier','orthogonality'],['invtrig','quad','tan⁻¹ result'],['invtrig','trigsub','sin⁻¹ result'],['hyp','trigsub','hyperbolic alternative'],['unit','polar','x = r cos θ'],['dblang','weier','half-angle'],
 ['riemann','ftc','evaluated by'],['deriv','ftc','antiderivative'],['deriv','chain',''],['deriv','product',''],['chain','usub','run backward'],['product','parts','run backward'],['ftc','table','basic forms'],['table','usub','target form'],['ftc','improper','limit of'],['riemann','numer','finite sum'],['riemann','dbl','2D Riemann sum'],['ftc','ftcline','generalizes'],['ftc','area','net area'],
 ['usub','trigsub','inverse substitution'],['usub','jac','1D Jacobian'],['usub','weier','special case'],['usub','ratsub','special case'],['usub','trigint','after the identity'],['parts','tabular','repeated'],['parts','reduct','derives'],['trigint','reduct','high powers'],['trigsub','trigint','leaves a trig integral'],['pf','quad','quadratic factors'],['pf','laplace','inverse transform'],['pf','residue','poles'],['weier','pf','becomes rational'],['ratsub','pf','becomes rational'],['symm','fourier','odd/even coefficients'],['improper','gamma','defines'],['improper','laplace','defines'],['improper','residue','evaluates'],['leib','improper','evaluates'],['series','numer','approximation'],['numer','monte','random sampling'],['parts','laplace','transform of f′'],
 ['area','dbl','A = ∬ dA'],['vol','dbl','V = ∬ f dA'],['vol','triple','V = ∭ dV'],['arclen','param','ds'],['arclen','trigsub','√(1 + f′²)'],['arclen','numer','often numerical'],['surfrev','surf','special case'],['work','lineV','W = ∫ F·dr'],['avg','dbl','2D average'],
-['param','lineS','supplies ds'],['vec','lineV','dot product'],['vec','surf','normal vector'],['lineS','lineV',''],['lineV','ftcline','conservative case'],['lineV','green','closed curve'],['dbl','green','region side'],['dbl','order',''],['dbl','polar',''],['dbl','triple',''],['triple','cylsph',''],['polar','cylsph',''],['polar','jac','special case'],['cylsph','jac','special case'],['green','stokes','3D version'],['green','div','flux form'],['surf','stokes',''],['surf','div',''],['triple','div','volume side'],['polar','gamma','Gaussian integral'],['lineS','usub','u = 9t⁴ + 1'],['triple','monte','high dimensions']];
+['param','lineS','supplies ds'],['vec','lineV','dot product'],['vec','surf','normal vector'],['lineS','lineV',''],['lineV','ftcline','conservative case'],['lineV','green','closed curve'],['dbl','green','region side'],['dbl','order',''],['dbl','polar',''],['dbl','triple',''],['triple','cylsph',''],['polar','cylsph',''],['polar','jac','special case'],['cylsph','jac','special case'],['green','stokes','3D version'],['green','div','flux form'],['surf','stokes',''],['surf','div',''],['triple','div','volume side'],['polar','gamma','Gaussian integral'],['lineS','usub','u = 9t⁴ + 1'],['triple','monte','high dimensions'],
+['det','jac','Jacobian determinant'],['det','vec','cross product'],['linmap','jac','Jacobian matrix'],['linmap','det',''],['linmap','eig',''],['gauss','sys','same problem'],['eig','odesys','decouples'],['eig','shm','normal modes'],['inner','fourier','projection'],['inner','p2s','orthogonality'],['inner','lsq',''],['odesys','laplace','alternative solution'],['odesys','rlc','coupled circuits'],
+['kin','ftc','integrate a(t), v(t)'],['impulse','ftc','∫ F dt'],['workE','lineV','W = ∫ F·dr'],['workE','work','1D case'],['consF','ftcline','path independence'],['consF','workE',''],['inertia','triple','∭ r² dm'],['inertia','cylsph','symmetric bodies'],['inertia','work','moments'],['shm','laplace','forced response'],['fluid','div','continuity'],['fluid','surf','flow rate'],
+['coul','lineS','line charge λ ds'],['coul','triple','volume charge'],['coul','symm','components cancel'],['gausslaw','div','integral ↔ differential'],['gausslaw','surf','flux'],['pot','ftcline','conservative E'],['pot','consF','same structure'],['bs','vec','dℓ × r̂'],['bs','lineV','along the wire'],['amp','stokes','∇ × B'],['amp','lineV','circulation'],['faraday','stokes','∇ × E'],['faraday','leib','d/dt of a flux'],['maxwell','div',''],['maxwell','stokes',''],['maxwell','gausslaw',''],['maxwell','amp',''],['maxwell','faraday',''],['rlc','laplace','s-domain'],['rlc','pf','inverse transform'],['rlc','odesys',''],['rms','avg','average value'],['rms','dblang','sin² average'],['shm','rlc','same ODE']];
 
-const W=2580,H=1540,ns='http://www.w3.org/2000/svg';
+const W=2640,H=2140,ns='http://www.w3.org/2000/svg';
 const byId={};N.forEach(n=>{n.w=n.l.length*7.9+34;n.h=42;byId[n.id]=n;n.nb=[]});
 E.forEach((e,i)=>{byId[e[0]].nb.push([e[1],e[2],i]);byId[e[1]].nb.push([e[0],e[2],i])});
 const $=s=>document.getElementById(s),mk=(t,a)=>{const el=document.createElementNS(ns,t);for(const k in a)el.setAttribute(k,a[k]);return el};
@@ -212,7 +241,7 @@ const cv=c=>`var(${CL[c][1]})`;
 const hT={};
 for(const c in CL){const ms=N.filter(n=>n.c===c);const x0=Math.min(...ms.map(n=>n.x-n.w/2))-30,x1=Math.max(...ms.map(n=>n.x+n.w/2))+30,y0=Math.min(...ms.map(n=>n.y-21))-66,y1=Math.max(...ms.map(n=>n.y+21))+30;
  const g=mk('g',{'data-c':c});g.append(mk('rect',{class:'hull',x:x0,y:y0,width:x1-x0,height:y1-y0,rx:26,style:`fill:color-mix(in srgb,${cv(c)} 9%,transparent)`}));
- const t=mk('text',{class:'htitle',x:x0+22,y:y0+40,style:`fill:${cv(c)}`});t.textContent=CL[c][0];g.append(t);hT[c]=t;$('hulls').append(g)}
+ const t=mk('text',{class:'htitle',x:x0+22,y:y0+40,style:`fill:${cv(c)}`});t.textContent=CL[c][0];g.append(t);hT[c]=t;t.mx=(x1-x0-40)/(CL[c][0].length*.6);$('hulls').append(g)}
 // edges
 const EP=E.map((e,i)=>{const a=byId[e[0]],b=byId[e[1]],dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1,o=Math.min(60,L*.12),cx=(a.x+b.x)/2-dy/L*o,cy=(a.y+b.y)/2+dx/L*o;
  const p=mk('path',{class:'edge',d:`M${a.x},${a.y} Q${cx},${cy} ${b.x},${b.y}`});$('edges').append(p);
@@ -224,7 +253,7 @@ N.forEach(n=>{const g=mk('g',{class:'node',tabindex:0,role:'button','aria-label'
 
 // view
 const map=$('map'),world=$('world');let k=1,tx=0,ty=0;
-const apply=()=>{world.setAttribute('transform',`translate(${tx},${ty}) scale(${k})`);const fs=Math.min(74,Math.max(24,15/k));for(const c in hT)hT[c].style.fontSize=fs+'px'};
+const apply=()=>{world.setAttribute('transform',`translate(${tx},${ty}) scale(${k})`);const fs=Math.min(74,Math.max(24,15/k));for(const c in hT)hT[c].style.fontSize=Math.min(fs,hT[c].mx)+'px'};
 const zoomAt=(px,py,f)=>{const k2=Math.min(3,Math.max(.1,k*f));tx=px-(px-tx)*(k2/k);ty=py-(py-ty)*(k2/k);k=k2;apply()};
 const fit=()=>{const r=map.getBoundingClientRect();k=Math.min(r.width/W,r.height/H)*.96;tx=(r.width-W*k)/2;ty=(r.height-H*k)/2;apply()};
 const center=(n,k2)=>{const r=map.getBoundingClientRect();k=k2||Math.max(k,.9);tx=r.width/2-n.x*k;ty=r.height/2-n.y*k;apply()};
@@ -264,7 +293,7 @@ $('q').addEventListener('keydown',ev=>{if(ev.key==='Enter'){const m=N.find(n=>n.
 
 // cluster chips
 const off=new Set();
-$('chips').innerHTML=Object.keys(CL).map(c=>`<button class="chip" aria-pressed="true" data-c="${c}" style="--cc:${cv(c)}">${CL[c][0].replace(' (Calc 3)','')}</button>`).join('');
+$('chips').innerHTML=Object.keys(CL).map(c=>`<button class="chip" aria-pressed="true" data-c="${c}" style="--cc:${cv(c)}">${CL[c][0].replace(' (Calc 3)','').replace('Physics: m','M')}</button>`).join('');
 $('chips').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;const c=b.dataset.c;off.has(c)?off.delete(c):off.add(c);b.setAttribute('aria-pressed',!off.has(c));
  N.forEach(n=>n.g.classList.toggle('off',off.has(n.c)));document.querySelectorAll('#hulls g').forEach(g=>g.classList.toggle('off',off.has(g.dataset.c)));
  E.forEach((e,i)=>{const h=off.has(byId[e[0]].c)||off.has(byId[e[1]].c);EP[i].p.classList.toggle('off',h);EP[i].t.classList.toggle('off',h)})});

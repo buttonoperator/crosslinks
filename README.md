@@ -1,10 +1,10 @@
 # Integration Atlas
 
-Interactive, zoomable concept map of integration methods for Calc 1 through vector calculus (MAC 2313) and beyond. It connects each technique to the algebra, trigonometry, and Calc 1 results it relies on.
+Interactive, zoomable concept map of integration methods for Calc 1 through vector calculus (MAC 2313) and beyond, with links into linear algebra, mechanics, and electromagnetics. It connects each technique to the algebra, trigonometry, and Calc 1 results it relies on.
 
 ## Contents
 
-- 55 concept nodes and 87 labeled edges in seven groups: Algebra, Trigonometry, Calc 1 foundations, single-variable techniques, applications, multivariable/vector calculus, and topics beyond the core sequence.
+- 82 concept nodes and 134 labeled edges in ten groups: Algebra, Trigonometry, Calc 1 foundations, single-variable techniques, applications, multivariable/vector calculus, topics beyond the core sequence, linear algebra, mechanics, and electromagnetics.
 - Detail panel per node: description, usage cue, key formula (KaTeX), worked example where applicable, and linked neighbors.
 - Method-selection checklist and a cue table generated from the node data.
 
