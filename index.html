@@ -15,7 +15,7 @@
    LAYOUT: short title, course filter, map + panel, then checklists and a cue table. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1014);--ground:light-dark(#f5f6f8,#14171d);--card:light-dark(#ffffff,#1a1e26);--ink:light-dark(#14171f,#e9ecf2);--mute:light-dark(#5b6170,#9aa1b2);--line:light-dark(#c9ced8,#353b48);
 --alg:light-dark(#2563eb,#7aa7ff);--trig:light-dark(#d6336c,#ff7aa8);--c1:light-dark(#e8590c,#ff9f5a);--tech:light-dark(#0f8b8d,#4fd1c5);--app:light-dark(#7048e8,#a78bfa);--seq:light-dark(#5c940d,#a9e34b);--pp:light-dark(#1098ad,#66d9e8);
---vg:light-dark(#b07a00,#f2c14e);--pd:light-dark(#862e9c,#da77f2);--c3:light-dark(#8d5524,#e0a96d);--ea:light-dark(#2b8a3e,#69db7c);--de:light-dark(#364fc7,#91a7ff);--es:light-dark(#e67700,#ffc078);--em:light-dark(#9c36b5,#e599f7);--phy:light-dark(#c92a2a,#ff8787);--adv:light-dark(#495057,#b6bdc7);--manila:light-dark(#efdcab,#cdb174);--manila2:light-dark(#dcc189,#a38955);--manink:#3d2e12;--meb:light-dark(#0c8599,#66d9e8);--thm:light-dark(#d9480f,#ffa94d);--trn:light-dark(#1971c2,#74c0fc);--ast:light-dark(#a61e4d,#faa2c1);--dat:light-dark(#495057,#ced4da);--org:light-dark(#9c6644,#e6b17e);--ipl:light-dark(#0b7285,#3bc9db);--eem:light-dark(#5c940d,#c0eb75);--mph:light-dark(#5f3dc4,#b197fc);--pch:light-dark(#087f5b,#63e6be)}
+--vg:light-dark(#b07a00,#f2c14e);--pd:light-dark(#862e9c,#da77f2);--c3:light-dark(#8d5524,#e0a96d);--ea:light-dark(#2b8a3e,#69db7c);--de:light-dark(#364fc7,#91a7ff);--es:light-dark(#e67700,#ffc078);--em:light-dark(#9c36b5,#e599f7);--phy:light-dark(#c92a2a,#ff8787);--adv:light-dark(#495057,#b6bdc7);--meb:light-dark(#0c8599,#66d9e8);--thm:light-dark(#d9480f,#ffa94d);--trn:light-dark(#1971c2,#74c0fc);--ast:light-dark(#a61e4d,#faa2c1);--dat:light-dark(#495057,#ced4da);--org:light-dark(#9c6644,#e6b17e);--ipl:light-dark(#0b7285,#3bc9db);--eem:light-dark(#5c940d,#c0eb75);--mph:light-dark(#5f3dc4,#b197fc);--pch:light-dark(#087f5b,#63e6be);--es2:light-dark(#d9480f,#ff8f5a);--elec:light-dark(#c2255c,#f783ac);--bio:light-dark(#e64980,#faa2c1);--emg:light-dark(#4263eb,#748ffc);--wls:light-dark(#1098ad,#3bc9db);--sig:light-dark(#0ca678,#63e6be);--comm:light-dark(#2f9e44,#8ce99a);--prog:light-dark(#74b816,#a9e34b);--dig:light-dark(#f59f00,#ffd43b);--ctl:light-dark(#868e96,#ced4da);--sec:light-dark(#862e9c,#e599f7);--prob:light-dark(#1864ab,#74c0fc);--pwr:light-dark(#f08c00,#ffc078);--ctrl:light-dark(#12b886,#63e6be);--nano:light-dark(#82c91e,#c0eb75)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -43,27 +43,66 @@ button{font:inherit;color:inherit}
 <header class="band top">
   <h1>Crosslinks</h1>
   <p class="kicker">An atlas of engineering and science</p>
-  <p>Sixteen courses of engineering and science on one map. Every concept is wired to the math it is built on and to every place it shows up again: the same gradient runs through Calc 3, circuits, heat transfer, and semiconductors. Pick a course to light it up, click any topic to follow its lines.</p>
+  <p>The USF electrical engineering flowchart, its technical tracks, and earlier chemistry and physics coursework on one map. Every concept is wired to the math it is built on and to every place it shows up again: the same gradient runs through Calc 3, circuits, heat transfer, and semiconductors. Courses not yet taken stay locked until you mark them on the page. Zoom out for fields, zoom in for topics.</p>
   <div class="tools">
     <input id="q" type="search" placeholder="Search a concept" aria-label="Search">
     <div class="zb"><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button><button id="fit" class="wide">Fit</button><button id="lay" class="wide" aria-pressed="false" title="Switch between the web and the original box layout">Boxes</button><button id="m3" class="wide" aria-pressed="false" title="Switch between flat and 3D map">3D</button></div>
   </div>
-  <p class="note" id="src" hidden></p>
 </header>
 
 <style>
-.tabs{display:flex;align-items:flex-end;gap:6px;width:calc(100% - 48px);margin:6px auto 0}
-.courses{display:flex;align-items:flex-end;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;flex:1;min-width:0;padding:8px 14px 0 6px;scroll-padding-inline:24px;overscroll-behavior-x:contain}
-.courses::-webkit-scrollbar{display:none}
-.chip{flex:none;scroll-snap-align:start;position:relative;z-index:1;height:38px;padding:0 26px;margin-right:-10px;border:0;background:none;color:var(--manink);font:500 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
-.chip::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--manila2);border:1px solid rgba(61,46,18,.3);border-bottom:0;border-radius:11px 11px 0 0;transform:perspective(28px) rotateX(3.2deg);transform-origin:bottom;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
-.chip:hover::before{background:color-mix(in srgb,var(--manila2) 55%,var(--manila))}
-.chip[aria-pressed=true]{z-index:4;height:43px;font-weight:600}
-.chip[aria-pressed=true]::before{background:var(--manila);box-shadow:0 -3px 8px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.5)}
-.chip:focus-visible{outline:2px solid var(--manink);outline-offset:-6px}
+.cbar{display:flex;align-items:center;gap:8px;width:calc(100% - 48px);margin:4px auto 10px;flex-wrap:wrap}
+.cbar .lab{font:600 13px Inter,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.crow{display:flex;align-items:center;gap:6px;flex:1 1 600px;min-width:0}
+.courses{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:4px 2px;scroll-snap-type:x proximity;overscroll-behavior-x:contain;mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+.courses::-webkit-scrollbar,.fields::-webkit-scrollbar{display:none}
+.cgrp{flex:none;font:600 12px Inter,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;padding:0 4px 0 12px;white-space:nowrap}
+.cpill{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;border:1px solid var(--line);border-radius:19px;background:var(--card);cursor:pointer;white-space:nowrap;font-size:14px}
+.cpill b{font-weight:600}.cpill i{width:9px;height:9px;border-radius:50%;flex:none}
+.cpill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cpill.all{font-weight:600}
+.editing .cpill:not(.all){border-style:dashed}.editing .cpill.all{opacity:.4;cursor:default}
+.st-done i,.stb.st-done i{background:var(--ea)}.st-now i,.stb.st-now i{background:var(--tech)}.st-next i,.stb.st-next i{background:transparent;border:2px dashed var(--c1)}.st-future i,.stb.st-future i{background:transparent;border:2px dotted var(--mute)}.stb.st-base i{background:var(--mute)}
+.cbtn{height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;white-space:nowrap}
+.cbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cbar .prog{font-size:13px;color:var(--mute);white-space:nowrap}
+.ehint{flex-basis:100%;margin:0;font-size:13.5px;color:var(--mute)}
+.tabs{display:flex;align-items:flex-end;gap:6px;width:calc(100% - 48px);margin:0 auto}
+.fields{display:flex;align-items:flex-end;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:6px 6px 0;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+.ftab{flex:none;scroll-snap-align:start;position:relative;height:40px;margin-right:4px;padding:0 18px;border:1px solid var(--line);border-bottom:0;border-top:3px solid var(--fc);border-radius:11px 11px 0 0;background:var(--ground);color:var(--mute);font:500 14px Inter,sans-serif;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.ftab small{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ftab:hover{color:var(--ink)}
+.ftab[aria-pressed=true]{height:46px;background:var(--card);color:var(--ink);font-weight:600;z-index:2;margin-bottom:-1px}
 .tabnav{flex:none;width:36px;height:36px;margin-bottom:4px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;line-height:1;cursor:pointer}
-.band2{position:relative;z-index:2;width:calc(100% - 48px);height:12px;margin:0 auto;background:var(--manila);border-radius:0 10px 0 0;box-shadow:0 1px 0 rgba(61,46,18,.3)}
-.wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;width:calc(100% - 48px);margin:0 auto;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;overflow:hidden;height:calc(100vh - 140px);min-height:480px}
+.folder{width:calc(100% - 48px);margin:0 auto 14px;background:var(--card);border:1px solid var(--line);border-radius:0 14px 14px 14px;box-shadow:inset 0 3px 0 var(--fc);padding:16px 20px 14px}
+.folder p{margin:4px 0 8px;max-width:95ch;color:var(--mute)}.folder p b{color:var(--ink)}
+.bhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.bhead h3{font-size:21px}.bstat{font-size:13.5px;color:var(--mute)}
+.meter{width:140px;height:7px;border-radius:4px;background:var(--ground);border:1px solid var(--line);overflow:hidden}.meter span{display:block;height:100%;background:var(--fc,var(--ea))}
+.folder .meter span{background:var(--ea)}
+.bfams{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0;font-size:14px}.bfams span{display:flex;align-items:center;gap:6px}.bfams b{width:10px;height:10px;border-radius:50%;background:var(--cc)}
+.bcourses{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px;font-size:14px}
+.bcourses li{display:flex;gap:10px;align-items:baseline}.bcourses li>span:last-child{color:var(--mute)}.bcourses li b{color:var(--ink);font-weight:600}
+.stb{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:2px 9px;border-radius:10px;background:var(--ground);border:1px solid var(--line);white-space:nowrap;flex:none}.stb i{width:8px;height:8px;border-radius:50%}
+.lockmsg{font-size:14px;padding:8px 12px;border-radius:10px;border:1px dotted var(--mute);background:var(--ground)}.lockmsg.nx{border:1px dashed var(--c1)}
+.links button.lk{border-style:dotted;opacity:.75}
+.tree details.lk{border-left-style:dotted}.tree details.lk>summary b{color:var(--mute)}
+.node.st-future rect{fill:var(--ground);stroke-dasharray:3 4;stroke-width:1.6}.node.st-future text{fill:var(--mute)}
+.node.st-next rect{stroke-dasharray:10 5}
+.node.sel.st-future rect,.node.sel.st-next rect{stroke-dasharray:none;fill:var(--nc)}.node.sel.st-future text{fill:var(--bg)}
+.blob{pointer-events:none}
+.thread{stroke-opacity:.28;stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none}.thread.f{stroke-opacity:.5;stroke-width:2}
+.bridge{fill:none;stroke:var(--mute);stroke-opacity:.28;vector-effect:non-scaling-stroke;stroke-linecap:round;pointer-events:none}.bridge.off{stroke-opacity:.06}
+.flabel,.glabel{font-family:"Space Grotesk",sans-serif;font-weight:700;pointer-events:none;paint-order:stroke;stroke:var(--ground);stroke-width:.18em;stroke-linejoin:round;transition:opacity .2s}
+.glabel{font-weight:600}
+.field{transition:opacity .25s}.field.off{opacity:.3}.labels .field.off{opacity:.14}#map canvas[hidden]{display:none}
+.lod-far .node:not(.sel):not(.hl):not(.match) text,.lod-mid .node:not(.sel):not(.hl):not(.match) text{display:none}
+.lod-far .node rect,.lod-mid .node rect{fill:color-mix(in srgb,var(--nc) 30%,var(--card))}
+.lod-far .node.st-future rect,.lod-mid .node.st-future rect{fill:var(--ground)}
+.lod-far .glabel{display:none}.lod-far .edge:not(.hot){stroke-opacity:.07}.lod-far .thread{stroke-opacity:.18}
+.lod-mid .flabel{opacity:.55}.lod-mid .edge:not(.hot){stroke-opacity:.12}
+.lod-near .flabel{opacity:.16}.lod-near .glabel{opacity:.3}.lod-near .bridge{stroke-opacity:.12}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;width:calc(100% - 48px);margin:0 auto;border:1px solid var(--line);border-radius:14px;overflow:hidden;height:calc(100vh - 140px);min-height:480px}
 #map{position:relative;background:var(--ground);touch-action:none;cursor:grab;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #map.drag{cursor:grabbing}
 #map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -83,9 +122,9 @@ button{font:inherit;color:inherit}
 .elab{font:500 13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--ground);stroke-width:5px;display:none;pointer-events:none}
 .elab.hot{display:block}
 .dim{opacity:.12}
-.htitle{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:96px;pointer-events:none;paint-order:stroke;stroke:var(--ground);stroke-width:6px}
+.htitle-old{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:96px;pointer-events:none;paint-order:stroke;stroke:var(--ground);stroke-width:6px}
 .btitle{font-family:"Space Grotesk",sans-serif;font-weight:700;pointer-events:none}
-.webbg{opacity:.55;pointer-events:none}:root[data-theme=dark] .webbg{opacity:.45}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .webbg{opacity:.45}}
+.webbg-old{opacity:.55;pointer-events:none}:root[data-theme=dark] .webbg-old{opacity:.45}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .webbg-old{opacity:.45}}
 #panel{border-left:1px solid var(--line);background:var(--bg);overflow-y:auto;padding:22px}
 #panel .tag{font-size:13px;font-weight:600;margin:0 0 6px}
 #panel h2{font-size:26px;margin-bottom:10px}
@@ -102,10 +141,11 @@ button{font:inherit;color:inherit}
 .legend{display:grid;gap:7px;margin-top:12px}
 .legend div{display:flex;gap:10px;align-items:baseline}
 .legend b{width:11px;height:11px;border-radius:50%;flex:none;background:var(--cc);transform:translateY(1px)}
-@media(max-width:900px){.tabs,.band2{width:calc(100% - 24px)}.tabnav{display:none}.wrap{grid-template-columns:1fr;grid-template-rows:62vh auto;height:auto;width:calc(100% - 24px)}#panel{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:900px){.cbar,.tabs,.folder{width:calc(100% - 24px)}.tabnav{display:none}.wrap{grid-template-columns:1fr;grid-template-rows:62vh auto;height:auto;width:calc(100% - 24px)}#panel{border-left:0;border-top:1px solid var(--line)}}
 </style>
-<nav class="tabs" aria-label="Courses"><button class="tabnav" id="tprev" aria-label="Scroll courses left">‹</button><div class="courses" id="courses" role="group" aria-label="Highlight a course"></div><button class="tabnav" id="tnext" aria-label="Scroll courses right">›</button></nav>
-<div class="band2"></div>
+<nav class="cbar" id="cbar" aria-label="Courses"><span class="lab">Courses</span><div class="crow"><button class="tabnav" id="cprev" aria-label="Scroll courses left">‹</button><div class="courses" id="courses" role="group" aria-label="Show topics from courses"></div><button class="tabnav" id="cnext" aria-label="Scroll courses right">›</button></div><button class="cbtn" id="edit" aria-pressed="false">Edit progress</button><button class="cbtn" id="reset" hidden>Reset</button><span class="prog" id="prog"></span><p class="ehint" id="ehint" hidden>Click a course to cycle it: completed, taking now, next semester, not yet taken. Topics unlock when any course that uses them is completed or in progress. Saved in this browser.</p></nav>
+<nav class="tabs" aria-label="Fields"><button class="tabnav" id="tprev" aria-label="Scroll fields left">‹</button><div class="fields" id="fields" role="group" aria-label="Open a field folder"></div><button class="tabnav" id="tnext" aria-label="Scroll fields right">›</button></nav>
+<div class="folder" id="folder"><div id="brief" aria-live="polite"></div></div>
 <div class="wrap">
   <div id="map" tabindex="0" aria-label="Concept map. Use plus, minus and arrow keys to navigate."><canvas id="c3" hidden></canvas><p class="hint3">Drag to rotate · Shift-drag to pan · Scroll to zoom · Click a topic</p><svg id="svg"><g id="world"><g id="hulls"></g><g id="edges"></g><g id="elabs"></g><g id="nodes"></g></g></svg></div>
   <aside id="panel" aria-live="polite"></aside>
@@ -134,6 +174,7 @@ button{font:inherit;color:inherit}
 .tree .root h3{font-size:24px;margin:0 0 8px}
 .tree .fam>summary b{font-family:"Space Grotesk",sans-serif;font-size:18px}
 @media(max-width:600px){.tree .body{padding-left:18px}}
+.tree .fam>.body>h4.dir{font:600 14px Inter,sans-serif;margin:12px 0 4px;color:var(--mute)}
 </style>
 <section class="band ref">
   <h2 id="treeTitle">Connections</h2>
@@ -145,7 +186,6 @@ button{font:inherit;color:inherit}
 <script>
 {
 const CL={alg:'Algebra & precalculus',trig:'Trigonometry',c1:'Calc 1 foundations',tech:'Integration techniques',app:'Applications of integration',seq:'Sequences & series',pp:'Parametric & polar',vg:'Vectors & space geometry',pd:'Partial derivatives',c3:'Multiple integrals & vector calculus',ea:'Complex numbers & linear algebra',de:'Differential equations & system modeling',es:'Electrical Systems I',em:'Electromagnetics',phy:'Mechanics',adv:'Beyond the core sequence',meb:'Material & energy balances',thm:'Thermodynamics I',trn:'Transport phenomena I',dat:'Measurement & data analysis',mph:'Modern physics',pch:'Physical chemistry',ast:'Astrophysics lab',org:'Organic chemistry',ipl:'Intermediate physics lab',eem:'Electronic materials'};
-const CO={all:'All',c1:'Calc 1',c2:'Calc 2',c3:'Calc 3',fin:'Calc 3 final',ea:'EGN 3420',de:'Modeling & Analysis',es:'Electrical Systems I',meb:'Mat. & Energy Bal.',thm:'Thermo I',trn:'Transport I',mph:'Modern Physics',pch:'Physical Chem',ast:'Astrophysics Lab',oc1:'Organic Chem I',oc2:'Organic Chem II',ipl:'Intermediate Physics Lab',eem:'EE Science I (EEE 3394)'};
 const SRC={c1:'Prerequisite review; follows standard Calc 1 content.',c2:'Follows standard Calc 2 content (integration techniques, series, parametric and polar).',c3:'Labels are section numbers in Stewart, <i>Essential Calculus</i>, 2e (ch. 10–13).',fin:'Covers §13.2 line integrals, §13.3 conservative vector fields, §13.4 Green’s theorem.',ea:'Labels are EGN 3420 syllabus units: 1 complex numbers, 2 matrices and linear systems, 3 vectors, coordinates and vector spaces, 4 linear transformations, eigenvalues and vector calculus.',de:'Labels are learning modules LM 1–8 from Smith, Campbell &amp; Toomey, <i>A First Course in Differential Equations, Modeling, and Simulation</i>, 3e.',es:'Follows standard Electrical Systems I content; not keyed to a specific syllabus.',meb:'Labels are sections of Felder, Rousseau &amp; Bullard, <i>Elementary Principles of Chemical Processes</i>, 4e.',thm:'Labels are chapters of Elliott &amp; Lira, <i>Introductory Chemical Engineering Thermodynamics</i>, 2e.',trn:'Follows the ECH 3266 learning outcomes; text is Hershey &amp; Brodkey, <i>Transport Phenomena: A Unified Approach</i>.',mph:'Labels are chapters of Taylor, Zafiratos &amp; Dubson, <i>Modern Physics</i>, 2e.',pch:'Labels are chapters of McQuarrie &amp; Simon, <i>Physical Chemistry: A Molecular Approach</i>.',ast:'Labels are lab numbers (Labs 01–10); no required text.',oc1:'Labels are chapters of Klein, <i>Organic Chemistry</i>, 4e.',oc2:'Labels are chapters of Klein, <i>Organic Chemistry</i>, 4e.',ipl:'Follows the lab handouts; uncertainty nodes are keyed to Taylor, <i>An Introduction to Error Analysis</i>.',eem:'Labels are chapters of Kasap, <i>Principles of Electronic Materials and Devices</i>, 4e.'};
 const R=String.raw;
 const N=[
@@ -441,7 +481,117 @@ const N=[
 {id:'carbonyl',l:'Aldehydes & ketones',g:'org',k:'oc2',s:'Klein ch. 19',d:'Nucleophilic addition to C=O: hydrates, acetals, imines, Grignard and Wittig reactions.',f:R`\mathrm{R_2C{=}O}+\mathrm{H_2O}\rightleftharpoons\mathrm{R_2C(OH)_2},\qquad K_{\text{hyd}}=\frac{[\text{hydrate}]}{[\text{carbonyl}]}`},
 {id:'acidderiv',l:'Carboxylic acids & derivatives',g:'org',k:'oc2',s:'Klein ch. 20',d:'Nucleophilic acyl substitution; reactivity ranks acid halide > anhydride > ester ≈ acid > amide.',f:R`\mathrm{RCOL}+\mathrm{Nu^-}\to\mathrm{RCONu}+\mathrm{L^-},\qquad pK_a(\mathrm{RCOOH})\approx4\text{–}5`},
 {id:'enol',l:'Enolates & condensation reactions',g:'org',k:'oc2',s:'Klein ch. 21',d:'Alpha-carbon chemistry: keto-enol tautomerism, kinetic vs thermodynamic enolates, aldol and Claisen condensations.',f:R`K_{\text{taut}}=\frac{[\text{enol}]}{[\text{keto}]}\ll1,\qquad\text{LDA, }-78^\circ\text{C}\Rightarrow\text{kinetic enolate}`},
-{id:'nuclear',l:'Nuclear structure & radioactivity',g:'mph',k:'mph',s:'Taylor ch. 16–17',d:'Binding energy from the mass defect; exponential decay with a characteristic half-life.',f:R`N(t)=N_0e^{-\lambda t},\quad t_{1/2}=\frac{\ln2}{\lambda},\quad B=(Zm_p+Nm_n-M)c^2`}
+{id:'nuclear',l:'Nuclear structure & radioactivity',g:'mph',k:'mph',s:'Taylor ch. 16–17',d:'Binding energy from the mass defect; exponential decay with a characteristic half-life.',f:R`N(t)=N_0e^{-\lambda t},\quad t_{1/2}=\frac{\ln2}{\lambda},\quad B=(Zm_p+Nm_n-M)c^2`},
+// ===== USF BSEE courses not yet taken (locked until unlocked) =====
+// Electrical Systems II (EGN 3374)
+{id:'mutual',l:'Magnetically coupled circuits',g:'es2',k:'es2',d:'Mutual inductance links two coils; the dot convention sets the sign of the coupled voltage.',f:R`v_1=L_1\frac{di_1}{dt}+M\frac{di_2}{dt},\qquad M=k\sqrt{L_1L_2},\ 0\le k\le1`},
+{id:'xfmr',l:'Ideal transformers',g:'es2',k:'es2 pwr',d:'Turns ratio scales voltage up and current down; a load seen through the transformer is reflected by the square of the ratio.',f:R`\frac{V_2}{V_1}=\frac{N_2}{N_1}=\frac{I_1}{I_2},\qquad Z_{\text{in}}=\left(\frac{N_1}{N_2}\right)^2Z_L`},
+{id:'magckt',l:'Magnetic circuits & reluctance',g:'es2',k:'es2 pwr',d:'Magnetomotive force drives flux through reluctance, the magnetic analog of Ohm’s law.',f:R`\mathcal F=NI=\Phi\,\mathcal R,\qquad\mathcal R=\frac{\ell}{\mu A}`},
+{id:'sdomain',l:'Laplace circuit analysis (s-domain)',g:'es2',k:'es2',cue:'Transients with arbitrary sources and initial conditions',d:'Replace each element by its s-domain impedance and initial-condition source, solve algebraically, then invert.',f:R`Z_R=R,\quad Z_L=sL,\quad Z_C=\frac{1}{sC},\qquad v_C(0^-)\to\frac{v_C(0^-)}{s}`},
+{id:'freqresp',l:'Frequency response',g:'es2',k:'es2 sig',d:'Steady-state gain and phase of a circuit as a function of frequency.',f:R`H(j\omega)=\frac{V_o}{V_i}=|H|\,e^{j\angle H},\qquad\text{e.g. }H=\frac{1}{1+j\omega RC}`},
+{id:'bode',l:'Bode plots',g:'es2',k:'es2 ctrl',cue:'Sketch gain and phase from poles and zeros',d:'Log-magnitude and phase versus log frequency; each pole or zero contributes ±20 dB/decade.',f:R`|H|_{\text{dB}}=20\log_{10}|H|,\qquad\text{slope}=\pm20\ \text{dB/decade per pole or zero}`},
+{id:'filters',l:'Passive & active filters',g:'es2',k:'es2 bio',d:'Low-, high-, band-pass and notch responses from RC, RLC and op-amp circuits.',f:R`\omega_c=\frac{1}{RC},\qquad H_{LP}(s)=\frac{\omega_c}{s+\omega_c},\qquad H_{BP}(s)=\frac{(\omega_0/Q)s}{s^2+(\omega_0/Q)s+\omega_0^2}`},
+{id:'resonance',l:'Resonance & quality factor',g:'es2',k:'es2',d:'At resonance the reactances cancel; Q sets the sharpness of the peak and the bandwidth.',f:R`\omega_0=\frac{1}{\sqrt{LC}},\qquad Q=\frac{\omega_0}{BW}=\frac{\omega_0L}{R}\ \text{(series)}`},
+{id:'twoport',l:'Two-port networks',g:'es2',k:'es2 wls',d:'Characterize a network by its terminal relations: z, y, h, or transmission parameters.',f:R`\begin{bmatrix}V_1\\V_2\end{bmatrix}=\begin{bmatrix}z_{11}&z_{12}\\z_{21}&z_{22}\end{bmatrix}\begin{bmatrix}I_1\\I_2\end{bmatrix}`},
+{id:'fsckt',l:'Fourier series in circuits',g:'es2',k:'es2',d:'A periodic non-sinusoidal source is a sum of harmonics; solve each with phasors and superpose.',f:R`v(t)=a_0+\sum_{n=1}^\infty\big(a_n\cos n\omega_0t+b_n\sin n\omega_0t\big)\ \Rightarrow\ \text{superpose phasor responses}`},
+// Signals & Systems (EEL 4102)
+{id:'sigops',l:'Signal classes & operations',g:'sig',k:'sig',d:'Time shifting, scaling, reversal; even/odd parts; energy and power signals.',f:R`x(at-b),\qquad E=\int_{-\infty}^{\infty}|x(t)|^2dt,\qquad P=\lim_{T\to\infty}\frac{1}{2T}\int_{-T}^{T}|x|^2dt`},
+{id:'lti',l:'LTI systems & impulse response',g:'sig',k:'sig ctrl',d:'A linear time-invariant system is completely described by its impulse response; output is a convolution.',f:R`y(t)=(h*x)(t)=\int_{-\infty}^{\infty}h(\tau)\,x(t-\tau)\,d\tau`},
+{id:'ctfs',l:'Continuous-time Fourier series',g:'sig',k:'sig comm',d:'Periodic signals as sums of complex exponentials at harmonics of the fundamental.',f:R`x(t)=\sum_{k=-\infty}^{\infty}c_k\,e^{jk\omega_0t},\qquad c_k=\frac1T\int_Tx(t)\,e^{-jk\omega_0t}\,dt`},
+{id:'ctft',l:'Fourier transform',g:'sig',k:'sig comm',cue:'Spectrum of an aperiodic signal; convolution becomes multiplication',d:'Extends the Fourier series to aperiodic signals; key properties are shifting, scaling, duality, and convolution.',f:R`X(\omega)=\int_{-\infty}^{\infty}x(t)\,e^{-j\omega t}\,dt,\qquad x*h\ \leftrightarrow\ X(\omega)H(\omega)`},
+{id:'parseval',l:'Parseval & energy spectra',g:'sig',k:'sig',d:'Energy is preserved between time and frequency domains.',f:R`\int_{-\infty}^{\infty}|x(t)|^2dt=\frac{1}{2\pi}\int_{-\infty}^{\infty}|X(\omega)|^2d\omega`},
+{id:'sampling',l:'Sampling & aliasing',g:'sig',k:'sig comm ctl',cue:'Choosing a sample rate',d:'Sampling replicates the spectrum every ω_s; sample faster than twice the highest frequency to avoid aliasing.',f:R`\omega_s>2\,\omega_{\max}\ \text{(Nyquist)},\qquad X_s(\omega)=\frac1T\sum_kX(\omega-k\omega_s)`},
+{id:'dtsig',l:'Discrete-time signals & convolution',g:'sig',k:'sig',d:'Sequences, difference equations, and discrete convolution.',f:R`y[n]=\sum_{k=-\infty}^{\infty}x[k]\,h[n-k],\qquad y[n]-ay[n-1]=x[n]`},
+{id:'ztrans',l:'z-transform',g:'sig',k:'sig',cue:'Difference equations and discrete-time systems',d:'The discrete counterpart of the Laplace transform; region of convergence determines causality and stability.',f:R`X(z)=\sum_{n=-\infty}^{\infty}x[n]\,z^{-n},\qquad z=e^{sT},\qquad a^nu[n]\leftrightarrow\frac{1}{1-az^{-1}},\ |z|>|a|`},
+{id:'dft',l:'DTFT, DFT & FFT',g:'sig',k:'sig ctl',d:'Frequency content of sampled data; the FFT computes the DFT in O(N log N).',f:R`X[k]=\sum_{n=0}^{N-1}x[n]\,e^{-j2\pi kn/N},\qquad\text{FFT: }O(N\log N)`},
+{id:'bibo',l:'Stability & causality',g:'sig',k:'sig ctrl',d:'BIBO stable when the impulse response is absolutely integrable: poles in the left half-plane, or inside the unit circle.',f:R`\int_{-\infty}^{\infty}|h(t)|\,dt<\infty\ \Leftrightarrow\ \operatorname{Re}(p_i)<0\ \ (\text{or }|p_i|<1\text{ in }z)`},
+// Electromagnetics (EEL 3472C)
+{id:'bcond',l:'Boundary conditions',g:'emg',k:'emg',d:'Field components across an interface, from pillbox (Gauss) and thin-loop (Stokes) arguments.',f:R`E_{1t}=E_{2t},\quad D_{1n}-D_{2n}=\rho_s,\quad H_{1t}-H_{2t}=J_s,\quad B_{1n}=B_{2n}`},
+{id:'images',l:'Laplace’s equation & images',g:'emg',k:'emg',d:'Solve for potential in charge-free regions; the method of images replaces conductors with fictitious charges.',f:R`\nabla^2V=0,\qquad\text{point charge }q\text{ above a grounded plane}\ \Rightarrow\ \text{image }-q`},
+{id:'induct',l:'Inductance & magnetic energy',g:'emg',k:'emg',d:'Flux linkage per unit current; energy stored in the magnetic field.',f:R`L=\frac{N\Phi}{I},\qquad W_m=\tfrac12LI^2=\tfrac12\int_V\mathbf B\cdot\mathbf H\,dV`},
+{id:'waveeq',l:'Wave equation',g:'emg',k:'emg wls',d:'Taking the curl of Faraday’s law in a source-free region gives a wave traveling at 1/√(με).',f:R`\nabla^2\mathbf E-\mu\varepsilon\frac{\partial^2\mathbf E}{\partial t^2}=0,\qquad v=\frac{1}{\sqrt{\mu\varepsilon}}`},
+{id:'planewave',l:'Uniform plane waves',g:'emg',k:'emg wls',d:'Phasor solution of the wave equation; E and H are perpendicular and related by the intrinsic impedance.',f:R`\mathbf E=E_0e^{-\alpha z}\cos(\omega t-\beta z)\,\hat{\mathbf x},\qquad\eta=\sqrt{\mu/\varepsilon}\approx377\ \Omega\ \text{(free space)}`},
+{id:'skin',l:'Lossy media & skin depth',g:'emg',k:'emg',d:'Conductors attenuate fields exponentially; current crowds within a skin depth of the surface.',f:R`\delta=\frac1\alpha\approx\sqrt{\frac{2}{\omega\mu\sigma}}`},
+{id:'poynting',l:'Poynting vector & power flow',g:'emg',k:'emg wls',d:'Power density carried by an electromagnetic wave; its divergence is energy conservation.',f:R`\mathbf S=\mathbf E\times\mathbf H,\qquad\langle S\rangle=\frac{|E_0|^2}{2\eta}`},
+{id:'tline',l:'Transmission lines',g:'emg',k:'emg wls',cue:'Interconnect longer than about λ/10',d:'Telegrapher’s equations give traveling voltage and current waves; mismatched loads reflect.',f:R`Z_0=\sqrt{\frac{R+j\omega L}{G+j\omega C}},\qquad\Gamma_L=\frac{Z_L-Z_0}{Z_L+Z_0},\qquad\text{VSWR}=\frac{1+|\Gamma|}{1-|\Gamma|}`},
+{id:'smith',l:'Smith chart & matching',g:'emg',k:'emg wls',d:'Input impedance along a line, graphical matching, and the quarter-wave transformer.',f:R`Z_{\text{in}}=Z_0\frac{Z_L+jZ_0\tan\beta\ell}{Z_0+jZ_L\tan\beta\ell},\qquad Z_{\lambda/4}=\sqrt{Z_{\text{in}}Z_L}`},
+{id:'reflect',l:'Reflection & transmission',g:'emg',k:'emg',d:'Normal incidence on a planar boundary: the same Γ form as a transmission-line load.',f:R`\Gamma=\frac{\eta_2-\eta_1}{\eta_2+\eta_1},\qquad\tau=1+\Gamma`},
+// Computer Tool Lab (EEL 3163C)
+{id:'matlab',l:'MATLAB scripting & vectorization',g:'ctl',k:'ctl',d:'Matrix-first scripting, plotting, and numerical solvers; Simulink for block-diagram simulation.',f:R`\text{x = A}\backslash\text{b},\qquad\text{y = sin(2*pi*f*t)},\qquad\text{[t, y] = ode45(f, tspan, y0)}`},
+{id:'spice',l:'SPICE circuit simulation',g:'ctl',k:'ctl',d:'Netlists solved by modified nodal analysis; DC, AC sweep, and transient analyses.',f:R`\begin{bmatrix}G&B\\C&D\end{bmatrix}\begin{bmatrix}\mathbf v\\\mathbf i\end{bmatrix}=\begin{bmatrix}\mathbf i_s\\\mathbf v_s\end{bmatrix}`},
+{id:'daq',l:'Data acquisition & instrumentation',g:'ctl',k:'ctl',d:'Sampling hardware, quantization, and measurement chains.',f:R`f_s\ge2f_{\max},\qquad\Delta V=\frac{V_{FS}}{2^n}`},
+// Programming (EEL 2161, EEL 4835)
+{id:'ctypes',l:'C types, operators & control flow',g:'prog',k:'prog',d:'Typed variables, expressions, branching, and loops in C.',f:R`\text{for (int i = 0; i < n; i++) }\{\ \dots\ \}`},
+{id:'cptr',l:'Functions, pointers & memory',g:'prog',k:'prog',d:'Pass by value or by address; arrays decay to pointers; stack versus heap allocation.',f:R`\text{int *p = }\&\text{x;}\quad\text{*p = 5;}\quad\text{p = malloc(n * sizeof(int));}`},
+{id:'cbits',l:'Bitwise operations',g:'prog',k:'prog dig',d:'Masks, shifts, and XOR for registers and embedded code.',f:R`x\ \&\ (1\ll k),\qquad x\oplus y,\qquad x\gg1=\lfloor x/2\rfloor`},
+{id:'dsalgo',l:'Data structures & algorithms',g:'prog',k:'pd2',d:'Arrays, lists, trees, and hash tables; analyzing running time.',f:R`O(n\log n)\ \text{sorting},\qquad O(1)\ \text{hash lookup},\qquad T(n)=2T(n/2)+O(n)`},
+{id:'oop',l:'Program design & modularity',g:'prog',k:'pd2',d:'Interfaces, encapsulation, and testing for maintainable programs.',f:R`\text{interface}\ \to\ \text{implementation}\ \to\ \text{unit tests}`},
+{id:'design',l:'Engineering design process',g:'prog',k:'dsn',d:'Senior design: requirements, concept selection, analysis, prototyping, and verification.',f:R`\text{requirements}\to\text{concepts}\to\text{analysis}\to\text{prototype}\to\text{test}`},
+// Digital circuits (EEL 3705)
+{id:'numsys',l:'Number systems & binary arithmetic',g:'dig',k:'dig',d:'Binary, hexadecimal, and two’s complement representation.',f:R`(1011)_2=11,\qquad -x=\bar x+1\ \text{(two’s complement)}`},
+{id:'boolean',l:'Boolean algebra & De Morgan',g:'dig',k:'dig',d:'Logic identities used to simplify and transform gate networks.',f:R`\overline{A+B}=\bar A\,\bar B,\qquad\overline{AB}=\bar A+\bar B,\qquad A+AB=A`},
+{id:'kmap',l:'Karnaugh maps & minimization',g:'dig',k:'dig',cue:'Simplify a function of up to four or five variables',d:'Group adjacent minterms in powers of two to find a minimal sum of products.',f:R`F(A,B,C)=\textstyle\sum m(1,3,5,7)=C`},
+{id:'comb',l:'Combinational logic',g:'dig',k:'dig',d:'Adders, multiplexers, decoders, and comparators built from gates.',f:R`\text{full adder: }S=A\oplus B\oplus C_{\text{in}},\qquad C_{\text{out}}=AB+C_{\text{in}}(A\oplus B)`},
+{id:'seqlog',l:'Flip-flops & sequential logic',g:'dig',k:'dig',d:'Edge-triggered storage elements and their characteristic equations.',f:R`Q^+=D\ \ \text{(D)},\qquad Q^+=J\bar Q+\bar KQ\ \ \text{(JK)}`},
+{id:'fsm',l:'Finite state machines',g:'dig',k:'dig',d:'State diagrams, state tables, and Moore versus Mealy outputs.',f:R`\text{next state}=f(\text{state},\text{input}),\qquad\text{output}=g(\text{state}[,\text{input}])`},
+{id:'counters',l:'Counters & registers',g:'dig',k:'dig',d:'Synchronous counters, shift registers, and timing.',f:R`\text{mod-}N\text{ counter needs }\lceil\log_2N\rceil\text{ flip-flops}`},
+// Probability & statistics (EGN 2440)
+{id:'probax',l:'Probability rules & Bayes',g:'prob',k:'prob',d:'Axioms, conditional probability, independence, and Bayes’ theorem.',f:R`P(A\mid B)=\frac{P(B\mid A)\,P(A)}{P(B)}`},
+{id:'rv',l:'Random variables & distributions',g:'prob',k:'prob',d:'Discrete and continuous random variables; the CDF is the integral of the PDF.',f:R`F(x)=\int_{-\infty}^{x}f(t)\,dt,\qquad\int_{-\infty}^{\infty}f(x)\,dx=1`},
+{id:'expect',l:'Expectation & variance',g:'prob',k:'prob',d:'Mean and spread as integrals over the distribution.',f:R`E[X]=\int x\,f(x)\,dx,\qquad\operatorname{Var}(X)=E[X^2]-E[X]^2`},
+{id:'normal',l:'Normal distribution & CLT',g:'prob',k:'prob comm',d:'Sums of many independent effects tend to a Gaussian; the sample mean narrows as 1/√n.',f:R`f(x)=\frac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/2\sigma^2},\qquad\bar X\sim N\!\left(\mu,\tfrac{\sigma^2}{n}\right)`},
+{id:'hyptest',l:'Hypothesis tests & intervals',g:'prob',k:'prob',d:'Test a claim against sample data and report a confidence interval.',f:R`t=\frac{\bar x-\mu_0}{s/\sqrt n},\qquad\text{reject }H_0\text{ if }p<\alpha`},
+{id:'regress',l:'Regression & correlation',g:'prob',k:'prob',d:'Least-squares fits with uncertainty, and the correlation coefficient.',f:R`\hat{\boldsymbol\beta}=(X^TX)^{-1}X^T\mathbf y,\qquad r=\frac{s_{xy}}{s_xs_y}`},
+// Electronics I (EEE 3302)
+{id:'pnj',l:'p-n junction diode',g:'elec',k:'elec nano',d:'Exponential current-voltage law from carrier diffusion across the junction.',f:R`I=I_s\left(e^{V/nV_T}-1\right),\qquad V_T=\frac{kT}{q}\approx25.9\ \text{mV}`},
+{id:'rectify',l:'Diode circuits & rectifiers',g:'elec',k:'elec pwr',d:'Half- and full-wave rectifiers, filter capacitors, clippers, and Zener regulation.',f:R`V_{\text{dc}}\approx V_p-V_D,\qquad V_r\approx\frac{V_p}{fRC}`},
+{id:'bjt',l:'BJT operation & biasing',g:'elec',k:'elec',d:'Bipolar transistor regions and DC bias design.',f:R`I_C=\beta I_B,\qquad I_C=I_Se^{V_{BE}/V_T}`},
+{id:'mosfet',l:'MOSFET operation & biasing',g:'elec',k:'elec nano',d:'Cutoff, triode, and saturation regions; square-law model.',f:R`I_D=\tfrac12\mu_nC_{ox}\frac WL(V_{GS}-V_t)^2\ \ \text{(saturation)}`},
+{id:'smallsig',l:'Small-signal models & amplifiers',g:'elec',k:'elec bio',cue:'Gain of a transistor amplifier around its bias point',d:'Linearize the device about its operating point; common-emitter, common-source, and follower stages.',f:R`g_m=\frac{I_C}{V_T},\qquad r_\pi=\frac{\beta}{g_m},\qquad A_v\approx-g_mR_C`},
+{id:'ampfreq',l:'Amplifier frequency response',g:'elec',k:'elec',d:'Coupling capacitors set the low cutoff; device capacitances and the Miller effect set the high cutoff.',f:R`f_H\approx\frac{1}{2\pi R_{eq}C},\qquad C_M=C_{\mu}(1-A_v)`},
+{id:'opnonideal',l:'Op-amp limits & feedback',g:'elec',k:'elec bio',d:'Finite gain, bandwidth, slew rate, and offsets; negative feedback trades gain for bandwidth.',f:R`A_{CL}=\frac{A}{1+A\beta},\qquad\text{GBW}=A_0f_0`},
+// Bioelectrical systems track
+{id:'biopot',l:'Biopotentials & electrodes',g:'bio',k:'bio',d:'Membrane potentials from ion gradients; electrode-skin interfaces.',f:R`V_m=\frac{kT}{q}\ln\frac{[\mathrm{K^+}]_o}{[\mathrm{K^+}]_i}\ \ \text{(Nernst)}`},
+{id:'inamp',l:'Instrumentation amplifiers',g:'bio',k:'bio',d:'High-impedance differential gain that rejects common-mode interference.',f:R`A_d=\left(1+\frac{2R}{R_g}\right)\frac{R_3}{R_2},\qquad\text{CMRR}=20\log_{10}\frac{A_d}{A_{cm}}`},
+{id:'biofilt',l:'Biosignal conditioning (ECG, EMG)',g:'bio',k:'bio',d:'Band-limiting, 60 Hz rejection, and envelope detection for physiological signals.',f:R`\text{ECG band }0.5\text{–}150\ \text{Hz},\qquad\text{EMG band }20\text{–}500\ \text{Hz},\qquad\text{notch at }60\ \text{Hz}`},
+// Communication systems track (EEL 4512C)
+{id:'am',l:'Amplitude modulation',g:'comm',k:'comm',d:'Shift a message spectrum to a carrier; DSB, AM, and SSB variants.',f:R`s(t)=A_c[1+\mu\,m(t)]\cos\omega_ct,\qquad BW=2W`},
+{id:'fm',l:'Frequency & phase modulation',g:'comm',k:'comm',d:'Information in the instantaneous phase; bandwidth from Carson’s rule.',f:R`s(t)=A_c\cos\!\Big(\omega_ct+2\pi k_f\!\int_0^tm(\tau)\,d\tau\Big),\qquad BW\approx2(\Delta f+W)`},
+{id:'noise',l:'Noise & SNR',g:'comm',k:'comm wls',d:'Thermal noise power and signal-to-noise ratio set link quality.',f:R`N=kTB,\qquad\text{SNR}=\frac{P_s}{N_0B}`},
+{id:'pcm',l:'Pulse-code modulation',g:'comm',k:'comm',d:'Sample, quantize, and encode; each bit adds about 6 dB of quantization SNR.',f:R`\text{SQNR}\approx6.02\,n+1.76\ \text{dB}`},
+{id:'digmod',l:'Digital modulation (ASK, FSK, PSK, QAM)',g:'comm',k:'comm wls',d:'Symbols as points in the complex plane; error rate versus Eb/N0.',f:R`s_i(t)=A_i\cos(\omega_ct+\phi_i),\qquad\text{constellation point }A_ie^{j\phi_i}`},
+{id:'shannon',l:'Channel capacity',g:'comm',k:'comm',d:'The maximum reliable data rate over a noisy channel.',f:R`C=B\log_2(1+\text{SNR})`},
+// Wireless systems track
+{id:'antenna',l:'Antennas & radiation',g:'wls',k:'wls',d:'Radiation patterns, directivity, gain, and radiation resistance.',f:R`G=\eta_{\text{rad}}D,\qquad R_{\text{rad}}\approx73\ \Omega\ \text{(half-wave dipole)}`},
+{id:'friis',l:'Link budget (Friis)',g:'wls',k:'wls',d:'Received power over free-space distance, usually tallied in dB.',f:R`P_r=P_tG_tG_r\left(\frac{\lambda}{4\pi d}\right)^2`},
+{id:'sparam',l:'S-parameters',g:'wls',k:'wls',d:'Incident and reflected power waves at each port of a microwave network.',f:R`\begin{bmatrix}b_1\\b_2\end{bmatrix}=\begin{bmatrix}S_{11}&S_{12}\\S_{21}&S_{22}\end{bmatrix}\begin{bmatrix}a_1\\a_2\end{bmatrix}`},
+{id:'nf',l:'RF amplifiers & noise figure',g:'wls',k:'wls',d:'Cascaded noise figure is dominated by the first stage.',f:R`F_{\text{tot}}=F_1+\frac{F_2-1}{G_1}+\frac{F_3-1}{G_1G_2}+\cdots`},
+// Energy, power & sustainability track (EGN 3375)
+{id:'emconv',l:'Electromechanical energy conversion',g:'pwr',k:'pwr',d:'Force and torque from magnetic fields; motional EMF.',f:R`F=BI\ell,\qquad e=B\ell v,\qquad T=\frac{\partial W_{co}}{\partial\theta}`},
+{id:'dcmach',l:'DC machines',g:'pwr',k:'pwr',d:'Back-EMF and torque are proportional to flux; speed control by armature voltage or field.',f:R`E_a=K\Phi\omega,\qquad T=K\Phi I_a`},
+{id:'induction',l:'Induction motors',g:'pwr',k:'pwr',d:'Rotating field from three-phase currents; rotor slips behind synchronous speed.',f:R`n_s=\frac{120f}{P},\qquad s=\frac{n_s-n}{n_s}`},
+{id:'synch',l:'Synchronous machines',g:'pwr',k:'pwr',d:'Generators and motors locked to line frequency; power versus load angle.',f:R`P=\frac{3EV}{X_s}\sin\delta`},
+{id:'perunit',l:'Per-unit & power flow',g:'pwr',k:'pwr',d:'Normalize a system to common bases; real power flows with angle difference across a reactance.',f:R`Z_{pu}=\frac{Z}{Z_{\text{base}}},\qquad P_{12}=\frac{V_1V_2}{X}\sin(\delta_1-\delta_2)`},
+{id:'pe',l:'Power electronic converters',g:'pwr',k:'pwr',cue:'Step a DC voltage up or down efficiently',d:'Switching converters set the output by duty cycle; averaging gives the steady-state ratio.',f:R`\text{buck: }V_o=DV_{\text{in}},\qquad\text{boost: }V_o=\frac{V_{\text{in}}}{1-D}`},
+{id:'pv',l:'Photovoltaics & renewables',g:'pwr',k:'pwr',d:'Solar-cell I-V curve and maximum power point tracking; integration with the grid.',f:R`I=I_{ph}-I_s\!\left(e^{V/nV_T}-1\right),\qquad\text{MPPT: }\frac{dP}{dV}=0`},
+{id:'faults',l:'Faults & symmetrical components',g:'pwr',k:'pwr',d:'Unbalanced three-phase quantities decomposed into positive, negative, and zero sequences.',f:R`\begin{bmatrix}V_a\\V_b\\V_c\end{bmatrix}=\begin{bmatrix}1&1&1\\1&a^2&a\\1&a&a^2\end{bmatrix}\begin{bmatrix}V_0\\V_1\\V_2\end{bmatrix},\qquad a=e^{j120^\circ}`},
+// Mechatronics, robotics & embedded track (EEL 4657)
+{id:'sserr',l:'Steady-state error & system type',g:'ctrl',k:'ctrl',d:'Final-value theorem gives tracking error for step, ramp, and parabola inputs.',f:R`e_{ss}=\lim_{s\to0}\frac{s\,R(s)}{1+G(s)H(s)}`},
+{id:'routh',l:'Routh-Hurwitz stability',g:'ctrl',k:'ctrl',d:'Count right-half-plane roots of the characteristic polynomial without solving it.',f:R`\text{sign changes in the first column}=\text{number of RHP poles}`},
+{id:'rlocus',l:'Root locus',g:'ctrl',k:'ctrl',d:'Closed-loop pole paths as the loop gain varies.',f:R`1+KG(s)H(s)=0,\qquad\angle G(s)H(s)=\pm180^\circ`},
+{id:'margins',l:'Bode & Nyquist margins',g:'ctrl',k:'ctrl',d:'Gain and phase margins measure how close the loop is to instability.',f:R`\text{GM}=\frac{1}{|GH(j\omega_{180})|},\qquad\text{PM}=180^\circ+\angle GH(j\omega_c)`},
+{id:'pid',l:'PID control',g:'ctrl',k:'ctrl',cue:'Tune a feedback loop for speed, overshoot, and zero steady-state error',d:'Proportional, integral, and derivative action on the error.',f:R`u(t)=K_pe+K_i\!\int e\,dt+K_d\frac{de}{dt},\qquad C(s)=K_p+\frac{K_i}{s}+K_ds`},
+{id:'statespace',l:'State-space models',g:'ctrl',k:'ctrl',d:'First-order vector form of a system; poles are eigenvalues of A.',f:R`\dot{\mathbf x}=A\mathbf x+B\mathbf u,\quad\mathbf y=C\mathbf x+D\mathbf u,\qquad G(s)=C(sI-A)^{-1}B+D`},
+// Micro & nanoscale systems track
+{id:'moscap',l:'MOS capacitor & threshold',g:'nano',k:'nano',d:'Accumulation, depletion, and inversion set the threshold voltage of a MOSFET.',f:R`V_t=V_{FB}+2\phi_F+\frac{\sqrt{2\varepsilon_sqN_A(2\phi_F)}}{C_{ox}}`},
+{id:'fab',l:'Microfabrication & lithography',g:'nano',k:'nano',d:'Deposition, patterning, and etching; resolution limited by wavelength and numerical aperture.',f:R`\text{resolution}\approx k_1\frac{\lambda}{NA}`},
+{id:'mems',l:'MEMS sensors & actuators',g:'nano',k:'nano',d:'Micromachined springs and plates sense by capacitance and resonate like mass-spring systems.',f:R`\omega_0=\sqrt{k/m},\qquad C=\frac{\varepsilon A}{d}`},
+{id:'quantumdev',l:'Nanoscale & quantum devices',g:'nano',k:'nano',d:'Quantum wells, tunneling devices, and confinement effects at the nanoscale.',f:R`E_n=\frac{\hbar^2\pi^2n^2}{2m^*L^2}\ \ \text{(quantum well)}`},
+// Systems & security track
+{id:'modarith',l:'Modular arithmetic',g:'sec',k:'sec',d:'Congruences, greatest common divisors, and modular inverses.',f:R`a\equiv b\pmod n,\qquad\gcd(a,b)\ \text{by Euclid’s algorithm}`},
+{id:'rsa',l:'Public-key cryptography (RSA)',g:'sec',k:'sec',d:'Encryption with a public exponent and decryption with the private inverse.',f:R`c=m^e\bmod n,\qquad m=c^d\bmod n,\qquad ed\equiv1\pmod{\varphi(n)}`},
+{id:'hashsec',l:'Hashing & data integrity',g:'sec',k:'sec',d:'One-way functions for integrity checks and digital signatures.',f:R`h=H(m),\qquad\text{finding }m'\neq m\text{ with }H(m')=h\text{ must be infeasible}`},
+{id:'qcomp',l:'Quantum computing basics',g:'sec',k:'sec',d:'Qubits as unit vectors in a complex space; gates are unitary matrices.',f:R`|\psi\rangle=\alpha|0\rangle+\beta|1\rangle,\qquad|\alpha|^2+|\beta|^2=1,\qquad U^\dagger U=I`}
 ];
 const E=[
 ['fact','pf','factor the denominator'],['longdiv','pf','make it proper first'],['sys','pf','solve for A, B, C'],['sys','undet','match coefficients'],['csq','quad','vertex form'],['csq','trigsub','reach a² ± u²'],['csq','conics','standard form'],['explog','table','ln|x| and eˣ'],['explog','parts','∫ ln x dx'],['explog','lin1','e^{∫P dx}'],['rat','ratsub','clear radicals'],['rat','cplx','divide by conjugate'],['unit','trigsub','triangle back-substitution'],['pyth','trigsub','eliminate the root'],['pyth','trigint','convert odd powers'],['dblang','trigint','power reduction'],['dblang','rms','sin² average'],['p2s','trigint','sin mx cos nx'],['p2s','fourier','orthogonality'],['invtrig','quad','tan⁻¹ result'],['invtrig','trigsub','sin⁻¹ result'],['hyp','trigsub','hyperbolic alternative'],['unit','polcurve','x = r cos θ'],['dblang','weier','half-angle'],['unit','euler','cos θ + j sin θ'],['hyp','char','overdamped form'],['limits','deriv','defines'],['limits','riemann','limit of sums'],['limits','lhop',''],['limits','lim2','2D version'],['limits','seqs','n → ∞'],['lhop','seqs','sequence limits'],['riemann','ftc','evaluated by'],['deriv','ftc','antiderivative'],['deriv','chain',''],['deriv','product',''],['deriv','partial','one variable at a time'],['chain','usub','run backward'],['chain','mchain','generalizes'],['chain','parcurve','dy/dx'],['product','parts','run backward'],['product','lin1','(μy)′'],['ftc','table','basic forms'],['table','usub','target form'],['ftc','improper','limit of'],['riemann','numer','finite sum'],['riemann','dbl','2D Riemann sum'],['ftc','ftcline','generalizes'],['ftc','area','net area'],['usub','trigsub','inverse substitution'],['usub','jac','1D Jacobian'],['usub','weier','special case'],['usub','ratsub','special case'],['usub','trigint','after the identity'],['usub','sep','integrate both sides'],['parts','tabular','repeated'],['parts','reduct','derives'],['trigint','reduct','high powers'],['trigsub','trigint','leaves a trig integral'],['pf','quad','quadratic factors'],['pf','laplace','inverse transform'],['pf','residue','poles'],['weier','pf','becomes rational'],['ratsub','pf','becomes rational'],['symm','fourier','odd/even coefficients'],['improper','gamma','defines'],['improper','laplace','defines'],['improper','residue','evaluates'],['leib','improper','evaluates'],['serint','numer','approximation'],['numer','monte','random sampling'],['parts','laplace','transform of f′'],['area','dbl','A = ∬ dA'],['vol','dbl','V = ∬ f dA'],['vol','triple','V = ∭ dV'],['arclen','parlen','parametric form'],['arclen','trigsub','√(1 + f′²)'],['arclen','numer','often numerical'],['surfrev','surf','special case'],['work','lineV','W = ∫ F·dr'],['avg','dbl','2D average'],['avg','rms','mean of v²'],['seqs','ntt',''],['ntt','geo',''],['geo','comp','benchmark'],['geo','ratio','compares to'],['inttest','improper','same verdict'],['inttest','comp','p-series benchmark'],['alt','absconv',''],['absconv','ratio','tests |aₙ|'],['ratio','powser','finds R'],['powser','taylor',''],['geo','powser','1/(1 − x)'],['taylor','remainder',''],['taylor','binom',''],['taylor','serint','term by term'],['taylor','euler','series for e^{jθ}'],['powser','sersol','y = Σcₙxⁿ'],['remainder','numer','error bounds'],['alt','remainder','error estimate'],['parcurve','parlen',''],['parlen','param','3D version'],['parcurve','vfunc','space curves'],['polcurve','polarea',''],['polcurve','polar','polar regions'],['polarea','polar','A = ½∫r² dθ'],['conics','polcurve','r = ed/(1 + e cos θ)'],['conics','quadric','3D analog'],['coords3','vecs',''],['vecs','dot',''],['vecs','cross',''],['dot','lines','normal vector'],['cross','lines','normal from two vectors'],['cross','det','3×3 determinant'],['dot','lineV','F · dr'],['cross','surf','r_u × r_v'],['cross','bs','dℓ × r̂'],['lines','tanplane','plane through a point'],['quadric','multif','traces and level curves'],['vfunc','param',''],['param','motion',''],['vfunc','motion','r′, r″'],['param','lineS','supplies ds'],['motion','kin','3D kinematics'],['coordtx','cylsph','dV in each system'],['coordtx','polcurve','2D case'],['coordtx','linmap','rotation matrices'],['dot','inner','generalizes'],['dot','grad','D_u f = ∇f · u'],['dot','workE','F · dr'],['cross','curldiv','∇ × F'],['multif','lim2',''],['lim2','partial',''],['partial','tanplane',''],['partial','mchain',''],['mchain','grad',''],['mchain','jac','∂(x,y)/∂(u,v)'],['grad','extrema','∇f = 0'],['extrema','absext','interior candidates'],['absext','lagrange','boundary curve'],['grad','lagrange','∇f = λ∇g'],['grad','ftcline','potential f'],['grad','consF','F = −∇U'],['grad','pot','E = −∇V'],['grad','vfield','gradient field'],['grad','laplacian','∇ · ∇f'],['tanplane','grad','normal = ∇F'],['dbl','order',''],['dbl','polar',''],['dbl','triple',''],['triple','cylsph',''],['polar','cylsph',''],['polar','jac','special case'],['cylsph','jac','special case'],['vfield','lineV',''],['vfield','curldiv',''],['lineS','lineV',''],['lineV','ftcline','conservative case'],['lineV','green','closed curve'],['dbl','green','region side'],['curldiv','ftcline','curl F = 0 test'],['curldiv','green','2D curl'],['curldiv','stokes',''],['curldiv','div',''],['curldiv','laplacian',''],['green','stokes','3D version'],['green','div','flux form'],['surf','stokes',''],['surf','div',''],['triple','div','volume side'],['polar','gamma','Gaussian integral'],['lineS','usub','u = 9t⁴ + 1'],['triple','monte','high dimensions'],['cplx','euler',''],['euler','demoivre',''],['euler','phasor','Re{V e^{jωt}}'],['euler','char','complex roots'],['cplx','imped','j arithmetic'],['matrix','gauss',''],['matrix','det',''],['det','inverse',''],['gauss','inverse','[A | I] → [I | A⁻¹]'],['gauss','sys','same problem'],['inverse','nodal','solve G v = i'],['gauss','nodal',''],['gauss','mesh',''],['vspace','basis',''],['basis','linmap','matrix of T'],['linmap','eig',''],['linmap','det','volume scaling'],['linmap','jac','local linear map'],['det','jac','Jacobian determinant'],['eig','diag',''],['diag','odesys','decouples'],['eig','odesys','eigen-solutions'],['basis','inner',''],['inner','lsq','projection'],['inner','fourier','projection'],['inner','p2s','orthogonality'],['det','wronsk','determinant test'],['wronsk','basis','independence'],['vspace','char','solution space'],['eig','shm','normal modes'],['declass','euler1',''],['declass','sep',''],['sep','model','growth, cooling'],['lin1','model','mixing'],['lin1','first','RC / RL'],['bern','lin1','reduces to'],['exact','ftcline','same potential method'],['euler1','numer','stepwise approximation'],['char','wronsk',''],['char','undet','y_h first'],['char','varpar','y_h first'],['wronsk','varpar','W in formula'],['cauchy','char','x = eᵗ'],['laplace','steps',''],['laplace','conv',''],['laplace','odesys','alternative solution'],['char','shm','characteristic roots'],['char','rlc','characteristic roots'],['undet','imped','AC steady state'],['steps','first','switching'],['basics','ohm',''],['basics','ftc','q = ∫ i dt'],['ohm','divider',''],['ohm','kirch',''],['kirch','nodal','KCL'],['kirch','mesh','KVL'],['nodal','superpos',''],['superpos','thev',''],['superpos','linmap','linearity'],['opamp','ftc','integrator'],['opamp','nodal','KCL at inputs'],['capind','first',''],['capind','rlc',''],['capind','gausslaw','C from Gauss'],['capind','faraday','v = L di/dt'],['phasor','imped',''],['imped','kirch','phasor KCL/KVL'],['imped','nodal','complex G'],['phasor','rms',''],['rms','cpower',''],['cpower','threeph',''],['threeph','euler','120° phasors'],['kirch','pot','path-independent V'],['rlc','laplace','s-domain'],['rlc','odesys','coupled loops'],['shm','rlc','same ODE'],['thev','opamp',''],['first','model','same ODE'],['coul','lineS','line charge λ ds'],['coul','triple','volume charge'],['coul','symm','components cancel'],['gausslaw','div','integral ↔ differential'],['gausslaw','surf','flux'],['pot','ftcline','conservative E'],['pot','consF','same structure'],['pot','laplacian','Poisson'],['bs','lineV','along the wire'],['amp','stokes','∇ × B'],['amp','lineV','circulation'],['faraday','stokes','∇ × E'],['faraday','leib','d/dt of a flux'],['maxwell','curldiv','div and curl form'],['maxwell','gausslaw',''],['maxwell','amp',''],['maxwell','faraday',''],['kin','ftc','integrate a(t), v(t)'],['impulse','ftc','∫ F dt'],['workE','lineV','W = ∫ F·dr'],['workE','work','1D case'],['consF','ftcline','path independence'],['consF','workE',''],['inertia','triple','∭ r² dm'],['inertia','cylsph','symmetric bodies'],['inertia','work','moments'],['shm','laplace','forced response'],['fluid','div','continuity'],['fluid','surf','flow rate'],['genbal','unsteady',''],['genbal','dof',''],['dof','gauss','square linear system'],['dof','basis','independent equations'],['multiunit','dof','per subsystem'],['multiunit','gauss',''],['rxnbal','matrix','stoichiometric matrix'],['rxnbal','basis','independent reactions'],['ebal','firstlaw','same first law'],['ebal','cpheat',''],['cpheat','ftc','ΔH = ∫ Cp dT'],['cpheat','table','polynomial integral'],['cpheat','phaseeq','latent heat'],['rxnheat','rxnbal','extent ξ'],['rxnheat','ebal',''],['rxnheat','cpheat','hypothetical path'],['realgas','eos','virial and cubic EOS'],['realgas','gasmix',''],['units','calib','linear fits'],['units','dimless','dimensional homogeneity'],['units','explog','linearize with logs'],['units','stats','mean, variance'],['units','genbal',''],['unsteady','model','same ODE'],['unsteady','sep',''],['unsteady','lin1',''],['gasmix','explog','Antoine'],['gasmix','sep','Clausius-Clapeyron'],['gasmix','phaseeq','Raoult / saturation'],['genbal','eqchange','differential version'],['genbal','fluid','mass balance'],['firstlaw','pvwork',''],['firstlaw','unsteady','transient energy'],['pvwork','lineV','path dependent'],['pvwork','exact','δW is inexact'],['entropy','firstlaw',''],['entropy','cycles',''],['entropy','exact','1/T integrating factor'],['maxrel','partial','Clairaut'],['maxrel','exact','state functions'],['maxrel','ftcline','same test'],['maxrel','pdid',''],['pdid','mchain',''],['pdid','jac','Jacobian method'],['eos','numer','iterative roots'],['eos','fact','cubic in Z'],['departure','eos',''],['departure','improper','from V → ∞'],['departure','maxrel',''],['phaseeq','departure','fugacity'],['phaseeq','sep','Clausius-Clapeyron'],['cycles','workE','net work'],['flowtype','dimless','Re'],['fluxlaws','grad','flux ∝ −∇'],['fluxlaws','analog',''],['fluxlaws','ohm','J = σE analog'],['shell','fluxlaws',''],['shell','sep','integrate twice'],['shell','polar','Q = ∬ v dA'],['eqchange','div','continuity'],['eqchange','laplacian','μ∇²v, α∇²T'],['eqchange','fluid',''],['eqchange','mchain','material derivative'],['eqchange','shell','simplifies to'],['heateq','laplacian',''],['heateq','fourier','separation of variables'],['heateq','inner','orthogonal modes'],['heateq','eig','eigenvalue problem'],['dimless','gauss','exponent matching'],['dimless','basis','null space'],['analog','interphase',''],['interphase','model','Newton cooling'],['interphase','flowtype','friction factor'],['stats','polar','Gaussian integral'],['stats','errprop',''],['errprop','tanplane','linearization'],['errprop','partial',''],['calib','lsq',''],['calib','stats',''],['beer','sep','dI/dx = −κI'],['beer','explog',''],['beer','calib',''],['sr','linmap','Lorentz matrix'],['sr','hyp','rapidity'],['relmech','binom','K ≈ ½mv²'],['relmech','sr',''],['photon','gamma','Planck integral'],['photon','relmech','p = E/c'],['bohr','photon',''],['bohr','coul','Coulomb energy'],['matterw','fourier','wave packets'],['matterw','bohr','standing waves'],['schro1','char','ψ″ = −k²ψ'],['schro1','eig','Hψ = Eψ'],['schro1','inner','normalization'],['schro1','euler','e^{ikx}'],['schro1','matterw',''],['hydrogen','schro1',''],['hydrogen','laplacian',''],['hydrogen','cylsph','spherical coordinates'],['hydrogen','sersol','radial equation'],['spin','hydrogen',''],['transitions','bohr',''],['transitions','model','rate equations'],['nuclear','sep','decay law'],['nuclear','relmech','binding energy'],['boltz','polar','Gaussian integral'],['boltz','gamma',''],['boltz','entropy','S = k ln W'],['boltz','stats','distributions'],['boltz','pgas','molecular origin'],['boltz','boltzfac',''],['pgas','realgas','same models'],['pgas','eos','van der Waals → cubic'],['pgas','cylsph','∫ r² dr in spherical'],['pgas','improper','r → ∞'],['pcfirst','firstlaw',''],['pcfirst','exact','dU exact, δq inexact'],['pcfirst','rxnheat','Hess’s law'],['pcfirst','cpheat','Kirchhoff’s law'],['pcfirst','pvwork',''],['pcS2','entropy',''],['pcS2','boltzfac','S = k ln W'],['pcS2','pcfirst',''],['third','pcS2',''],['third','improper','integral from 0 K'],['third','cpheat','C_P / T'],['helm','maxrel','Maxwell relations'],['helm','pdid','Gibbs-Helmholtz'],['helm','pcS2',''],['pcphase','phaseeq','Clapeyron'],['pcphase','gasmix','phase diagrams'],['pcphase','helm','μ = ∂G/∂n'],['sol1','gasmix','Raoult and Henry'],['sol1','partial','partial molar quantities'],['sol1','pcphase',''],['sol2','sol1',''],['sol2','taylor','dilute-limit expansion'],['chemeq','helm','ΔG° = −RT ln K'],['chemeq','sep','van’t Hoff'],['chemeq','rxnbal','extent ξ'],['boltzfac','geo','vibrational sum'],['boltzfac','explog',''],['boltzfac','partial','⟨E⟩ from ∂ ln Q/∂T'],['partig','boltzfac',''],['partig','polar','Gaussian integral'],['partig','schro1','particle-in-a-box levels'],['partig','riemann','sum → integral'],['partig','hydrogen','rigid rotor, electronic'],
@@ -475,96 +625,191 @@ const E=[
 ['alcohols','acidbase',''],['alcohols','sn','Williamson'],['synth','sn',''],['synth','addition',''],['synth','alcohols',''],['synth','enol','C–C bond formation'],
 ['irms','shm','bond as a spring'],['irms','binom','isotope patterns'],['irms','fourier','FTIR'],['nmr','spin','nuclear spin'],['nmr','binom','n + 1 rule'],['nmr','fourier','FT-NMR'],
 ['conj','schro1','particle in a box'],['conj','beer','UV-Vis absorbance'],['conj','boltzfac','kinetic vs thermodynamic'],['arom','eig','Hückel eigenvalues'],['arom','demoivre','Frost circle = roots of unity'],['arom','conj',''],
-['eas','arom',''],['eas','mech',''],['carbonyl','chemeq','hydrate equilibrium'],['carbonyl','acidderiv',''],['acidderiv','acidbase',''],['enol','carbonyl',''],['enol','chemeq','keto-enol K'],['enol','mech','kinetic vs thermodynamic']];
+['eas','arom',''],['eas','mech',''],['carbonyl','chemeq','hydrate equilibrium'],['carbonyl','acidderiv',''],['acidderiv','acidbase',''],['enol','carbonyl',''],['enol','chemeq','keto-enol K'],['enol','mech','kinetic vs thermodynamic'],
+['mutual','faraday','v = M di/dt'],['mutual','capind',''],['xfmr','mutual','tightly coupled'],['xfmr','imped','reflected impedance'],['magckt','amp','NI = Φℛ'],['magckt','ohm','Ohm’s-law analog'],['magckt','xfmr','core flux'],
+['sdomain','laplace',''],['sdomain','imped','Z(s)'],['sdomain','rlc',''],['freqresp','imped',''],['freqresp','phasor',''],['freqresp','tf','s = jω'],['bode','freqresp',''],['bode','explog','dB = 20 log'],
+['filters','bode',''],['filters','first','RC cutoff'],['filters','opamp','active filters'],['resonance','rlc',''],['resonance','secondspec','Q and ζ'],['twoport','matrix',''],['twoport','thev',''],
+['fsckt','fourier',''],['fsckt','phasor','one phasor per harmonic'],['fsckt','superpos',''],
+['sigops','symm','even and odd parts'],['sigops','improper','energy integral'],['lti','conv',''],['lti','superpos','linearity'],['lti','linmap',''],['ctfs','fourier',''],['ctfs','euler','e^{jkω₀t}'],['ctfs','inner','orthogonal basis'],
+['ctft','ctfs','period → ∞'],['ctft','improper',''],['ctft','conv','convolution ↔ product'],['parseval','ctft',''],['parseval','inner',''],['sampling','ctft','spectral copies'],['dtsig','conv',''],['dtsig','lti',''],
+['ztrans','laplace','z = e^{sT}'],['ztrans','geo','geometric series'],['ztrans','powser',''],['dft','ctft',''],['dft','demoivre','roots of unity'],['dft','matrix','DFT matrix'],['bibo','tf','pole locations'],['bibo','ztrans',''],['bibo','absconv','absolute integrability'],
+['bcond','gausslaw','pillbox'],['bcond','stokes','thin loop'],['images','laplacian',''],['images','pot',''],['induct','bs',''],['induct','capind',''],['induct','magckt',''],
+['waveeq','maxwell',''],['waveeq','curldiv','curl of curl'],['waveeq','heateq','PDE family'],['planewave','waveeq',''],['planewave','euler','phasor form'],['skin','planewave',''],['skin','drude','conductivity σ'],
+['poynting','cross','E × H'],['poynting','planewave',''],['poynting','div','energy conservation'],['tline','waveeq','telegrapher’s equations'],['tline','imped',''],['tline','hyp','lossy-line solutions'],
+['smith','tline',''],['smith','cplx','Γ in the complex plane'],['reflect','planewave',''],['reflect','tline','same Γ form'],['reflect','bcond',''],
+['matlab','numer',''],['matlab','gauss','A\\b'],['matlab','blockdiag','Simulink'],['matlab','ctypes','programming'],['spice','nodal','modified nodal analysis'],['spice','inverse',''],['spice','first','transient analysis'],
+['daq','sampling',''],['daq','stats',''],['daq','errprop',''],
+['ctypes','numsys','data types'],['cptr','ctypes',''],['cbits','numsys',''],['cbits','boolean',''],['dsalgo','cptr',''],['dsalgo','explog','log n'],['oop','dsalgo',''],['oop','ctypes',''],['design','errprop','tolerance analysis'],['design','oop',''],
+['numsys','explog','base conversion'],['boolean','numsys',''],['kmap','boolean',''],['comb','kmap',''],['comb','numsys','binary addition'],['seqlog','comb',''],['fsm','seqlog',''],['fsm','blockdiag','state diagrams'],['counters','seqlog',''],['counters','numsys',''],
+['probax','stats',''],['rv','probax',''],['rv','improper','∫ f = 1'],['rv','ftc','F′ = f'],['expect','rv',''],['expect','avg','mean value'],['normal','polar','Gaussian integral'],['normal','stats',''],['normal','chisq',''],
+['hyptest','normal',''],['hyptest','stats',''],['regress','lsq',''],['regress','calib',''],['monte','expect','sample mean'],
+['pnj','semi',''],['pnj','driftdiff',''],['pnj','explog','exponential I-V'],['rectify','pnj',''],['rectify','first','RC ripple'],['bjt','pnj',''],['bjt','semi',''],['mosfet','moscap',''],['mosfet','semi',''],
+['smallsig','bjt',''],['smallsig','mosfet',''],['smallsig','tanplane','linearization'],['smallsig','thev',''],['ampfreq','smallsig',''],['ampfreq','bode',''],['opnonideal','opamp',''],['opnonideal','ampfreq',''],
+['biopot','explog',''],['biopot','pot',''],['inamp','opamp',''],['inamp','opnonideal',''],['biofilt','filters',''],['biofilt','ctft','spectrum'],
+['am','p2s','product-to-sum'],['am','ctft','spectrum shift'],['fm','ctft',''],['fm','ftc','phase = ∫ frequency'],['noise','stats',''],['noise','normal','Gaussian noise'],['pcm','sampling',''],['pcm','numsys',''],
+['digmod','euler','complex constellation'],['digmod','cplx',''],['digmod','noise','error rate'],['shannon','explog','log₂'],['shannon','noise',''],
+['antenna','planewave',''],['antenna','poynting','radiated power'],['friis','antenna',''],['friis','explog','dB budget'],['sparam','tline',''],['sparam','twoport',''],['nf','noise',''],['nf','sparam',''],
+['emconv','faraday',''],['emconv','bs','F = I ℓ × B'],['emconv','partial','T = ∂W/∂θ'],['emconv','magckt',''],['dcmach','emconv',''],['induction','emconv',''],['induction','threeph','rotating field'],['synch','threeph',''],['synch','phasor',''],
+['perunit','threeph',''],['perunit','cpower',''],['pe','first','inductor ripple'],['pe','capind',''],['pe','avg','average output'],['pv','pnj',''],['pv','deriv','dP/dV = 0'],['pv','pe','MPPT converter'],
+['faults','threeph',''],['faults','matrix','sequence transform'],['faults','euler','a = e^{j120°}'],
+['sserr','tf',''],['sserr','limits','final-value theorem'],['sserr','laplace',''],['routh','char','characteristic polynomial'],['routh','bibo',''],['rlocus','tf',''],['rlocus','char',''],['margins','bode',''],['margins','bibo',''],
+['pid','blockdiag',''],['pid','ftc','integral term'],['pid','deriv','derivative term'],['statespace','odesys',''],['statespace','eig','poles = eigenvalues'],['statespace','inverse','(sI − A)⁻¹'],['statespace','tf',''],
+['moscap','semi',''],['moscap','dielectric',''],['moscap','capind',''],['fab','semi',''],['fab','mems',''],['mems','shm','resonator'],['mems','capind','capacitive sensing'],['quantumdev','qm3',''],['quantumdev','schro1',''],['quantumdev','bands',''],
+['modarith','numsys',''],['rsa','modarith',''],['rsa','explog','modular exponentiation'],['hashsec','rsa',''],['hashsec','cbits',''],['qcomp','schro1','superposition'],['qcomp','cplx','complex amplitudes'],['qcomp','linmap','unitary gates'],['qcomp','spin','two-level system']
+];
+// ---------- courses: the USF BSEE flowchart plus prior ChemE and physics coursework ----------
+// ---------- courses: the USF BSEE flowchart plus prior ChemE and physics coursework ----------
+// ---------- courses: the USF BSEE flowchart plus prior ChemE and physics coursework ----------
+// ---------- courses: the USF BSEE flowchart plus prior ChemE and physics coursework ----------
+// ---------- courses: the USF BSEE flowchart plus prior ChemE and physics coursework ----------
+// ---------- courses: the USF BSEE flowchart plus prior ChemE and physics coursework ----------
+const COURSES=[
+ ['c3','MAC 2313','Calculus III','now'],['fin','§13.2–13.4','Calc 3 final','now'],['ea','EGN 3420','Engineering Analysis','now'],
+ ['es2','EGN 3374','Electrical Systems II','next'],['sig','EEL 4102','Signals & Systems','next'],['emg','EEL 3472C','Electromagnetics','next'],['ctl','EEL 3163C','Computer Tool Lab','next'],
+ ['c1','MAC 2311','Calculus I','done'],['c2','MAC 2312','Calculus II','done'],['es','EGN 3373','Electrical Systems I','done'],['de','EGN 3433','Modeling & Analysis','done'],['eem','EEE 3394','EE Science I: Electronic Materials','done'],
+ ['p1','PHY 2048','General Physics I','done'],['p2','PHY 2049','General Physics II','done'],['mph','','Modern Physics','done'],['ipl','','Intermediate Physics Lab','done'],['ast','','Astrophysics Lab','done'],
+ ['meb','','Material & Energy Balances','done'],['thm','','Thermodynamics I','done'],['trn','ECH 3266','Transport Phenomena I','done'],['pch','','Physical Chemistry','done'],['oc1','','Organic Chemistry I','done'],['oc2','','Organic Chemistry II','done'],
+ ['prog','EEL 2161','Programming with C','future'],['dig','EEL 3705','Digital Circuits','future'],['prob','EGN 2440','Probability & Statistics','future'],['pd2','EEL 4835','Programming Design','future'],['dsn','EEL 4906 / 4914','EE Design','future'],
+ ['elec','EEE 3302','Electronics I','future'],['bio','Track','Bioelectrical Systems','future'],['comm','EEL 4512C','Communication Systems','future'],['wls','Track','Wireless Systems','future'],
+ ['pwr','EGN 3375','Energy, Power & Sustainability','future'],['ctrl','EEL 4657','Mechatronics, Robotics & Control','future'],['nano','Track','Micro & Nanoscale Systems','future'],['sec','Track','Systems & Security','future']];
+const CO={};COURSES.forEach(c=>CO[c[0]]=c[2]);const CODE={};COURSES.forEach(c=>CODE[c[0]]=c[1]);
+Object.assign(SRC,{fin:'Covers §13.2 line integrals, §13.3 conservative vector fields, §13.4 Green’s theorem.',de:SRC.de,
+ p1:'Mechanics topics; prior physics coursework.',p2:'Electricity and magnetism topics; prior physics coursework. The BSEE accepts PHY 2049 or EEL 3472C.',
+ es2:'USF BSEE core (EGN 3374). Follows the standard Electrical Systems II outline; send the syllabus to key topics to it.',
+ sig:'USF BSEE core (EEL 4102). Follows the standard signals and systems outline.',emg:'USF BSEE core (EEL 3472C). Follows the standard electromagnetics outline.',ctl:'USF BSEE core lab (EEL 3163C): MATLAB, Simulink, SPICE, instrumentation.',
+ prog:'USF BSEE core (EEL 2161).',dig:'USF BSEE core (EEL 3705 / 3705L).',prob:'USF BSEE core (EGN 2440).',pd2:'USF BSEE core (EEL 4835).',dsn:'USF BSEE capstone sequence (EEL 4906, EEL 4914).',
+ elec:'Core course for the Bioelectrical Systems track; also a major elective.',bio:'USF EE technical track: Bioelectrical Systems.',comm:'USF EE technical track: Communication Systems (core course EEL 4512C).',wls:'USF EE technical track: Wireless Systems.',
+ pwr:'USF EE technical track: Energy, Power & Sustainability (core course EGN 3375).',ctrl:'USF EE technical track: Mechatronics, Robotics & Embedded Systems (core course EEL 4657).',nano:'USF EE technical track: Micro & Nanoscale Systems.',sec:'USF EE technical track: Systems & Security.'});
+const STL={done:'Completed',now:'Taking now',next:'Next semester',future:'Not yet taken',base:'Foundation'};
+const DEF={};COURSES.forEach(c=>DEF[c[0]]=c[3]);const ST={...DEF};try{const s=JSON.parse(localStorage.getItem('xl-status')||'{}');for(const k in s)if(k in DEF)ST[k]=s[k]}catch(e){}
+const saveST=()=>{try{localStorage.setItem('xl-status',JSON.stringify(ST))}catch(e){}};
+const stOf=c=>c==='fin'?ST.c3:(ST[c]||'done');const SR={future:0,next:1,now:2,done:3};
+const nodeSt=n=>{if(!n.ks.length)return'base';let b=0;n.ks.forEach(c=>{b=Math.max(b,SR[stOf(c)]??3)});return['future','next','now','done'][b]};
 
-// layout: rows of [group, columns]
-const ns='http://www.w3.org/2000/svg';
-// group order around the web: neighbors are related, so colors blend sensibly
-const GO=['alg','trig','c1','tech','app','seq','pp','vg','pd','c3','em','eem','es','de','phy','ast','ipl','dat','mph','pch','thm','meb','trn','org','ea','adv'];
-const RANK={alg:0,trig:0,c1:1,tech:2,seq:2,pp:2,app:3,vg:3,pd:3,ea:3,c3:4,de:4,dat:4,es:5,em:5,phy:5,meb:5,adv:6,thm:6,trn:6,pch:6,mph:6,eem:7,org:7,ast:7,ipl:7};
-const gi={};GO.forEach((g,i)=>gi[g]=i);
-const byId={};N.forEach(n=>{n.ox=0;n.oy=0;n.h=42;n.w=Math.min(360,n.l.length*7.9+34);n.nb=[];n.ks=(n.k||'').split(' ').filter(Boolean);byId[n.id]=n});
+// ---------- fields: each is a cluster with its name at the nucleus ----------
+Object.assign(CL,{es2:'Electrical Systems II',sig:'Signals & systems',emg:'Electromagnetic fields & waves',ctl:'Computer tools',prog:'Programming',dig:'Digital logic',prob:'Probability & statistics',elec:'Electronics',bio:'Bioelectrical systems',comm:'Communication systems',wls:'Wireless & RF',pwr:'Power & energy systems',ctrl:'Control systems',nano:'Micro & nanoscale systems',sec:'Systems & security',em:'Electricity & magnetism'});
+const FIELDS=[
+ {id:'f_pre',name:'Precalculus foundations',c:'alg',fams:['alg','trig'],d:'Algebra and trigonometry that every later method leans on.'},
+ {id:'f_calc',name:'Single-variable calculus',c:'tech',fams:['c1','tech','app','seq','pp'],d:'Limits, derivatives, integration techniques, applications, and series from Calc 1 and 2.'},
+ {id:'f_mv',name:'Multivariable & vector calculus',c:'c3',fams:['vg','pd','c3'],d:'Vectors, partial derivatives, multiple integrals, and the vector-calculus theorems of Calc 3.'},
+ {id:'f_la',name:'Linear algebra & advanced methods',c:'ea',fams:['ea','adv'],d:'Complex numbers, matrices, vector spaces, and eigenvalues from Engineering Analysis, plus advanced integral methods.'},
+ {id:'f_de',name:'Differential equations & modeling',c:'de',fams:['de'],d:'Modeling physical systems with ODEs, block diagrams, and the Laplace transform.'},
+ {id:'f_prob',name:'Probability, statistics & data',c:'prob',fams:['prob','dat'],d:'Probability models, statistics, uncertainty, and fitting data.'},
+ {id:'f_ckt',name:'Circuits & electronics',c:'es',fams:['es','es2','elec','bio'],d:'Circuit analysis from DC through AC, transients, frequency response, transistor electronics, and bioelectrical instrumentation.'},
+ {id:'f_em',name:'Electromagnetics & waves',c:'em',fams:['em','emg','wls'],d:'Static fields, Maxwell’s equations, plane waves, transmission lines, antennas, and RF.'},
+ {id:'f_sig',name:'Signals, systems & communications',c:'sig',fams:['sig','comm'],d:'Signals, LTI systems, Fourier and z-transforms, sampling, modulation, and channel capacity.'},
+ {id:'f_comp',name:'Computing, digital & design',c:'dig',fams:['prog','dig','ctl','sec'],d:'Programming, digital logic, computer tools, security, and the design process.'},
+ {id:'f_pwr',name:'Power & energy',c:'pwr',fams:['pwr'],d:'Electromechanical conversion, machines, power electronics, power flow, faults, and renewables.'},
+ {id:'f_ctl',name:'Controls & robotics',c:'ctrl',fams:['ctrl'],d:'Feedback control: steady-state error, stability, root locus, frequency-domain design, PID, and state space.'},
+ {id:'f_mat',name:'Materials, devices & nanoscale',c:'eem',fams:['eem','nano'],d:'Electronic materials, semiconductors, and micro- and nanoscale devices.'},
+ {id:'f_phy',name:'Physics',c:'phy',fams:['phy','em','mph','ipl','ast'],d:'Mechanics, electricity and magnetism, modern physics, and physics labs.'},
+ {id:'f_chem',name:'Chemistry & chemical engineering',c:'pch',fams:['pch','org','meb','thm','trn'],d:'Physical and organic chemistry, process balances, thermodynamics, and transport.'}];
+// E&M physics family sits in Physics; the EE course family sits in Electromagnetics
+FIELDS.find(F=>F.id==='f_em').fams=['emg','wls'];
+const F2={},FBY={};FIELDS.forEach(F=>{FBY[F.id]=F;F.fams.forEach(g=>F2[g]=F.id)});
+const GO=FIELDS.flatMap(F=>F.fams);const gi={};GO.forEach((g,i)=>gi[g]=i);
+const RANK={alg:0,trig:0,c1:1,tech:2,seq:2,pp:2,app:3,vg:3,pd:3,ea:3,prog:3,c3:4,de:4,dat:4,dig:4,prob:4,es:5,em:5,phy:5,meb:5,ctl:5,adv:6,thm:6,trn:6,pch:6,mph:6,es2:6,sig:6,emg:6,eem:7,org:7,ast:7,ipl:7,elec:7,bio:8,comm:8,wls:8,pwr:8,ctrl:8,nano:8,sec:8};
+// existing topics that later courses also use
+const ADDK={conv:'sig',fourier:'sig comm es2',laplace:'sig es2 ctrl',tf:'sig ctrl',steps:'sig',euler:'sig comm',inner:'sig',phasor:'es2',imped:'es2 wls',threeph:'es2 pwr',cpower:'es2 pwr',rms:'pwr',capind:'es2',secondspec:'es2 ctrl',rlc:'es2',
+ vecs:'emg',dot:'emg',cross:'emg',coordtx:'emg',grad:'emg',curldiv:'emg',laplacian:'emg',stokes:'emg',div:'emg',lineV:'emg',cylsph:'emg',dielectric:'emg nano',
+ numer:'ctl',euler1:'ctl',blockdiag:'ctl ctrl',gauss:'ctl',stats:'prob',calib:'prob',monte:'prob',chisq:'prob',odesys:'ctrl',eig:'ctrl',char:'ctrl',
+ opamp:'elec bio',semi:'elec nano',driftdiff:'elec nano',bands:'nano',dos:'nano',recomb:'nano',qm3:'nano',maxwell:'wls'};
+N.forEach(n=>{if(n.g==='phy')n.k=((n.k||'')+' p1').trim();if(n.g==='em')n.k=((n.k||'')+' p2 emg').trim();if(ADDK[n.id])n.k=((n.k||'')+' '+ADDK[n.id]).trim()});
+
+const ns='http://www.w3.org/2000/svg',TAU=Math.PI*2;
+const byId={};N.forEach(n=>{n.ox=0;n.oy=0;n.h=42;n.w=Math.min(360,n.l.length*7.9+34);n.nb=[];n.ks=[...new Set((n.k||'').split(' ').filter(Boolean))];byId[n.id]=n});
 const bad=E.filter(e=>!byId[e[0]]||!byId[e[1]]);if(bad.length)console.error('bad edges',bad);
 const EE=E.filter(e=>byId[e[0]]&&byId[e[1]]);
-EE.forEach((e,i)=>{byId[e[0]].nb.push([e[1],e[2],i]);byId[e[1]].nb.push([e[0],e[2],i])});
-// ---- spider-web layout: most-connected topics at the center ----
-const TAU=Math.PI*2,SEC={};{let acc=0;GO.forEach(g=>{const c=N.filter(n=>n.g===g).length;SEC[g]=[acc/N.length*TAU,(acc+c)/N.length*TAU];acc+=c})}
-const order=[...N].sort((a,b)=>b.nb.length-a.nb.length||gi[a.g]-gi[b.g]);
-const RINGS=[];{let i=1,r=230;RINGS.push({r:0,ns:[order[0]]});
- while(i<order.length){const cap=TAU*r*.5;let used=0;const ns=[];while(i<order.length&&(used+order[i].w+40<=cap||!ns.length)){used+=order[i].w+40;ns.push(order[i++])}RINGS.push({r,ns});r+=165}}
-RINGS.forEach(R=>{R.ns.forEach(n=>{n.rt=R.r;n.dg=n.nb.length});if(!R.r){R.ns[0].x=0;R.ns[0].y=0;R.ns[0].th=0;return}
- const byG={};R.ns.forEach(n=>(byG[n.g]=byG[n.g]||[]).push(n));
- for(const g in byG){const [s0,s1]=SEC[g],L=byG[g];L.forEach((n,j)=>n.th=s0+(s1-s0)*(j+.5)/L.length)}
- const L=[...R.ns].sort((a,b)=>a.th-b.th),m=L.length;
- for(let it=0;it<200&&m>1;it++)for(let j=0;j<m;j++){const A=L[j],B=L[(j+1)%m];let d=B.th-A.th;if(j===m-1)d+=TAU;const need=((A.w+B.w)/2+36)/R.r*.62;if(d<need){const s=(need-d)/2;A.th-=s;B.th+=s}}
- L.forEach(n=>{n.x=Math.cos(n.th)*R.r;n.y=Math.sin(n.th)*R.r})});
-N.forEach(n=>{n.tx0=n.x;n.ty0=n.y});
-for(let it=0;it<220;it++){
- for(let a=0;a<N.length;a++){const A=N[a];for(let b=a+1;b<N.length;b++){const B=N[b];
-  const ox=(A.w+B.w)/2+18-Math.abs(A.x-B.x);if(ox<=0)continue;const oy=(A.h+B.h)/2+16-Math.abs(A.y-B.y);if(oy<=0)continue;
-  const pa=A===order[0]?0:B===order[0]?1:.5,pb=1-pa;
-  if(ox<oy){const s=(A.x<B.x?-1:1)*ox;A.x+=s*pa;B.x-=s*pb}else{const s=(A.y<B.y?-1:1)*oy;A.y+=s*pa;B.y-=s*pb}}}
- N.forEach(n=>{if(n===order[0])return;n.x+=(n.tx0-n.x)*.04;n.y+=(n.ty0-n.y)*.04})}
-const RMAX=Math.max(...N.map(n=>Math.hypot(n.x,n.y)+n.w/2))+60;
-let X0=-RMAX-200,Y0=-RMAX-120,W=2*RMAX+400,H=2*RMAX+240;
+EE.forEach((e,i)=>{byId[e[0]].nb.push([e[1],e[2],i]);byId[e[1]].nb.push([e[0],e[2],i])});N.forEach(n=>n.dg=n.nb.length);
+
+// ---------- layout: topics orbit their family, families orbit their field, fields form a web ----------
+function layoutFamily(ms,cw,ch){ms.sort((a,b)=>b.dg-a.dg||a.l.localeCompare(b.l));
+ let r=Math.max(130,cw/2+50),i=0,ring=0;
+ while(i<ms.length){const cap=TAU*r*.62;let used=0;const L=[];while(i<ms.length&&(used+ms[i].w+28<=cap||!L.length)){used+=ms[i].w+28;L.push(ms[i++])}
+  L.forEach((n,j)=>{const t=ring*.55+j/L.length*TAU;n.lx=n.tlx=Math.cos(t)*r*1.25;n.ly=n.tly=Math.sin(t)*r*.8});r+=100;ring++}
+ const C={lx:0,ly:0,w:cw,h:ch,fixed:true},A=[C,...ms];
+ for(let it=0;it<170;it++){for(let a=0;a<A.length;a++)for(let b=a+1;b<A.length;b++){const P=A[a],Q=A[b];const ox=(P.w+Q.w)/2+16-Math.abs(P.lx-Q.lx);if(ox<=0)continue;const oy=(P.h+Q.h)/2+14-Math.abs(P.ly-Q.ly);if(oy<=0)continue;
+   const pa=P.fixed?0:Q.fixed?1:.5,pb=1-pa;if(ox<oy){const s=(P.lx<Q.lx?-1:1)*ox;P.lx+=s*pa;Q.lx-=s*pb}else{const s=(P.ly<Q.ly?-1:1)*oy;P.ly+=s*pa;Q.ly-=s*pb}}
+  ms.forEach(n=>{n.lx+=(n.tlx-n.lx)*.03;n.ly+=(n.tly-n.ly)*.03})}
+ return Math.max(...ms.map(n=>Math.hypot(n.lx,n.ly)+n.w/2))+34}
+const FAM={};
+FIELDS.forEach(F=>{F.fams=F.fams.filter(g=>N.some(n=>n.g===g));const flw=F.name.length*21+60;F.flw=flw;
+ if(F.fams.length===1){const g=F.fams[0];FAM[g]={rf:layoutFamily(N.filter(n=>n.g===g),flw,80),x:0,y:0,solo:true}}
+ else{F.fams.forEach(g=>{FAM[g]={rf:layoutFamily(N.filter(n=>n.g===g),CL[g].length*14+40,54),x:0,y:0}});
+  const tot=F.fams.reduce((s,g)=>s+FAM[g].rf,0),rc=flw/2+20;let acc=0;const R=Math.max(rc+Math.max(...F.fams.map(g=>FAM[g].rf)),tot/Math.PI*1.1);
+  F.fams.forEach(g=>{const f=FAM[g],t=(acc+f.rf/2)/tot*TAU-Math.PI/2;acc+=f.rf;f.x=Math.cos(t)*R;f.y=Math.sin(t)*R});
+  for(let it=0;it<320;it++)F.fams.forEach((g,i)=>{const A=FAM[g];const d=Math.hypot(A.x,A.y)||1,need=A.rf+rc;if(d<need){A.x*=need/d;A.y*=need/d}
+   F.fams.forEach((h,j)=>{if(j<=i)return;const B=FAM[h],dx=B.x-A.x,dy=B.y-A.y,dd=Math.hypot(dx,dy)||1,nd=A.rf+B.rf+24;if(dd<nd){const s=(nd-dd)/2/dd;A.x-=dx*s;A.y-=dy*s;B.x+=dx*s;B.y+=dy*s}});
+   A.x*=.996;A.y*=.996})}
+ F.rf=Math.max(...F.fams.map(g=>Math.hypot(FAM[g].x,FAM[g].y)+FAM[g].rf))+40});
+const FI={};FIELDS.forEach((F,i)=>FI[F.id]=i);const FW=FIELDS.map(()=>FIELDS.map(()=>0));
+EE.forEach(e=>{const a=FI[F2[byId[e[0]].g]],b=FI[F2[byId[e[1]].g]];if(a!==b){FW[a][b]++;FW[b][a]++}});
+{const tot=FIELDS.reduce((s,F)=>s+F.rf,0),R=tot/Math.PI*.95;let acc=0;FIELDS.forEach(F=>{const t=(acc+F.rf/2)/tot*TAU;acc+=F.rf;F.x=Math.cos(t)*R;F.y=Math.sin(t)*R});
+ for(let it=0;it<1100;it++)FIELDS.forEach((A,i)=>{FIELDS.forEach((B,j)=>{if(j<=i)return;const dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy)||1,nd=A.rf+B.rf+170;
+   if(d<nd){const s=(nd-d)/2/d*.8;A.x-=dx*s;A.y-=dy*s;B.x+=dx*s;B.y+=dy*s}else if(FW[i][j]){const s=(d-nd)/d*Math.min(.03,.0016*FW[i][j]);A.x+=dx*s;A.y+=dy*s;B.x-=dx*s;B.y-=dy*s}});
+  A.x*=.9985;A.y*=.9985});
+ for(let it=0;it<600;it++)FIELDS.forEach((A,i)=>FIELDS.forEach((B,j)=>{if(j<=i)return;const dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy)||1,nd=A.rf+B.rf+140;if(d<nd){const s=(nd-d)/2/d;A.x-=dx*s;A.y-=dy*s;B.x+=dx*s;B.y+=dy*s}}))}
+N.forEach(n=>{const F=FBY[F2[n.g]],f=FAM[n.g];n.wx=F.x+f.x+n.lx;n.wy=F.y+f.y+n.ly});
+for(const g in FAM){const F=FBY[F2[g]];FAM[g].wx=F.x+FAM[g].x;FAM[g].wy=F.y+FAM[g].y}
+{let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;FIELDS.forEach(F=>{x0=Math.min(x0,F.x-F.rf);x1=Math.max(x1,F.x+F.rf);y0=Math.min(y0,F.y-F.rf);y1=Math.max(y1,F.y+F.rf)});
+ const cx=(x0+x1)/2,cy=(y0+y1)/2;N.forEach(n=>{n.wx-=cx;n.wy-=cy});for(const g in FAM){FAM[g].wx-=cx;FAM[g].wy-=cy}FIELDS.forEach(F=>{F.x-=cx;F.y-=cy})}
+const RMAX=Math.max(...FIELDS.map(F=>Math.hypot(F.x,F.y)+F.rf));
+const VIEW={web:[Math.min(...FIELDS.map(F=>F.x-F.rf))-80,Math.min(...FIELDS.map(F=>F.y-F.rf))-80,0,0]};
+VIEW.web[2]=Math.max(...FIELDS.map(F=>F.x+F.rf))+80-VIEW.web[0];VIEW.web[3]=Math.max(...FIELDS.map(F=>F.y+F.rf))+80-VIEW.web[1];
+let X0,Y0,W,H;
 const $=s=>document.getElementById(s),mk=(t,a)=>{const el=document.createElementNS(ns,t);for(const k in a)el.setAttribute(k,a[k]);return el};
 const cv=g=>`var(--${g})`;
-// ---- web background: color gradient, threads, family labels ----
 const probe=document.createElement('span');probe.style.display='none';document.body.append(probe);
 const rgb=c=>{probe.style.color=c;return getComputedStyle(probe).color};
+
+// ---------- web drawing: gradient blobs, cluster threads, bridges, nucleus labels ----------
 const gWeb=mk('g',{}),gBox=mk('g',{});$('hulls').append(gWeb,gBox);
-const bgImg=mk('image',{x:-RMAX,y:-RMAX,width:2*RMAX,height:2*RMAX,class:'webbg',preserveAspectRatio:'none'});gWeb.append(bgImg);
-const CENTER=order[0];
-// each family's wedge color fades inward to the center topic's color
-function paintBg(){const S=1024,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');if(!x.createConicGradient)return;
- const g=x.createConicGradient(0,S/2,S/2);GO.forEach(k=>{const [s0,s1]=SEC[k],col=rgb(cv(k));g.addColorStop(Math.min(1,(s0+s1)/2/TAU),col)});g.addColorStop(1,rgb(cv(GO[0])));g.addColorStop(0,rgb(cv(GO[GO.length-1])));
- x.fillStyle=g;x.fillRect(0,0,S,S);
- const cc=rgb(cv(CENTER.g)).match(/[\d.]+/g),cg=x.createRadialGradient(S/2,S/2,0,S/2,S/2,S/2);
- [[0,1],[.12,.95],[.35,.6],[.62,.22],[.85,0]].forEach(([o,a])=>cg.addColorStop(o,`rgba(${cc[0]},${cc[1]},${cc[2]},${a})`));x.fillStyle=cg;x.fillRect(0,0,S,S);
- x.globalCompositeOperation='destination-in';const rg=x.createRadialGradient(S/2,S/2,0,S/2,S/2,S/2);rg.addColorStop(0,'rgba(0,0,0,.55)');rg.addColorStop(.8,'rgba(0,0,0,.45)');rg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=rg;x.fillRect(0,0,S,S);
- bgImg.setAttribute('href',c.toDataURL())}
-const hT={};
-GO.forEach(g=>{const t=(SEC[g][0]+SEC[g][1])/2,r=RMAX+70,c=Math.cos(t),sn=Math.sin(t);
- const el=mk('text',{class:'htitle',x:c*r,y:sn*r+(sn>.3?30:sn<-.3?-6:12),'text-anchor':c>.35?'start':c<-.35?'end':'middle',style:`fill:${cv(g)}`});el.textContent=CL[g];hT[g]=el;gWeb.append(el)});
-{const placed=[];GO.forEach(g=>{const el=hT[g],t=(SEC[g][0]+SEC[g][1])/2;let r=RMAX+70;
- for(let tries=0;tries<6;tries++){const c=Math.cos(t),sn=Math.sin(t);el.setAttribute('x',c*r);el.setAttribute('y',sn*r+(sn>.3?60:sn<-.3?-10:30));
-  const b=el.getBBox();if(!placed.some(p=>b.x<p.x+p.width+20&&p.x<b.x+b.width+20&&b.y<p.y+p.height+6&&p.y<b.y+b.height+6))break;r+=120}
- placed.push(el.getBBox())})}
-const VIEW={};
-{let x0=-RMAX,y0=-RMAX,x1=RMAX,y1=RMAX;for(const g in hT){const b=hT[g].getBBox();x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.width);y1=Math.max(y1,b.y+b.height)}VIEW.web=[x0-30,y0-30,x1-x0+60,y1-y0+60]}
-N.forEach(n=>{n.wx=n.x;n.wy=n.y});
-// ---- original box layout: one box per topic family, in rows ----
-const LAY=[[['alg',1],['trig',1],['c1',1],['tech',2],['app',1],['seq',2],['pp',1]],[['vg',2],['pd',2],['c3',3],['ea',3]],[['de',3],['es',3],['em',2],['phy',1],['adv',1]],[['meb',2],['thm',3],['trn',2],['mph',3],['ipl',3]],[['pch',3],['ast',3],['dat',1],['org',3],['eem',3]]];
+{const defs=mk('defs',{});GO.forEach(g=>{[['rgf-'+g,.30,.14],['rgF-'+g,.22,.08]].forEach(([id,a0,a1])=>{const rg=mk('radialGradient',{id});
+  [[0,a0],[.55,a1],[1,0]].forEach(([o,a])=>{const s=mk('stop',{offset:o});s.setAttribute('style',`stop-color:var(--${g});stop-opacity:${a}`);rg.append(s)});defs.append(rg)})});$('svg').prepend(defs)}
+const gBridge=mk('g',{class:'bridges'});gWeb.append(gBridge);
+FIELDS.forEach((A,i)=>FIELDS.forEach((B,j)=>{if(j<=i||!FW[i][j])return;const mx=(A.x+B.x)/2,my=(A.y+B.y)/2,dx=B.x-A.x,dy=B.y-A.y,L=Math.hypot(dx,dy),o=L*.08;
+ gBridge.append(mk('path',{class:'bridge','data-a':A.id,'data-b':B.id,d:`M${A.x},${A.y} Q${mx-dy/L*o},${my+dx/L*o} ${B.x},${B.y}`,style:`stroke-width:${(1+Math.log2(1+FW[i][j])*.7).toFixed(2)}px`}))}));
+const hT={},fT={};const gLab=mk('g',{class:'labels'});$('world').append(gLab);
+const wrap2=s=>{if(s.length<16)return[s];const w=s.split(' ');let best=null;for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(' '),b=w.slice(i).join(' '),m=Math.max(a.length,b.length);if(!best||m<best[0])best=[m,a,b]}return best?[best[1],best[2]]:[s]};
+FIELDS.forEach(F=>{const G=mk('g',{class:'field','data-f':F.id});F.el=G;const LG=mk('g',{class:'field'});F.lel=LG;gLab.append(LG);
+ G.append(mk('circle',{cx:F.x,cy:F.y,r:F.rf,fill:`url(#rgF-${F.c})`,class:'blob'}));
+ F.fams.forEach(g=>{const f=FAM[g];G.append(mk('circle',{cx:f.wx,cy:f.wy,r:f.rf,fill:`url(#rgf-${g})`,class:'blob'}));
+  if(!f.solo)G.append(mk('line',{class:'thread f',x1:F.x,y1:F.y,x2:f.wx,y2:f.wy,style:`stroke:var(--${F.c})`}));
+  N.filter(n=>n.g===g).forEach(n=>G.append(mk('line',{class:'thread',x1:f.wx,y1:f.wy,x2:n.wx,y2:n.wy,style:`stroke:var(--${g})`})))});
+ F.fams.forEach(g=>{const f=FAM[g];if(f.solo)return;const t=mk('text',{class:'glabel',x:f.wx,y:f.wy,'text-anchor':'middle','dominant-baseline':'central',style:`fill:var(--${g})`});t.textContent=CL[g];t.mx=1.6*f.rf/(CL[g].length*.58);hT[g]=t;LG.append(t)});
+ const t=mk('text',{class:'flabel',x:F.x,y:F.y,'text-anchor':'middle',style:`fill:var(--${F.c})`});const L2=wrap2(F.name);
+ L2.forEach((s,i)=>{const sp=mk('tspan',{x:F.x,dy:i?'1.08em':(L2.length>1?'-0.2em':'0.35em')});sp.textContent=s;t.append(sp)});t.mx=1.75*F.rf/(Math.max(...L2.map(s=>s.length))*.58);fT[F.id]=t;LG.append(t);
+ gWeb.append(G)});
+gWeb.append(gBridge);
+// ---------- original box layout ----------
+const LAY=[[['alg',1],['trig',1],['c1',1],['tech',2],['app',1],['seq',2],['pp',1]],[['vg',2],['pd',2],['c3',3],['ea',3],['adv',1]],[['de',3],['prob',2],['dat',1],['es',3],['es2',2]],[['elec',2],['bio',1],['emg',2],['wls',1],['sig',2],['comm',2]],[['prog',2],['dig',2],['ctl',1],['sec',1],['pwr',2],['ctrl',2]],[['eem',3],['nano',1],['phy',1],['em',2],['mph',3],['ipl',3],['ast',3]],[['pch',3],['org',3],['meb',2],['thm',3],['trn',2]]];
 const bT={};{const CW=380,RH=96,PAD=26,HEAD=72,GX=90,GY=130;let Wb=0,y0=0;
- for(const row of LAY){let x0=0,rh=0;for(const [g,cols] of row){const ms=N.filter(n=>n.g===g),rows=Math.ceil(ms.length/cols);
-  ms.forEach((n,i)=>{n.gx=x0+PAD+(i%cols)*CW+CW/2;n.gy=y0+HEAD+Math.floor(i/cols)*RH+RH/2-12});
+ for(const row of LAY){let x0=0,rh=0;for(const [g,cols] of row){const ms=N.filter(n=>n.g===g);if(!ms.length)continue;const rows=Math.ceil(ms.length/cols);
+  ms.sort((a,b)=>b.dg-a.dg).forEach((n,i)=>{n.gx=x0+PAD+(i%cols)*CW+CW/2;n.gy=y0+HEAD+Math.floor(i/cols)*RH+RH/2-12});
   const w=cols*CW+2*PAD,h=HEAD+rows*RH+PAD-24;
-  gBox.append(mk('rect',{x:x0,y:y0,width:w,height:h,rx:26,style:`fill:color-mix(in srgb,${cv(g)} 9%,transparent)`}));
-  const t=mk('text',{class:'btitle',x:x0+22,y:y0+44,style:`fill:${cv(g)}`});t.textContent=CL[g];t.mx=(w-44)/(CL[g].length*.6);gBox.append(t);bT[g]=t;
+  gBox.append(mk('rect',{x:x0,y:y0,width:w,height:h,rx:26,style:`fill:color-mix(in srgb,var(--${g}) 9%,transparent)`}));
+  const t=mk('text',{class:'btitle',x:x0+22,y:y0+44,style:`fill:var(--${g})`});t.textContent=CL[g];t.mx=(w-44)/(CL[g].length*.6);gBox.append(t);bT[g]=t;
   x0+=w+GX;rh=Math.max(rh,h)}Wb=Math.max(Wb,x0-GX);y0+=rh+GY}
  VIEW.box=[-40,-40,Wb+80,y0-GY+80]}
 const geo=(ax,ay,bx,by)=>{const dx=bx-ax,dy=by-ay,L=Math.hypot(dx,dy)||1,o=Math.min(60,L*.06),cx=(ax+bx)/2-dy/L*o,cy=(ay+by)/2+dx/L*o;return{d:`M${ax},${ay} Q${cx},${cy} ${bx},${by}`,lx:(ax+bx)/4+cx/2,ly:(ay+by)/4+cy/2+4}};
-const EP=EE.map(e=>{const p=mk('path',{class:'edge'});$('edges').append(p);
- const t=mk('text',{class:'elab','text-anchor':'middle'});t.textContent=e[2];$('elabs').append(t);return{p,t,a:e[0],b:e[1],G:null}});
+const EP=EE.map(e=>{const p=mk('path',{class:'edge'});$('edges').append(p);const t=mk('text',{class:'elab','text-anchor':'middle'});t.textContent=e[2];$('elabs').append(t);return{p,t,a:e[0],b:e[1],G:null}});
 N.forEach(n=>{const g=mk('g',{class:'node',tabindex:0,role:'button','aria-label':n.l,'data-id':n.id,style:`--nc:${cv(n.g)}`});
  n.r2=mk('rect',{width:n.w,height:n.h,rx:12});n.t2=mk('text',{'text-anchor':'middle'});n.t2.textContent=n.l;g.append(n.r2,n.t2);
  g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();select(n.id,true)}});n.g2=g;$('nodes').append(g)});
 let LAYOUT='web';
-function setLayout(m){LAYOUT=m;const web=m==='web';gWeb.style.display=web?'':'none';gBox.style.display=web?'none':'';
+function setLayout(m){LAYOUT=m;const web=m==='web';gWeb.style.display=gLab.style.display=web?'':'none';gBox.style.display=web?'none':'';
  N.forEach(n=>{n.x=web?n.wx:n.gx;n.y=web?n.wy:n.gy;n.r2.setAttribute('x',n.x-n.w/2);n.r2.setAttribute('y',n.y-n.h/2);n.t2.setAttribute('x',n.x);n.t2.setAttribute('y',n.y+5)});
  EP.forEach(e=>{const a=byId[e.a],b=byId[e.b];e.G=geo(a.x,a.y,b.x,b.y);e.p.setAttribute('d',e.G.d);e.t.setAttribute('x',e.G.lx);e.t.setAttribute('y',e.G.ly)});
- [X0,Y0,W,H]=VIEW[m];const btn=document.getElementById('lay');if(btn){btn.setAttribute('aria-pressed',!web);btn.textContent=web?'Boxes':'Web'}}
+ [X0,Y0,W,H]=VIEW[m];const b=$('lay');b.setAttribute('aria-pressed',!web);b.textContent=web?'Boxes':'Web'}
 setLayout('web');
-paintBg();new MutationObserver(()=>{paintBg();if(window.recolor3)recolor3()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{paintBg();if(window.recolor3)recolor3()});
 
-// view
-const map=$('map'),world=$('world');let k=1,tx=0,ty=0;
+// ---------- view ----------
+const map=$('map'),world=$('world'),svg=$('svg');let k=1,tx=0,ty=0,LOD='';
 let boosted=[],shifted=new Set();
 function boost(){boosted.forEach(n=>{n.g2.removeAttribute('transform');n.ox=n.oy=0});boosted=[];
  shifted.forEach(i=>{const e=EP[i];e.p.setAttribute('d',e.G.d);e.t.setAttribute('x',e.G.lx);e.t.setAttribute('y',e.G.ly)});shifted=new Set();if(!sel)return;
  const n0=byId[sel],set=[n0,...n0.nb.map(([o])=>byId[o])];
- set.forEach(n=>{n.sf=Math.min(8,Math.max(1,(n===n0?15:12)/(15*k)));if(n===n0)n.sf=Math.max(1.12,n.sf);n.ox=n.oy=0});
+ set.forEach(n=>{n.sf=Math.min(10,Math.max(1,(n===n0?15:12)/(15*k)));if(n===n0)n.sf=Math.max(1.12,n.sf);n.ox=n.oy=0});
  const gap=6/k;
  for(let it=0;it<60;it++){let any=false;
   for(let a=0;a<set.length;a++)for(let b=a+1;b<set.length;b++){const A=set[a],B=set[b];
@@ -573,12 +818,17 @@ function boost(){boosted.forEach(n=>{n.g2.removeAttribute('transform');n.ox=n.oy
     if(A===n0){B.oy+=dir*oy+dir}else if(B===n0){A.oy-=dir*oy+dir}else{A.oy-=dir*push;B.oy+=dir*push}}}
   if(!any)break}
  set.forEach(n=>{if(n.sf>1.001||n.ox||n.oy){n.g2.setAttribute('transform',`translate(${n.x+n.ox},${n.y+n.oy}) scale(${n.sf}) translate(${-n.x},${-n.y})`);boosted.push(n)}});
- const lf=Math.min(8,Math.max(1,12/(13*k)));
+ const lf=Math.min(10,Math.max(1,12/(13*k)));
  n0.nb.forEach(([o,,i])=>{const e=EP[i],a=byId[e.a],b=byId[e.b],G=geo(a.x+a.ox,a.y+a.oy,b.x+b.ox,b.y+b.oy);e.p.setAttribute('d',G.d);e.t.setAttribute('x',G.lx);e.t.setAttribute('y',G.ly);shifted.add(i)});
  EP.forEach(e=>{e.t.style.fontSize=e.t.classList.contains('hot')?13*lf+'px':''})}
-const apply=()=>{world.setAttribute('transform',`translate(${tx},${ty}) scale(${k})`);boost();const fs=Math.min(96,Math.max(40,16/k));for(const g in hT)hT[g].style.fontSize=fs+'px';const fb=Math.min(90,Math.max(26,15/k));for(const g in bT)bT[g].style.fontSize=Math.min(fb,bT[g].mx)+'px'};
-const zoomAt=(px,py,f)=>{const k2=Math.min(3,Math.max(.06,k*f));tx=px-(px-tx)*(k2/k);ty=py-(py-ty)*(k2/k);k=k2;apply()};
-const fit=()=>{const r=map.getBoundingClientRect();k=Math.min(r.width/W,r.height/H)*.98;tx=(r.width-W*k)/2-X0*k;ty=(r.height-H*k)/2-Y0*k;apply()};
+const apply=()=>{world.setAttribute('transform',`translate(${tx},${ty}) scale(${k})`);boost();
+ const lod=k<.085?'far':k<.32?'mid':'near';if(lod!==LOD){LOD=lod;svg.setAttribute('class','lod-'+lod)}
+ const fm=map.clientWidth<640?9:16;for(const f in fT)fT[f].style.fontSize=Math.max(fm/k,Math.min(28/k,fT[f].mx))+'px';
+ for(const g in hT)hT[g].style.fontSize=Math.max(11/k,Math.min(15/k,hT[g].mx))+'px';
+ const fb=Math.min(90,Math.max(26,15/k));for(const g in bT)bT[g].style.fontSize=Math.min(fb,bT[g].mx)+'px'};
+const zoomAt=(px,py,f)=>{const k2=Math.min(3,Math.max(.02,k*f));tx=px-(px-tx)*(k2/k);ty=py-(py-ty)*(k2/k);k=k2;apply()};
+const zoomBox=(x0,y0,x1,y1,cap)=>{const r=map.getBoundingClientRect();k=Math.min(cap||1.1,r.width/(x1-x0),r.height/(y1-y0))*.96;tx=r.width/2-(x0+x1)/2*k;ty=r.height/2-(y0+y1)/2*k;apply()};
+const fit=()=>zoomBox(X0,Y0,X0+W,Y0+H,3);
 const center=(n,k2)=>{if(is3D)return center3(n);const r=map.getBoundingClientRect();k=k2||Math.max(k,.85);tx=r.width/2-n.x*k;ty=r.height/2-n.y*k;apply()};
 map.addEventListener('wheel',ev=>{ev.preventDefault();const r=map.getBoundingClientRect();if(is3D){zoom3(ev.clientX-r.left,ev.clientY-r.top,Math.exp(-ev.deltaY*.0015));return}zoomAt(ev.clientX-r.left,ev.clientY-r.top,Math.exp(-ev.deltaY*.0015))},{passive:false});
 const P=new Map();let moved=0,downNode=null,pinch=null;
@@ -592,118 +842,162 @@ map.addEventListener('pointermove',ev=>{if(!P.has(ev.pointerId))return;const pr=
  if(P.size===2){const [a,b]=[...P.values()],d=Math.hypot(a.x-b.x,a.y-b.y),r=map.getBoundingClientRect();if(pinch){if(is3D)zoom3((a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top,d/pinch);else zoomAt((a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top,d/pinch)}pinch=d;moved=99}});
 const up=ev=>{if(!P.has(ev.pointerId))return;P.delete(ev.pointerId);if(P.size<2)pinch=null;if(!P.size){map.classList.remove('drag');if(moved<5){if(is3D){const r=map.getBoundingClientRect();select(pick3(ev.clientX-r.left,ev.clientY-r.top))}else downNode?select(downNode.dataset.id):select(null)}}};
 map.addEventListener('pointerup',up);map.addEventListener('pointercancel',up);
-map.addEventListener('keydown',ev=>{const s=60,r=map.getBoundingClientRect();if(is3D){const a={'+':()=>zoom3(r.width/2,r.height/2,1.25),'=':()=>zoom3(r.width/2,r.height/2,1.25),'-':()=>zoom3(r.width/2,r.height/2,.8),'0':reset3,ArrowLeft:()=>{V.yaw-=.12;req3()},ArrowRight:()=>{V.yaw+=.12;req3()},ArrowUp:()=>{V.pitch=Math.max(0,V.pitch-.1);req3()},ArrowDown:()=>{V.pitch=Math.min(1.5,V.pitch+.1);req3()},Escape:()=>select(null)}[ev.key];if(a){ev.preventDefault();a()}return}const a={'+':()=>zoomAt(r.width/2,r.height/2,1.25),'=':()=>zoomAt(r.width/2,r.height/2,1.25),'-':()=>zoomAt(r.width/2,r.height/2,.8),'0':fit,ArrowLeft:()=>{tx+=s;apply()},ArrowRight:()=>{tx-=s;apply()},ArrowUp:()=>{ty+=s;apply()},ArrowDown:()=>{ty-=s;apply()},Escape:()=>select(null)}[ev.key];if(a){ev.preventDefault();a()}});
+map.addEventListener('keydown',ev=>{const s=60,r=map.getBoundingClientRect();if(is3D){const a={'+':()=>zoom3(r.width/2,r.height/2,1.25),'=':()=>zoom3(r.width/2,r.height/2,1.25),'-':()=>zoom3(r.width/2,r.height/2,.8),'0':reset3,ArrowLeft:()=>{V.yaw-=.12;req3()},ArrowRight:()=>{V.yaw+=.12;req3()},ArrowUp:()=>{V.pitch=Math.max(0,V.pitch-.1);req3()},ArrowDown:()=>{V.pitch=Math.min(1.5,V.pitch+.1);req3()},Escape:()=>select(null)}[ev.key];if(a){ev.preventDefault();a()}return}
+ const a={'+':()=>zoomAt(r.width/2,r.height/2,1.25),'=':()=>zoomAt(r.width/2,r.height/2,1.25),'-':()=>zoomAt(r.width/2,r.height/2,.8),'0':fit,ArrowLeft:()=>{tx+=s;apply()},ArrowRight:()=>{tx-=s;apply()},ArrowUp:()=>{ty+=s;apply()},ArrowDown:()=>{ty-=s;apply()},Escape:()=>select(null)}[ev.key];if(a){ev.preventDefault();a()}});
 $('zi').onclick=()=>{const r=map.getBoundingClientRect();if(is3D)return zoom3(r.width/2,r.height/2,1.3);zoomAt(r.width/2,r.height/2,1.3)};
 $('zo').onclick=()=>{const r=map.getBoundingClientRect();if(is3D)return zoom3(r.width/2,r.height/2,1/1.3);zoomAt(r.width/2,r.height/2,1/1.3)};
 $('fit').onclick=()=>is3D?reset3():fit();
 
-// state: selection, course filter, search
-let sel=null,course='all',query='';
-const inCourse=n=>course==='all'||n.ks.includes(course);
+// ---------- state ----------
+let sel=null,query='',FSEL=null,EDIT=false;const CSEL=new Set();
+const inCourse=n=>!CSEL.size||n.ks.some(c=>CSEL.has(c));
+const inField=n=>!FSEL||F2[n.g]===FSEL;
+const vis=n=>inCourse(n)&&inField(n);
+const hay=n=>(n.l+' '+n.d+' '+(n.cue||'')+' '+(n.s||'')+' '+CL[n.g]).toLowerCase();
+function refreshStatus(){N.forEach(n=>{const s=nodeSt(n);if(n.st!==s){if(n.st)n.g2.classList.remove('st-'+n.st);n.st=s;n.g2.classList.add('st-'+s)}})}
 function paint(){
  const nbs=sel?new Set([sel,...byId[sel].nb.map(x=>x[0])]):null,es=sel?new Set(byId[sel].nb.map(x=>x[2])):null;
- N.forEach(n=>{const m=query&&(n.l+' '+n.d+' '+(n.cue||'')+' '+(n.s||'')+' '+CL[n.g]).toLowerCase().includes(query);
-  n.g2.classList.toggle('sel',n.id===sel);n.g2.classList.toggle('match',!!m&&!sel);
-  n.g2.classList.toggle('dim',sel?!nbs.has(n.id):query?!m:!inCourse(n))});
+ N.forEach(n=>{const m=query&&hay(n).includes(query);
+  n.g2.classList.toggle('sel',n.id===sel);n.g2.classList.toggle('hl',!!nbs&&nbs.has(n.id)&&n.id!==sel);n.g2.classList.toggle('match',!!m&&!sel);
+  n.g2.classList.toggle('dim',sel?!nbs.has(n.id):query?!m:!vis(n))});
  EP.forEach((e,i)=>{const hot=!!es&&es.has(i);e.p.classList.toggle('hot',hot);e.t.classList.toggle('hot',hot);
-  e.p.classList.toggle('dim',sel?!hot:query?true:!(inCourse(byId[e.a])&&inCourse(byId[e.b])))});
+  e.p.classList.toggle('dim',sel?!hot:query?true:!(vis(byId[e.a])&&vis(byId[e.b])))});
+ FIELDS.forEach(F=>{const on=N.some(n=>F2[n.g]===F.id&&vis(n));F.el.classList.toggle('off',!!(sel||query)||!on);F.lel.classList.toggle('off',!!(sel||query)||!on)});
+ gBridge.querySelectorAll('.bridge').forEach(b=>{b.classList.toggle('off',!!(sel||query)||(!!FSEL&&b.dataset.a!==FSEL&&b.dataset.b!==FSEL))});
  renderTree();if(is3D)req3()}
 const tex=(el,s)=>{try{if(window.katex)katex.render(s,el,{throwOnError:false,displayMode:true});else el.textContent=s}catch(e){el.textContent=s}};
-// direction: does neighbor o sit underneath n (n builds on o)?
 const under=(o,n,i)=>{const a=byId[o],b=byId[n];if(RANK[a.g]!==RANK[b.g])return RANK[a.g]<RANK[b.g];return EE[i][0]===o};
 const byColor=(x,y)=>gi[byId[x[0]].g]-gi[byId[y[0]].g]||byId[x[0]].l.localeCompare(byId[y[0]].l);
 const split=(n,list)=>{const on=[],use=[];(list||n.nb).forEach(x=>(under(x[0],n.id,x[2])?on:use).push(x));return{on:on.sort(byColor),use:use.sort(byColor)}};
-const btn=id=>`<button data-go="${id}" style="--cc:${cv(byId[id].g)}">${byId[id].l}</button>`;
-const panelHome=()=>{const groups=Object.keys(CL);$('panel').innerHTML=`<h2>How to read the map</h2><p>${N.length} concepts and ${EE.length} connections. Each colour is a topic family; a line means one idea is used to build, evaluate, or apply the other.</p><p>Pick a course above to light up its topics, or click any node for its formula, the cue that tells you to use it, and everything it connects to.</p><h3>Topic families</h3><div class="legend">${groups.map(g=>`<div style="--cc:${cv(g)}"><b></b><span><strong>${CL[g]}</strong> · ${N.filter(n=>n.g===g).length}</span></div>`).join('')}</div><h3>Start with</h3><div class="links">${['lineS','ftcline','green','nodal','maxrel','schro1'].map(btn).join('')}</div>`};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const btn=id=>`<button data-go="${id}" style="--cc:${cv(byId[id].g)}">${esc(byId[id].l)}</button>`;
+const stBadge=s=>`<span class="stb st-${s}"><i></i>${STL[s]}</span>`;
+const fieldCount=F=>{const ms=N.filter(n=>F2[n.g]===F.id);return[ms.filter(n=>n.st!=='future').length,ms.length]};
+const panelHome=()=>{const u=N.filter(n=>n.st!=='future').length;$('panel').innerHTML=`<h2>How to read the map</h2>
+ <p>${N.length} topics and ${EE.length} connections. <b>${u}</b> are unlocked by courses you have taken or are taking; the rest unlock as you mark courses done.</p>
+ <p>Each field sits at the center of its own web. Topic families orbit the field, and topics orbit their family. Lines tie a topic to what it builds on and where it is used again.</p>
+ <p><b>Zoom</b> to change the level of detail: far shows fields and the bridges between them, mid adds topic families, near shows every topic.</p>
+ <h3>Topic states</h3><div class="legend">${['done','now','next','future'].map(s=>`<div>${stBadge(s)}</div>`).join('')}</div>
+ <h3>Fields</h3><div class="legend">${FIELDS.map(F=>{const [a,b]=fieldCount(F);return `<div style="--cc:${cv(F.c)}"><b></b><span><strong>${F.name}</strong> · ${a}/${b} unlocked</span></div>`}).join('')}</div>
+ <h3>Start with</h3><div class="links">${['lineS','green','grad','ctft','tline','pe'].map(btn).join('')}</div>`};
 function select(id,go){sel=id;paint();if(id){const L=$('nodes');byId[id].nb.forEach(([o])=>L.append(byId[o].g2));L.append(byId[id].g2)}boost();if(!id){panelHome();return}
- const n=byId[id];
- $('panel').innerHTML=`<p class="tag" style="color:${cv(n.g)}">${CL[n.g]}</p><h2>${n.l}</h2><div class="badges">${n.ks.map(c=>`<span>${CO[c]}</span>`).join('')}${n.s?`<span>${n.s}</span>`:''}</div><p>${n.d}</p>${n.cue?`<h3>Use when</h3><p>${n.cue}</p>`:''}<h3>Key formula</h3><div class="eq" id="ef"></div>${n.ex?`<h3>Example</h3><div class="eq" id="ee"></div>`:''}${(()=>{const S=split(n),B=L=>`<div class="links">${L.map(([o,lab])=>`<button data-go="${o}" style="--cc:${cv(byId[o].g)}">${byId[o].l}${lab?`<small>${lab}</small>`:''}</button>`).join('')}</div>`;return (S.on.length?`<h3>Builds on <span class="cnt">${S.on.length}</span></h3>${B(S.on)}`:'')+(S.use.length?`<h3>Used in <span class="cnt">${S.use.length}</span></h3>${B(S.use)}`:'')})()}`;
+ const n=byId[id],S=split(n),B=L=>`<div class="links">${L.map(([o,lab])=>`<button data-go="${o}" class="${byId[o].st==='future'?'lk':''}" style="--cc:${cv(byId[o].g)}">${esc(byId[o].l)}${lab?`<small>${esc(lab)}</small>`:''}</button>`).join('')}</div>`;
+ const lockMsg=n.st==='future'?`<p class="lockmsg">Locked. Unlocks when you take ${n.ks.map(c=>`<b>${esc((CODE[c]?CODE[c]+' ':'')+CO[c])}</b>`).join(' or ')}.</p>`:n.st==='next'?`<p class="lockmsg nx">Coming up next semester in ${n.ks.filter(c=>stOf(c)==='next').map(c=>`<b>${esc(CO[c])}</b>`).join(', ')}.</p>`:'';
+ $('panel').innerHTML=`<p class="tag" style="color:${cv(n.g)}">${FBY[F2[n.g]].name} · ${CL[n.g]}</p><h2>${esc(n.l)}</h2><div class="badges">${stBadge(n.st)}${n.ks.map(c=>`<span>${esc(CO[c])}</span>`).join('')}${n.s?`<span>${esc(n.s)}</span>`:''}</div>${lockMsg}<p>${esc(n.d)}</p>${n.cue?`<h3>Use when</h3><p>${esc(n.cue)}</p>`:''}<h3>Key formula</h3><div class="eq" id="ef"></div>${n.ex?`<h3>Example</h3><div class="eq" id="ee"></div>`:''}${S.on.length?`<h3>Builds on <span class="cnt">${S.on.length}</span></h3>${B(S.on)}`:''}${S.use.length?`<h3>Used in <span class="cnt">${S.use.length}</span></h3>${B(S.use)}`:''}`;
  tex($('ef'),n.f);if(n.ex)tex($('ee'),n.ex);$('panel').scrollTop=0;if(go)center(n)}
 $('panel').addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)select(b.dataset.go,true)});
-
 $('q').addEventListener('input',ev=>{query=ev.target.value.trim().toLowerCase();sel=null;panelHome();paint()});
 $('q').addEventListener('keydown',ev=>{if(ev.key==='Enter'){const m=N.find(n=>n.g2.classList.contains('match'));if(m){$('q').value='';query='';select(m.id,true)}}});
 
-$('courses').innerHTML=Object.keys(CO).map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c==='all'}">${CO[c]}</button>`).join('');
-$('tprev').onclick=()=>$('courses').scrollBy({left:-$('courses').clientWidth*.7,behavior:'smooth'});
-$('tnext').onclick=()=>$('courses').scrollBy({left:$('courses').clientWidth*.7,behavior:'smooth'});
-$('courses').addEventListener('keydown',ev=>{const c=[...document.querySelectorAll('#courses .chip')],i=c.indexOf(document.activeElement);if(i<0)return;const j=ev.key==='ArrowRight'?i+1:ev.key==='ArrowLeft'?i-1:-1;if(j>=0&&j<c.length){ev.preventDefault();c[j].focus();c[j].scrollIntoView({inline:'nearest',block:'nearest',behavior:'smooth'})}});
-$('courses').addEventListener('wheel',ev=>{if(Math.abs(ev.deltaY)>Math.abs(ev.deltaX)){$('courses').scrollLeft+=ev.deltaY;ev.preventDefault()}},{passive:false});
-$('courses').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;course=b.dataset.c;b.scrollIntoView({inline:'nearest',block:'nearest',behavior:'smooth'});
- document.querySelectorAll('#courses .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));{const el=$('src');el.hidden=!SRC[course];el.innerHTML=SRC[course]?`<b>${CO[course]}:</b> ${SRC[course]}`:''}sel=null;panelHome();paint();
- if(course!=='all'){const ms=N.filter(inCourse),r=map.getBoundingClientRect(),x0=Math.min(...ms.map(n=>n.x-n.w/2))-70,x1=Math.max(...ms.map(n=>n.x+n.w/2))+20,y0=Math.min(...ms.map(n=>n.y))-80,y1=Math.max(...ms.map(n=>n.y))+60;
-  k=Math.min(1.1,Math.min(r.width/(x1-x0+80),r.height/(y1-y0)));tx=r.width/2-(x0+x1)/2*k;ty=r.height/2-(y0+y1)/2*k;apply()}else fit()});
+// ---------- course carousel (multi-select, editable progress) ----------
+function renderCourses(){let h=`<button class="cpill all" data-c="all" aria-pressed="${!CSEL.size}"><span>All courses</span></button>`;
+ [['now','Taking now'],['next','Next semester'],['done','Completed'],['future','Not yet taken']].forEach(([s,lab])=>{const cs=COURSES.filter(c=>stOf(c[0])===s&&!(c[0]==='fin'&&EDIT));if(!cs.length)return;
+  h+=`<span class="cgrp">${lab}</span>`+cs.map(([id,code,name])=>`<button class="cpill st-${s}" data-c="${id}" aria-pressed="${CSEL.has(id)}"><i></i>${code?`<b>${esc(code)}</b>`:''}<span>${esc(name)}</span></button>`).join('')});
+ $('courses').innerHTML=h;const c={done:0,now:0,next:0,future:0};COURSES.forEach(x=>{if(x[0]!=='fin')c[stOf(x[0])]++});
+ $('prog').textContent=`${c.done} done · ${c.now} in progress · ${c.next} next · ${c.future} to go`}
+const CYC={done:'now',now:'next',next:'future',future:'done'};
+$('courses').addEventListener('click',ev=>{const b=ev.target.closest('.cpill');if(!b)return;const c=b.dataset.c;
+ if(EDIT){if(c==='all'||c==='fin')return;ST[c]=CYC[stOf(c)];saveST();refreshStatus();renderCourses();renderFields();renderBrief();if(!sel)panelHome();else select(sel);if(is3D)req3();return}
+ if(c==='all')CSEL.clear();else CSEL.has(c)?CSEL.delete(c):CSEL.add(c);
+ renderCourses();renderFields();renderBrief();sel=null;panelHome();paint();zoomVisible()});
+$('edit').onclick=()=>{EDIT=!EDIT;$('edit').setAttribute('aria-pressed',EDIT);$('edit').textContent=EDIT?'Done editing':'Edit progress';$('reset').hidden=!EDIT;$('ehint').hidden=!EDIT;$('cbar').classList.toggle('editing',EDIT);renderCourses()};
+$('reset').onclick=()=>{Object.assign(ST,DEF);saveST();refreshStatus();renderCourses();renderFields();renderBrief();panelHome();paint()};
+const scroller=(el,prev,next)=>{$(prev).onclick=()=>el.scrollBy({left:-el.clientWidth*.7,behavior:'smooth'});$(next).onclick=()=>el.scrollBy({left:el.clientWidth*.7,behavior:'smooth'});
+ el.addEventListener('wheel',ev=>{if(Math.abs(ev.deltaY)>Math.abs(ev.deltaX)){el.scrollLeft+=ev.deltaY;ev.preventDefault()}},{passive:false})};
+scroller($('courses'),'cprev','cnext');scroller($('fields'),'tprev','tnext');
+// ---------- field folders and the briefing under them ----------
+function renderFields(){const present=FIELDS.filter(F=>N.some(n=>F2[n.g]===F.id&&inCourse(n)));if(FSEL&&!present.some(F=>F.id===FSEL))FSEL=null;
+ $('fields').innerHTML=`<button class="ftab" data-f="" aria-pressed="${!FSEL}" style="--fc:var(--ink)">All fields</button>`+present.map(F=>{const [a,b]=fieldCount(F);return `<button class="ftab" data-f="${F.id}" aria-pressed="${FSEL===F.id}" style="--fc:${cv(F.c)}">${esc(F.name)}<small>${a}/${b}</small></button>`}).join('');
+ $('folder').style.setProperty('--fc',FSEL?cv(FBY[FSEL].c):'var(--line)')}
+$('fields').addEventListener('click',ev=>{const b=ev.target.closest('.ftab');if(!b)return;FSEL=b.dataset.f||null;b.scrollIntoView({inline:'nearest',block:'nearest',behavior:'smooth'});
+ renderFields();renderBrief();sel=null;panelHome();paint();
+ if(FSEL&&!is3D){if(LAYOUT==='web'){const F=FBY[FSEL];zoomBox(F.x-F.rf,F.y-F.rf,F.x+F.rf,F.y+F.rf,1.1)}else zoomVisible()}else if(!FSEL)zoomVisible()});
+const courseRow=c=>`<li><span class="stb st-${stOf(c)}"><i></i>${STL[stOf(c)]}</span><span><b>${esc((CODE[c]?CODE[c]+' ':'')+CO[c])}</b>${SRC[c]?`: ${SRC[c]}`:''}</span></li>`;
+function renderBrief(){let h;
+ if(FSEL){const F=FBY[FSEL],ms=N.filter(n=>F2[n.g]===F.id),[a,b]=fieldCount(F),cs=[...new Set(ms.flatMap(n=>n.ks))].filter(c=>c in CO&&c!=='fin').sort((x,y)=>SR[stOf(y)]-SR[stOf(x)]);
+  h=`<div class="bhead"><h3>${esc(F.name)}</h3><span class="meter"><span style="width:${(a/b*100).toFixed(0)}%"></span></span><span class="bstat">${a} of ${b} topics unlocked</span></div><p>${esc(F.d)}</p>
+   <div class="bfams">${F.fams.map(g=>`<span style="--cc:${cv(g)}"><b></b>${esc(CL[g])} · ${N.filter(n=>n.g===g).length}</span>`).join('')}</div><ul class="bcourses">${cs.map(courseRow).join('')}</ul>`}
+ else if(CSEL.size){h=`<div class="bhead"><h3>${CSEL.size===1?'Selected course':CSEL.size+' selected courses'}</h3><span class="bstat">${N.filter(inCourse).length} topics</span></div><ul class="bcourses">${[...CSEL].map(courseRow).join('')}</ul>`}
+ else{const u=N.filter(n=>n.st!=='future').length;h=`<div class="bhead"><h3>Your map</h3><span class="meter"><span style="width:${(u/N.length*100).toFixed(0)}%"></span></span><span class="bstat">${u} of ${N.length} topics unlocked</span></div>
+  <p>The USF BSEE flowchart, the EE technical tracks, and your chemistry and physics coursework. Pick courses above to add their topics to the map, or open a field folder for its briefing. Use <b>Edit progress</b> to unlock courses as you take them.</p>`}
+ $('brief').innerHTML=h}
+function zoomVisible(){if(is3D)return;const ms=N.filter(vis);if(!ms.length||ms.length===N.length)return fit();zoomBox(Math.min(...ms.map(n=>n.x-n.w/2))-60,Math.min(...ms.map(n=>n.y))-90,Math.max(...ms.map(n=>n.x+n.w/2))+60,Math.max(...ms.map(n=>n.y))+90,1.1)}
 
-const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const meta=n=>`<div class="meta"><span>${CL[n.g]}</span>${n.ks.filter(c=>c!=='fin').map(c=>`<span>${CO[c]}</span>`).join('')}${n.ks.includes('fin')?'<span>Calc 3 final</span>':''}${n.s?`<span>${esc(n.s)}</span>`:''}</div>`;
-const item=(id,why)=>{const n=byId[id];return `<details data-id="${id}" style="--cc:${cv(n.g)}"><summary><b>${esc(n.l)}</b><small>${why?esc(why)+' · ':''}${CL[n.g]}</small></summary><div class="body"></div></details>`};
+// ---------- connection tree ----------
+const meta=n=>`<div class="meta">${stBadge(n.st)}<span>${CL[n.g]}</span>${n.ks.filter(c=>c!=='fin').map(c=>`<span>${esc(CO[c])}</span>`).join('')}${n.ks.includes('fin')?'<span>Calc 3 final</span>':''}${n.s?`<span>${esc(n.s)}</span>`:''}</div>`;
+const item=(id,why)=>{const n=byId[id];return `<details data-id="${id}" class="${n.st==='future'?'lk':''}" style="--cc:${cv(n.g)}"><summary><b>${esc(n.l)}</b><small>${why?esc(why)+' · ':''}${CL[n.g]}</small></summary><div class="body"></div></details>`};
+const dirList=(S,tag)=>(S.on.length?`<h4 class="${tag}">Builds on (${S.on.length})</h4>${S.on.map(([o,why])=>item(o,why)).join('')}`:'')+(S.use.length?`<h4 class="${tag}">Used in (${S.use.length})</h4>${S.use.map(([o,why])=>item(o,why)).join('')}`:'');
 function fillBody(d){const n=byId[d.dataset.id],b=d.querySelector(':scope>.body');if(b.dataset.done)return;b.dataset.done=1;
  const anc=new Set([sel]);let p=d.parentElement.closest('details[data-id]');while(p){anc.add(p.dataset.id);p=p.parentElement.closest('details[data-id]')}
  const nb=n.nb.filter(([o])=>!anc.has(o));
- b.innerHTML=`${meta(n)}<p>${esc(n.d)}</p>${n.cue?`<p><b>Use when:</b> ${esc(n.cue)}</p>`:''}<div class="eq" data-tex="${esc(n.f)}"></div>${n.ex?`<div class="eq" data-tex="${esc(n.ex)}"></div>`:''}<button class="go" data-go="${n.id}" style="--cc:${cv(n.g)}">Show on map</button><div class="sub">${(()=>{const S=split(n,nb);return (S.on.length?`<h4>Builds on (${S.on.length})</h4>${S.on.map(([o,why])=>item(o,why)).join('')}`:'')+(S.use.length?`<h4>Used in (${S.use.length})</h4>${S.use.map(([o,why])=>item(o,why)).join('')}`:'')})()}</div>`;
+ b.innerHTML=`${meta(n)}<p>${esc(n.d)}</p>${n.cue?`<p><b>Use when:</b> ${esc(n.cue)}</p>`:''}<div class="eq" data-tex="${esc(n.f)}"></div>${n.ex?`<div class="eq" data-tex="${esc(n.ex)}"></div>`:''}<button class="go" data-go="${n.id}" style="--cc:${cv(n.g)}">Show on map</button><div class="sub">${dirList(split(n,nb),'')}</div>`;
  b.querySelectorAll('.eq[data-tex]').forEach(e=>tex(e,e.dataset.tex))}
 let treeKey='';
-function renderTree(){const key=sel+'|'+course+'|'+query;if(key===treeKey)return;treeKey=key;const T=$('tree');
- if(sel){const n=byId[sel];$('treeTitle').textContent='Connections of '+n.l;$('treeLede').innerHTML=`<b>${n.nb.length}</b> direct connections, split into what it builds on and where it is used. Open any one to see its formula and its own connections, and keep going as deep as you like.`;
-  T.innerHTML=`<div class="root" style="--cc:${cv(n.g)}">${meta(n)}<h3>${esc(n.l)}</h3><p>${esc(n.d)}</p>${n.cue?`<p><b>Use when:</b> ${esc(n.cue)}</p>`:''}<div class="eq" data-tex="${esc(n.f)}"></div>${n.ex?`<div class="eq" data-tex="${esc(n.ex)}"></div>`:''}</div>${(()=>{const S=split(n);return (S.on.length?`<h4 class="dir">Builds on (${S.on.length})</h4>${S.on.map(([o,why])=>item(o,why)).join('')}`:'')+(S.use.length?`<h4 class="dir">Used in (${S.use.length})</h4>${S.use.map(([o,why])=>item(o,why)).join('')}`:'')})()}`;
+function renderTree(){const key=[sel,[...CSEL].join(),FSEL,query,N.filter(n=>n.st==='future').length].join('|');if(key===treeKey)return;treeKey=key;const T=$('tree');
+ if(sel){const n=byId[sel];$('treeTitle').textContent='Connections of '+n.l;$('treeLede').innerHTML=`<b>${n.nb.length}</b> direct connections, split into what it builds on and where it is used. Open any one to see its formula and its own connections, as deep as you like.`;
+  T.innerHTML=`<div class="root" style="--cc:${cv(n.g)}">${meta(n)}<h3>${esc(n.l)}</h3><p>${esc(n.d)}</p>${n.cue?`<p><b>Use when:</b> ${esc(n.cue)}</p>`:''}<div class="eq" data-tex="${esc(n.f)}"></div>${n.ex?`<div class="eq" data-tex="${esc(n.ex)}"></div>`:''}</div>${dirList(split(n),'dir')}`;
   T.querySelectorAll('.root .eq[data-tex]').forEach(e=>tex(e,e.dataset.tex));return}
- const ms=N.filter(n=>query?(n.l+' '+n.d+' '+(n.cue||'')+' '+(n.s||'')).toLowerCase().includes(query):inCourse(n));
- $('treeTitle').textContent=query?'Search results':course==='all'?'Connections by topic':'Connections in '+CO[course];
- $('treeLede').innerHTML=`Select a node on the map to see its connections here, or open a family below. <b>${ms.length}</b> concepts${course!=='all'&&!query?' in this course':''}.`;
- T.innerHTML=Object.keys(CL).map(g=>{const gs=ms.filter(n=>n.g===g);if(!gs.length)return'';return `<details class="fam" style="--cc:${cv(g)}"${query?' open':''}><summary><b>${CL[g]}</b><small>${gs.length}</small></summary><div class="body">${gs.map(n=>item(n.id,'')).join('')}</div></details>`}).join('')}
+ const ms=N.filter(n=>query?hay(n).includes(query):vis(n));
+ $('treeTitle').textContent=query?'Search results':FSEL?FBY[FSEL].name:'Connections by field';
+ $('treeLede').innerHTML=`Select a topic on the map to see its connections here, or open a field below. <b>${ms.length}</b> topics shown.`;
+ T.innerHTML=FIELDS.map(F=>{const fs=ms.filter(n=>F2[n.g]===F.id);if(!fs.length)return'';return `<details class="fam" style="--cc:${cv(F.c)}"${query||FSEL?' open':''}><summary><b>${esc(F.name)}</b><small>${fs.length}</small></summary><div class="body">${F.fams.map(g=>{const L=fs.filter(n=>n.g===g);return L.length?`<h4 class="dir">${esc(CL[g])}</h4>`+L.map(n=>item(n.id,'')).join(''):''}).join('')}</div></details>`}).join('')}
 $('tree').addEventListener('toggle',ev=>{const d=ev.target;if(d.open&&d.matches('details[data-id]'))fillBody(d)},true);
 $('tree').addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b){ev.preventDefault();select(b.dataset.go,false);map.scrollIntoView({behavior:'smooth',block:'center'});center(byId[b.dataset.go])}});
 
-// ---- 3D mode: the web lifted into a tent, hubs highest ----
+// ---------- 3D: each field cluster becomes a tent, hubs highest ----------
 let is3D=false;const C3=$('c3'),X3=C3.getContext('2d'),V={yaw:-.5,pitch:.95,zoom:1,px:0,py:0};
-const ZH=RMAX*.6;N.forEach(n=>{const rr=Math.min(1,Math.hypot(n.wx,n.wy)/RMAX);n.z=ZH*Math.pow(1-rr,1.7)});
+const ZH=RMAX*.32,DMX=Math.max(...N.map(n=>n.dg));N.forEach(n=>{n.z=ZH*(.12+.5*Math.pow(n.dg/DMX,.7))});
 const COL={};let INK='rgb(0,0,0)',CARD='rgb(255,255,255)',BG='rgb(255,255,255)',raf=0,scr=[];
 const al=(c,a)=>{const m=c.match(/[\d.]+/g)||[0,0,0];return `rgba(${m[0]},${m[1]},${m[2]},${a})`};
-window.recolor3=()=>{GO.forEach(g=>COL[g]=rgb(cv(g)));INK=rgb('var(--ink)');CARD=rgb('var(--card)');BG=rgb('var(--ground)');req3()};
+function recolor3(){GO.forEach(g=>COL[g]=rgb(cv(g)));INK=rgb('var(--ink)');CARD=rgb('var(--card)');BG=rgb('var(--ground)');req3()}
+new MutationObserver(recolor3).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',recolor3);
 function req3(){if(is3D&&!raf)raf=requestAnimationFrame(draw3)}
 function proj(x,y,z){const cy=Math.cos(V.yaw),sy=Math.sin(V.yaw),cp=Math.cos(V.pitch),sp=Math.sin(V.pitch),x1=x*cy-y*sy,y1=x*sy+y*cy,y2=y1*cp-z*sp,d=y1*sp+z*cp,F=RMAX*3.4,s=F/Math.max(F*.2,F-d);return[x1*s,y2*s,s,d]}
-let VB={};
 function draw3(){raf=0;const r=C3.getBoundingClientRect(),dpr=devicePixelRatio||1;if(!r.width)return;
  if(C3.width!==Math.round(r.width*dpr)||C3.height!==Math.round(r.height*dpr)){C3.width=Math.round(r.width*dpr);C3.height=Math.round(r.height*dpr)}
  X3.setTransform(dpr,0,0,dpr,0,0);X3.clearRect(0,0,r.width,r.height);
- const base=Math.min(r.width,r.height)/(2.3*RMAX)*V.zoom,ox=r.width/2+V.px,oy=r.height/2+V.py;VB={base,ox,oy};
+ const base=Math.min(r.width,r.height)/(2.15*RMAX)*V.zoom,ox=r.width/2+V.px,oy=r.height/2+V.py;
  const S=(x,y,z)=>{const p=proj(x,y,z);return[ox+p[0]*base,oy+p[1]*base,p[2],p[3]]};
- // ground web
- const GL=[];GO.forEach(g=>{const t=(SEC[g][0]+SEC[g][1])/2,q=S(Math.cos(t)*(RMAX+90),Math.sin(t)*(RMAX+90),0);GL.push([g,q])});
- const P={};N.forEach(n=>{P[n.id]=S(n.wx,n.wy,n.z)});
  const nbs=sel?new Set([sel,...byId[sel].nb.map(x=>x[0])]):null,es=sel?new Set(byId[sel].nb.map(x=>x[2])):null;
- const mt=n=>(n.l+' '+n.d+' '+(n.cue||'')+' '+(n.s||'')+' '+CL[n.g]).toLowerCase().includes(query);
- const vis=n=>sel?nbs.has(n.id):query?mt(n):inCourse(n);
- // drop threads from each node to the ground
- X3.strokeStyle=al(INK,.05);N.forEach(n=>{if(!vis(n))return;const a=P[n.id],b=S(n.wx,n.wy,0);X3.beginPath();X3.moveTo(a[0],a[1]);X3.lineTo(b[0],b[1]);X3.stroke()});
- EE.forEach((e,i)=>{const A=byId[e[0]],B=byId[e[1]],a=P[e[0]],b=P[e[1]],hot=es&&es.has(i);
-  X3.strokeStyle=hot?al(INK,.85):al(INK,!sel&&!query&&vis(A)&&vis(B)?.14:.035);X3.lineWidth=hot?2:1;X3.beginPath();X3.moveTo(a[0],a[1]);X3.lineTo(b[0],b[1]);X3.stroke()});
- const few=!sel&&N.filter(vis).length<=45;const ord=[...N].sort((a,b)=>P[a.id][3]-P[b.id][3]);scr=[];const LB=[],free=(x,y,w,h)=>{if(LB.some(q=>x<q[0]+q[2]&&q[0]<x+w&&y<q[1]+q[3]&&q[1]<y+h))return false;LB.push([x,y,w,h]);return true};
+ const v3=n=>sel?nbs.has(n.id):query?hay(n).includes(query):vis(n);
+ const FP={},GP={};FIELDS.forEach(F=>FP[F.id]=S(F.x,F.y,ZH));for(const g in FAM)GP[g]=FAM[g].solo?FP[F2[g]]:S(FAM[g].wx,FAM[g].wy,ZH*.7);
+ const P={};N.forEach(n=>{P[n.id]=S(n.wx,n.wy,n.z)});
+ // cluster threads
+ FIELDS.forEach(F=>{const fp=FP[F.id];F.fams.forEach(g=>{const gp=GP[g];X3.lineWidth=1.4;X3.strokeStyle=al(COL[g],.35);if(!FAM[g].solo){X3.beginPath();X3.moveTo(fp[0],fp[1]);X3.lineTo(gp[0],gp[1]);X3.stroke()}
+  X3.lineWidth=1;X3.strokeStyle=al(COL[g],sel||query?.06:.18);N.forEach(n=>{if(n.g!==g)return;const p=P[n.id];X3.beginPath();X3.moveTo(gp[0],gp[1]);X3.lineTo(p[0],p[1]);X3.stroke()})})});
+ EE.forEach((e,i)=>{const A=byId[e[0]],B=byId[e[1]],a=P[e[0]],b=P[e[1]],hot=es&&es.has(i);if(!hot&&F2[A.g]===F2[B.g]&&!sel)return;
+  X3.strokeStyle=hot?al(INK,.85):al(INK,!sel&&!query&&v3(A)&&v3(B)?.1:.03);X3.lineWidth=hot?2:1;X3.beginPath();X3.moveTo(a[0],a[1]);X3.lineTo(b[0],b[1]);X3.stroke()});
+ const few=!sel&&N.filter(v3).length<=45,ord=[...N].sort((a,b)=>P[a.id][3]-P[b.id][3]);scr=[];
+ const LB=[],free=(x,y,w,h)=>{if(LB.some(q=>x<q[0]+q[2]&&q[0]<x+w&&y<q[1]+q[3]&&q[1]<y+h))return false;LB.push([x,y,w,h]);return true};
  const hlL=[],hlD=[];
- ord.forEach(n=>{const p=P[n.id],v=vis(n),hl=nbs&&nbs.has(n.id),rad=Math.max(2.5,(4+Math.sqrt(n.dg)*2.2)*p[2]*Math.min(3,Math.max(.7,V.zoom)));
-  X3.globalAlpha=v?1:.13;X3.fillStyle=COL[n.g];X3.beginPath();X3.arc(p[0],p[1],rad,0,TAU);X3.fill();
+ ord.forEach(n=>{const p=P[n.id],v=v3(n),hl=nbs&&nbs.has(n.id),lk=n.st==='future',rad=Math.max(2.5,(3.5+Math.sqrt(n.dg)*2)*p[2]*Math.min(3,Math.max(.7,V.zoom)));
+  X3.globalAlpha=v?(lk?.55:1):.12;X3.beginPath();X3.arc(p[0],p[1],rad,0,TAU);if(lk){X3.fillStyle=BG;X3.fill();X3.lineWidth=1.5;X3.strokeStyle=COL[n.g];X3.setLineDash([3,2]);X3.stroke();X3.setLineDash([])}else{X3.fillStyle=COL[n.g];X3.fill()}
   if(n.id===sel){X3.lineWidth=3;X3.strokeStyle=INK;X3.stroke()}
   X3.globalAlpha=1;scr.push({id:n.id,x:p[0],y:p[1],r:rad+5});
   let fs=15*base*p[2];if(hl){hlL.push([n,p,rad]);return}
-  if(v&&(fs>=9||n.dg>=11||few)){fs=Math.min(18,Math.max(fs,few?13:10));X3.font=`500 ${fs}px Inter,sans-serif`;const tw=X3.measureText(n.l).width;if(!free(p[0]-tw/2-2,p[1]-rad-5-fs,tw+4,fs+3))return;X3.textAlign='center';X3.lineWidth=4;X3.strokeStyle=al(BG,.85);X3.strokeText(n.l,p[0],p[1]-rad-5);X3.fillStyle=INK;X3.fillText(n.l,p[0],p[1]-rad-5)}});
+  if(v&&(fs>=9||few)){fs=Math.min(18,Math.max(fs,few?13:10));X3.font=`500 ${fs}px Inter,sans-serif`;const tw=X3.measureText(n.l).width;if(!free(p[0]-tw/2-2,p[1]-rad-5-fs,tw+4,fs+3))return;X3.textAlign='center';X3.lineWidth=4;X3.strokeStyle=al(BG,.85);X3.strokeText(n.l,p[0],p[1]-rad-5);X3.fillStyle=lk?al(INK,.6):INK;X3.fillText(n.l,p[0],p[1]-rad-5)}});
  const hb=[];hlL.sort((a,b)=>(b[0].id===sel)-(a[0].id===sel)).forEach(([n,p,rad])=>{const main=n.id===sel,fs=main?16:13;X3.font=`${main?700:500} ${fs}px Inter,sans-serif`;const w=X3.measureText(n.l).width+18,h=fs+12,x=p[0]-w/2;let y=p[1]-rad-8-h;
   for(let t=0;t<14&&hb.some(q=>x<q[0]+q[2]+4&&q[0]<x+w+4&&y<q[1]+q[3]+3&&q[1]<y+h+3);t++)y-=h+4;hb.push([x,y,w,h]);LB.push([x,y,w,h]);hlD.push([n,p,rad,main,fs,w,h,x,y])});
  hlD.reverse().forEach(([n,p,rad,main,fs,w,h,x,y])=>{X3.font=`${main?700:500} ${fs}px Inter,sans-serif`;
   if(y+h<p[1]-rad-10){X3.strokeStyle=al(INK,.5);X3.lineWidth=1;X3.beginPath();X3.moveTo(p[0],p[1]-rad);X3.lineTo(p[0],y+h);X3.stroke()}
   X3.fillStyle=main?COL[n.g]:CARD;X3.strokeStyle=COL[n.g];X3.lineWidth=2;X3.beginPath();X3.roundRect?X3.roundRect(x,y,w,h,8):X3.rect(x,y,w,h);X3.fill();X3.stroke();
   X3.fillStyle=main?BG:INK;X3.textAlign='center';X3.fillText(n.l,p[0],y+h/2+fs*.36);scr.push({id:n.id,x:p[0],y:y+h/2,r:0,bx:x,by:y,bw:w,bh:h})});
- GL.forEach(([g,q])=>{const fs=Math.max(12,Math.min(22,90*base*q[2]));X3.font=`700 ${fs}px "Space Grotesk",Inter,sans-serif`;const tw=X3.measureText(CL[g]).width;if(!free(q[0]-tw/2,q[1]-fs,tw,fs+4))return;X3.textAlign='center';X3.globalAlpha=sel?.35:1;X3.lineWidth=5;X3.strokeStyle=al(BG,.9);X3.strokeText(CL[g],q[0],q[1]);X3.fillStyle=COL[g];X3.fillText(CL[g],q[0],q[1]);X3.globalAlpha=1})}
+ const LBL=(txt,q,fs,col,wt)=>{X3.font=`${wt} ${fs}px "Space Grotesk",Inter,sans-serif`;const tw=X3.measureText(txt).width;if(!free(q[0]-tw/2,q[1]-fs,tw,fs+4))return;X3.textAlign='center';X3.globalAlpha=sel?.35:1;X3.lineWidth=5;X3.strokeStyle=al(BG,.9);X3.strokeText(txt,q[0],q[1]);X3.fillStyle=col;X3.fillText(txt,q[0],q[1]);X3.globalAlpha=1};
+ FIELDS.forEach(F=>{if(!N.some(n=>F2[n.g]===F.id&&v3(n))&&!sel)return;LBL(F.name,FP[F.id],Math.max(13,Math.min(26,120*base*FP[F.id][2])),COL[F.c],700)});
+ if(base*V.zoom>.04||V.zoom>1.6)for(const g in FAM){if(FAM[g].solo)continue;LBL(CL[g],GP[g],Math.max(11,Math.min(18,60*base*GP[g][2])),COL[g],600)}}
 function pick3(x,y){for(let i=scr.length-1;i>=0;i--){const q=scr[i];if(q.bw?(x>=q.bx&&x<=q.bx+q.bw&&y>=q.by&&y<=q.by+q.bh):Math.hypot(x-q.x,y-q.y)<=q.r)return q.id}return null}
-function zoom3(mx,my,f){const r=C3.getBoundingClientRect(),z=Math.min(14,Math.max(.35,V.zoom*f));f=z/V.zoom;const cx=mx-r.width/2,cy=my-r.height/2;V.px=cx-(cx-V.px)*f;V.py=cy-(cy-V.py)*f;V.zoom=z;req3()}
+function zoom3(mx,my,f){const r=C3.getBoundingClientRect(),z=Math.min(20,Math.max(.35,V.zoom*f));f=z/V.zoom;const cx=mx-r.width/2,cy=my-r.height/2;V.px=cx-(cx-V.px)*f;V.py=cy-(cy-V.py)*f;V.zoom=z;req3()}
 function reset3(){Object.assign(V,{yaw:-.5,pitch:.95,zoom:1,px:0,py:0});req3()}
-function center3(n){const p=proj(n.wx,n.wy,n.z);V.zoom=Math.max(V.zoom,2.2);const r=C3.getBoundingClientRect(),base=Math.min(r.width,r.height)/(2.3*RMAX)*V.zoom;V.px=-p[0]*base;V.py=-p[1]*base;req3()}
-function set3D(on){is3D=on;$('svg').style.display=on?'none':'';C3.hidden=!on;map.classList.toggle('is3d',on);$('m3').setAttribute('aria-pressed',on);$('m3').textContent=on?'2D':'3D';if(on)recolor3();else fit();try{localStorage.setItem('xl-3d',on?'1':'')}catch(e){}}
-$('m3').onclick=()=>set3D(!is3D);
+function center3(n){const p=proj(n.wx,n.wy,n.z);V.zoom=Math.max(V.zoom,3);const r=C3.getBoundingClientRect(),base=Math.min(r.width,r.height)/(2.15*RMAX)*V.zoom;V.px=-p[0]*base;V.py=-p[1]*base;req3()}
+function set3D(on){is3D=on;svg.style.display=on?'none':'';C3.hidden=!on;map.classList.toggle('is3d',on);$('m3').setAttribute('aria-pressed',on);$('m3').textContent=on?'2D':'3D';if(on)recolor3();else fit()}
+$('m3').onclick=()=>{set3D(!is3D);try{localStorage.setItem('xl-3d',is3D?'1':'')}catch(e){}};
 $('lay').onclick=()=>{if(is3D)set3D(false);setLayout(LAYOUT==='web'?'box':'web');try{localStorage.setItem('xl-layout',LAYOUT)}catch(e){}select(sel);fit()};
 C3.addEventListener('contextmenu',ev=>ev.preventDefault());
 
-panelHome();paint();fit();try{if(localStorage.getItem('xl-layout')==='box'){setLayout('box');fit()}if(localStorage.getItem('xl-3d'))set3D(true)}catch(e){}
-const ro=new ResizeObserver(()=>{if(is3D)req3();else if(!sel&&course==='all')fit()});ro.observe(map);
+refreshStatus();renderCourses();renderFields();renderBrief();panelHome();paint();fit();
+try{if(localStorage.getItem('xl-layout')==='box'){setLayout('box');fit()}if(localStorage.getItem('xl-3d'))set3D(true)}catch(e){}
+const ro=new ResizeObserver(()=>{if(is3D)req3();else if(!sel&&!CSEL.size&&!FSEL)fit()});ro.observe(map);
+
 }
 </script>
 </body>
