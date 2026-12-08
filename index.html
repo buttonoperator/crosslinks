@@ -147,7 +147,7 @@ button{font:inherit;color:inherit}
 <nav class="tabs" aria-label="Fields"><button class="tabnav" id="tprev" aria-label="Scroll fields left">‹</button><div class="fields" id="fields" role="group" aria-label="Open a field folder"></div><button class="tabnav" id="tnext" aria-label="Scroll fields right">›</button></nav>
 <div class="folder" id="folder"><div id="brief" aria-live="polite"></div></div>
 <div class="wrap">
-  <div id="map" tabindex="0" aria-label="Concept map. Use plus, minus and arrow keys to navigate."><canvas id="c3" hidden></canvas><p class="hint3">Drag to rotate · Shift-drag to pan · Scroll to zoom · Click a topic</p><svg id="svg"><g id="world"><g id="hulls"></g><g id="edges"></g><g id="elabs"></g><g id="nodes"></g></g></svg></div>
+  <div id="map" tabindex="0" aria-label="Concept map. Use plus, minus and arrow keys to navigate."><canvas id="c3" hidden></canvas><p class="hint3">Drag to rotate · Shift-drag to pan · Scroll to zoom · Click a topic</p><svg id="svg"><g id="world"><g id="hulls"></g><g id="edges"></g><g id="nodes"></g><g id="elabs"></g></g></svg></div>
   <aside id="panel" aria-live="polite"></aside>
 </div>
 
@@ -965,13 +965,14 @@ function draw3(){raf=0;const r=C3.getBoundingClientRect(),dpr=devicePixelRatio||
   X3.strokeStyle=hot?al(INK,.85):al(INK,!sel&&!query&&v3(A)&&v3(B)?.1:.03);X3.lineWidth=hot?2:1;X3.beginPath();X3.moveTo(a[0],a[1]);X3.lineTo(b[0],b[1]);X3.stroke()});
  const few=!sel&&N.filter(v3).length<=45,ord=[...N].sort((a,b)=>P[a.id][3]-P[b.id][3]);scr=[];
  const LB=[],free=(x,y,w,h)=>{if(LB.some(q=>x<q[0]+q[2]&&q[0]<x+w&&y<q[1]+q[3]&&q[1]<y+h))return false;LB.push([x,y,w,h]);return true};
- const hlL=[],hlD=[];
+ const hlL=[],hlD=[],TQ=[];
  ord.forEach(n=>{const p=P[n.id],v=v3(n),hl=nbs&&nbs.has(n.id),lk=n.st==='future',rad=Math.max(2.5,(3.5+Math.sqrt(n.dg)*2)*p[2]*Math.min(3,Math.max(.7,V.zoom)));
   X3.globalAlpha=v?(lk?.55:1):.12;X3.beginPath();X3.arc(p[0],p[1],rad,0,TAU);if(lk){X3.fillStyle=BG;X3.fill();X3.lineWidth=1.5;X3.strokeStyle=COL[n.g];X3.setLineDash([3,2]);X3.stroke();X3.setLineDash([])}else{X3.fillStyle=COL[n.g];X3.fill()}
   if(n.id===sel){X3.lineWidth=3;X3.strokeStyle=INK;X3.stroke()}
   X3.globalAlpha=1;scr.push({id:n.id,x:p[0],y:p[1],r:rad+5});
   let fs=15*base*p[2];if(hl){hlL.push([n,p,rad]);return}
-  if(v&&(fs>=9||few)){fs=Math.min(18,Math.max(fs,few?13:10));X3.font=`500 ${fs}px Inter,sans-serif`;const tw=X3.measureText(n.l).width;if(!free(p[0]-tw/2-2,p[1]-rad-5-fs,tw+4,fs+3))return;X3.textAlign='center';X3.lineWidth=4;X3.strokeStyle=al(BG,.85);X3.strokeText(n.l,p[0],p[1]-rad-5);X3.fillStyle=lk?al(INK,.6):INK;X3.fillText(n.l,p[0],p[1]-rad-5)}});
+  if(v&&(fs>=9||few))TQ.push([n,p,rad,Math.min(18,Math.max(fs,few?13:10)),lk])});
+ TQ.reverse().forEach(([n,p,rad,fs,lk])=>{X3.font=`500 ${fs}px Inter,sans-serif`;const tw=X3.measureText(n.l).width;if(!free(p[0]-tw/2-2,p[1]-rad-5-fs,tw+4,fs+3))return;X3.textAlign='center';X3.lineWidth=4;X3.strokeStyle=al(BG,.9);X3.strokeText(n.l,p[0],p[1]-rad-5);X3.fillStyle=lk?al(INK,.6):INK;X3.fillText(n.l,p[0],p[1]-rad-5)});
  const hb=[];hlL.sort((a,b)=>(b[0].id===sel)-(a[0].id===sel)).forEach(([n,p,rad])=>{const main=n.id===sel,fs=main?16:13;X3.font=`${main?700:500} ${fs}px Inter,sans-serif`;const w=X3.measureText(n.l).width+18,h=fs+12,x=p[0]-w/2;let y=p[1]-rad-8-h;
   for(let t=0;t<14&&hb.some(q=>x<q[0]+q[2]+4&&q[0]<x+w+4&&y<q[1]+q[3]+3&&q[1]<y+h+3);t++)y-=h+4;hb.push([x,y,w,h]);LB.push([x,y,w,h]);hlD.push([n,p,rad,main,fs,w,h,x,y])});
  hlD.reverse().forEach(([n,p,rad,main,fs,w,h,x,y])=>{X3.font=`${main?700:500} ${fs}px Inter,sans-serif`;
