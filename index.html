@@ -663,13 +663,14 @@ const E=[
 // ---------- courses: the USF BSEE flowchart plus prior ChemE and physics coursework ----------
 // ---------- courses: the USF BSEE flowchart plus prior ChemE and physics coursework ----------
 // ---------- courses: the USF BSEE flowchart plus prior ChemE and physics coursework ----------
+// ---------- courses: the USF BSEE flowchart plus prior ChemE and physics coursework ----------
 const COURSES=[
  ['c3','MAC 2313','Calculus III','now'],['fin','§13.2–13.4','Calc 3 final','now'],['ea','EGN 3420','Engineering Analysis','now'],
  ['es2','EGN 3374','Electrical Systems II','next'],['sig','EEL 4102','Signals & Systems','next'],['emg','EEL 3472C','Electromagnetics','next'],['ctl','EEL 3163C','Computer Tool Lab','next'],
  ['c1','MAC 2311','Calculus I','done'],['c2','MAC 2312','Calculus II','done'],['es','EGN 3373','Electrical Systems I','done'],['de','EGN 3433','Modeling & Analysis','done'],['eem','EEE 3394','EE Science I: Electronic Materials','done'],
  ['p1','PHY 2048','General Physics I','done'],['p2','PHY 2049','General Physics II','done'],['mph','','Modern Physics','done'],['ipl','','Intermediate Physics Lab','done'],['ast','','Astrophysics Lab','done'],
  ['meb','','Material & Energy Balances','done'],['thm','','Thermodynamics I','done'],['trn','ECH 3266','Transport Phenomena I','done'],['pch','','Physical Chemistry','done'],['oc1','','Organic Chemistry I','done'],['oc2','','Organic Chemistry II','done'],
- ['prog','EEL 2161','Programming with C','future'],['dig','EEL 3705','Digital Circuits','future'],['prob','EGN 2440','Probability & Statistics','future'],['pd2','EEL 4835','Programming Design','future'],['dsn','EEL 4906 / 4914','EE Design','future'],
+ ['prog','EEL 2161','Programming with C','done'],['dig','EEL 3705','Digital Circuits','done'],['prob','EGN 2440','Probability & Statistics','future'],['pd2','EEL 4835','Programming Design','future'],['dsn','EEL 4906 / 4914','EE Design','future'],
  ['elec','EEE 3302','Electronics I','future'],['bio','Track','Bioelectrical Systems','future'],['comm','EEL 4512C','Communication Systems','future'],['wls','Track','Wireless Systems','future'],
  ['pwr','EGN 3375','Energy, Power & Sustainability','future'],['ctrl','EEL 4657','Mechatronics, Robotics & Control','future'],['nano','Track','Micro & Nanoscale Systems','future'],['sec','Track','Systems & Security','future']];
 const CO={};COURSES.forEach(c=>CO[c[0]]=c[2]);const CODE={};COURSES.forEach(c=>CODE[c[0]]=c[1]);
@@ -677,7 +678,7 @@ Object.assign(SRC,{fin:'Covers §13.2 line integrals, §13.3 conservative vector
  p1:'Mechanics topics; prior physics coursework.',p2:'Electricity and magnetism topics; prior physics coursework. The BSEE accepts PHY 2049 or EEL 3472C.',
  es2:'USF BSEE core (EGN 3374). Follows the standard Electrical Systems II outline; send the syllabus to key topics to it.',
  sig:'USF BSEE core (EEL 4102). Follows the standard signals and systems outline.',emg:'USF BSEE core (EEL 3472C). Follows the standard electromagnetics outline.',ctl:'USF BSEE core lab (EEL 3163C): MATLAB, Simulink, SPICE, instrumentation.',
- prog:'USF BSEE core (EEL 2161).',dig:'USF BSEE core (EEL 3705 / 3705L).',prob:'USF BSEE core (EGN 2440).',pd2:'USF BSEE core (EEL 4835).',dsn:'USF BSEE capstone sequence (EEL 4906, EEL 4914).',
+ prog:'USF BSEE core (EEL 2161); completed. Topics follow the standard outline.',dig:'USF BSEE core (EEL 3705 / 3705L); completed. Topics follow the standard outline.',prob:'USF BSEE core (EGN 2440).',pd2:'USF BSEE core (EEL 4835).',dsn:'USF BSEE capstone sequence (EEL 4906, EEL 4914).',
  elec:'Core course for the Bioelectrical Systems track; also a major elective.',bio:'USF EE technical track: Bioelectrical Systems.',comm:'USF EE technical track: Communication Systems (core course EEL 4512C).',wls:'USF EE technical track: Wireless Systems.',
  pwr:'USF EE technical track: Energy, Power & Sustainability (core course EGN 3375).',ctrl:'USF EE technical track: Mechatronics, Robotics & Embedded Systems (core course EEL 4657).',nano:'USF EE technical track: Micro & Nanoscale Systems.',sec:'USF EE technical track: Systems & Security.'});
 const STL={done:'Completed',now:'Taking now',next:'Next semester',future:'Not yet taken',base:'Foundation'};
