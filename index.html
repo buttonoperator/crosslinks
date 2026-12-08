@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integration Atlas</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE: precise reference sheet, a study tool that opens mid-use.
+   IDEA: a transit map of integration; methods are stations, prerequisites are the lines between them.
+   PICTURE: the zoomable web itself, filling the first screen, with a detail panel beside it.
+   COLOUR and TYPE: white drafting ground with a faint grid, seven line colours, one per topic family; Space Grotesk + Inter.
+   LAYOUT: short title, toolbar, map + panel, then a method-selection checklist and a cue table. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1014);--ground:light-dark(#f5f6f8,#14171d);--grid:light-dark(#e6e8ec,#1f232b);--card:light-dark(#ffffff,#1a1e26);--ink:light-dark(#14171f,#e9ecf2);--mute:light-dark(#5b6170,#9aa1b2);--line:light-dark(#c9ced8,#353b48);
+--alg:light-dark(#2563eb,#7aa7ff);--trig:light-dark(#d6336c,#ff7aa8);--c1:light-dark(#e8590c,#ff9f5a);--tech:light-dark(#0f8b8d,#4fd1c5);--app:light-dark(#7048e8,#a78bfa);--c3:light-dark(#b07a00,#f2c14e);--adv:light-dark(#495057,#b6bdc7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--tech);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-bottom:12px;max-width:1500px;margin:auto}
+.top h1{font-size:clamp(30px,4vw,46px)}
+.top p{color:var(--mute);margin:8px 0 0;max-width:68ch}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.tools input{font:16px Inter,sans-serif;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:min(280px,100%)}
+.chip{height:36px;padding:0 12px;border-radius:18px;border:1.5px solid var(--cc);background:color-mix(in srgb,var(--cc) 12%,transparent);font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--cc)}
+.chip[aria-pressed=false]{opacity:.4;background:none}
+.zb{display:flex;gap:6px;margin-left:auto}
+.zb button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer}
+.zb button.wide{width:auto;padding:0 14px;font-size:15px}
+</style>
+<header class="band top">
+  <h1>Integration Atlas</h1>
+  <p>Every major integration method, from Calc 1 through vector calculus and beyond, wired to the algebra and trig it depends on. Drag to pan, scroll or pinch to zoom, click a node to trace its connections.</p>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search a method or idea" aria-label="Search">
+    <div id="chips" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+    <div class="zb"><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button><button id="fit" class="wide">Fit</button></div>
+  </div>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0;max-width:1500px;margin:0 auto;border:1px solid var(--line);border-radius:16px;overflow:hidden;height:min(80vh,860px)}
+#map{position:relative;background:var(--ground);touch-action:none;cursor:grab;overflow:hidden}
+#map.drag{cursor:grabbing}
+#map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.node{cursor:pointer}
+.node rect{fill:var(--card);stroke:var(--nc);stroke-width:2}
+.node text{font:500 15px Inter,sans-serif;fill:var(--ink);pointer-events:none}
+.node:hover rect{stroke-width:3.5}
+.node.sel rect{fill:var(--nc)}.node.sel text{fill:var(--bg);font-weight:600}
+.node.match rect{stroke-width:4}
+.edge{fill:none;stroke:var(--line);stroke-width:1.6}
+.edge.hot{stroke:var(--ink);stroke-width:2.6}
+.elab{font:500 13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--ground);stroke-width:5px;display:none;pointer-events:none}
+.elab.hot{display:block}
+.dim{opacity:.13}.off{display:none}
+.hull{stroke:none}
+.htitle{font-family:"Space Grotesk",sans-serif;font-weight:700;pointer-events:none}
+#panel{border-left:1px solid var(--line);background:var(--bg);overflow-y:auto;padding:22px}
+#panel .tag{font-size:13px;font-weight:600;margin:0 0 6px}
+#panel h2{font-size:26px;margin-bottom:10px}
+#panel h3{font-size:16px;margin:18px 0 6px}
+#panel p{margin:0 0 8px}
+.eq{overflow-x:auto;padding:10px 12px;margin:8px 0;background:var(--ground);border-radius:10px;font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.links button{border:1.5px solid var(--cc);background:none;border-radius:8px;padding:6px 10px;font-size:14px;cursor:pointer;min-height:36px;text-align:left}
+.links small{color:var(--mute);display:block;font-size:13px}
+.legend{display:grid;gap:8px;margin-top:12px}
+.legend div{display:flex;gap:10px;align-items:baseline}
+.legend b{width:11px;height:11px;border-radius:50%;flex:none;background:var(--cc);transform:translateY(1px)}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;grid-template-rows:62vh auto;height:auto;margin:0 max(4vw,16px)}#panel{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<div class="wrap">
+  <div id="map" tabindex="0" aria-label="Integration concept map. Use plus, minus and arrow keys to navigate."><svg id="svg"><g id="world"><g id="hulls"></g><g id="edges"></g><g id="elabs"></g><g id="nodes"></g></g></svg></div>
+  <aside id="panel" aria-live="polite"></aside>
+</div>
+
+<style>
+.ref{max-width:1500px;margin:auto}
+.ref h2{font-size:clamp(26px,3vw,36px);margin-bottom:6px}
+.ref>p{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px)}
+ol.steps{margin:0;padding-left:1.4em;display:grid;gap:10px}
+ol.steps b{font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top}
+td button{background:none;border:0;padding:0;font-weight:600;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:var(--cc);text-decoration-thickness:2px;text-underline-offset:3px}
+td.dep{color:var(--mute);font-size:14px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section class="band ref">
+  <h2>Choosing a method</h2>
+  <p>Run this checklist in order on any integrand. The table lists every method in the map with the cue that triggers it and the prerequisites it draws on.</p>
+  <div class="cols">
+    <ol class="steps">
+      <li><b>Simplify first.</b> Expand, divide, split the fraction, or apply a trig identity. Many "hard" integrals are table integrals after algebra.</li>
+      <li><b>Check the table and symmetry.</b> Odd integrand on [−a, a] integrates to 0.</li>
+      <li><b>Look for u-substitution.</b> An inner function whose derivative (up to a constant) is also present.</li>
+      <li><b>Product of unlike types:</b> integration by parts, chosen by LIATE. Repeated parts: tabular method or a reduction formula.</li>
+      <li><b>Powers of sin, cos, tan, sec:</b> trig-integral rules (odd power: peel one off; even: power-reduce).</li>
+      <li><b>√(quadratic):</b> complete the square, then trig substitution.</li>
+      <li><b>Rational function:</b> long division if improper, then partial fractions; irreducible quadratics give arctan.</li>
+      <li><b>Radical ⁿ√(ax+b), or rational in sin and cos:</b> rationalizing substitution or Weierstrass t = tan(x/2).</li>
+      <li><b>No elementary antiderivative:</b> power series, numerical rules, or a named function (Gamma, erf).</li>
+      <li><b>Several variables:</b> choose coordinates matching the region (polar, cylindrical, spherical, Jacobian). For a difficult boundary integral, change dimension with Green, Stokes, or Divergence.</li>
+    </ol>
+    <table class="stack"><thead><tr><th>Method</th><th>Cue</th><th>Built on</th></tr></thead><tbody id="tb"></tbody></table>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
+<script>
+{
+const CL={alg:['Algebra','--alg'],trig:['Trigonometry','--trig'],c1:['Calc 1 foundations','--c1'],tech:['Single-variable techniques','--tech'],app:['Applications','--app'],c3:['Multivariable & vector (Calc 3)','--c3'],adv:['Beyond the core sequence','--adv']};
+const R=String.raw;
+const N=[
+// Algebra
+{id:'fact',l:'Factoring',c:'alg',x:260,y:160,d:'Rewrites polynomials as products so rational integrands split or cancel.',f:R`x^2-a^2=(x-a)(x+a),\quad x^3-a^3=(x-a)(x^2+ax+a^2)`},
+{id:'longdiv',l:'Polynomial long division',c:'alg',x:260,y:260,d:'Required before partial fractions whenever deg(numerator) ≥ deg(denominator).',f:R`\frac{x^3}{x^2+1}=x-\frac{x}{x^2+1}`},
+{id:'csq',l:'Completing the square',c:'alg',x:260,y:360,d:'Converts ax²+bx+c to a(x−h)²+k, exposing an arctan, ln, or trig-substitution form.',f:R`x^2+4x+13=(x+2)^2+9`},
+{id:'sys',l:'Coefficient matching',c:'alg',x:260,y:460,d:'Partial-fraction constants come from matching coefficients (a linear system) or substituting roots (Heaviside cover-up).',f:R`\frac{1}{(x-1)(x+2)}=\frac{A}{x-1}+\frac{B}{x+2},\quad A=\tfrac13,\ B=-\tfrac13`},
+{id:'explog',l:'Exponent & log rules',c:'alg',x:260,y:560,d:'Converts products and powers into forms the table recognizes; governs every ln|u| and eᵘ result.',f:R`\ln(ab)=\ln a+\ln b,\quad a^x=e^{x\ln a}`},
+{id:'rat',l:'Conjugates & rationalizing',c:'alg',x:260,y:660,d:'Multiplying by a conjugate removes radicals from denominators and sets up substitutions.',f:R`\frac{1}{\sqrt{x+1}-\sqrt x}=\sqrt{x+1}+\sqrt x`},
+// Trig
+{id:'unit',l:'Unit circle & triangles',c:'trig',x:260,y:880,d:'Exact values, plus the reference triangle used to convert a trig-substitution result back to x.',f:R`\sin\theta=\tfrac{\text{opp}}{\text{hyp}},\quad\cos\theta=\tfrac{\text{adj}}{\text{hyp}},\quad\tan\theta=\tfrac{\text{opp}}{\text{adj}}`},
+{id:'pyth',l:'Pythagorean identities',c:'trig',x:260,y:980,d:'The three identities that eliminate radicals in trig substitution and convert odd powers in trig integrals.',f:R`\sin^2\theta+\cos^2\theta=1,\quad 1+\tan^2\theta=\sec^2\theta,\quad 1+\cot^2\theta=\csc^2\theta`},
+{id:'dblang',l:'Double-angle & power reduction',c:'trig',x:260,y:1080,d:'Lowers even powers of sine and cosine so they integrate directly.',f:R`\sin^2x=\tfrac{1-\cos2x}{2},\quad\cos^2x=\tfrac{1+\cos2x}{2},\quad\sin2x=2\sin x\cos x`},
+{id:'p2s',l:'Product-to-sum',c:'trig',x:260,y:1180,d:'Turns products of sines and cosines with different frequencies into sums. Source of Fourier orthogonality.',f:R`\sin A\cos B=\tfrac12[\sin(A-B)+\sin(A+B)]`},
+{id:'invtrig',l:'Inverse trig functions',c:'trig',x:260,y:1280,d:'The results of integrating 1/(a²+x²) and 1/√(a²−x²).',f:R`\int\frac{dx}{a^2+x^2}=\tfrac1a\tan^{-1}\tfrac xa+C,\quad\int\frac{dx}{\sqrt{a^2-x^2}}=\sin^{-1}\tfrac xa+C`},
+{id:'hyp',l:'Hyperbolic functions',c:'trig',x:260,y:1380,d:'cosh² − sinh² = 1 gives an alternative substitution for √(x²+a²) and √(x²−a²).',f:R`\cosh^2t-\sinh^2t=1,\quad\int\frac{dx}{\sqrt{x^2+a^2}}=\sinh^{-1}\tfrac xa+C`},
+// Calc 1
+{id:'riemann',l:'Riemann sums & definite integral',c:'c1',x:640,y:300,d:'The definite integral is the limit of Σ f(xᵢ*)Δx. Every application and every numerical rule starts here.',f:R`\int_a^b f(x)\,dx=\lim_{n\to\infty}\sum_{i=1}^n f(x_i^*)\,\Delta x`},
+{id:'deriv',l:'Derivative rules',c:'c1',x:640,y:420,d:'Integration is checked by differentiating. Each derivative rule run backward is an integration method.',f:R`\tfrac{d}{dx}x^n=nx^{n-1},\quad\tfrac{d}{dx}e^x=e^x,\quad\tfrac{d}{dx}\ln x=\tfrac1x`},
+{id:'chain',l:'Chain rule',c:'c1',x:640,y:540,d:'Run in reverse, the chain rule is u-substitution.',f:R`\tfrac{d}{dx}F(g(x))=F'(g(x))\,g'(x)`},
+{id:'product',l:'Product rule',c:'c1',x:640,y:660,d:'Run in reverse, the product rule is integration by parts.',f:R`(uv)'=u'v+uv'`},
+{id:'ftc',l:'Fundamental Theorem of Calculus',c:'c1',x:640,y:780,d:'Links antiderivatives to accumulated area. Its higher-dimensional versions are the line-integral theorem, Green, Stokes, and Divergence.',f:R`\int_a^b F'(x)\,dx=F(b)-F(a),\qquad\tfrac{d}{dx}\int_a^x f(t)\,dt=f(x)`},
+{id:'table',l:'Antiderivative table',c:'c1',x:640,y:900,d:'The basic forms every technique ultimately reduces to.',f:R`\int x^n\,dx=\tfrac{x^{n+1}}{n+1},\ \int\tfrac{dx}{x}=\ln|x|,\ \int e^x dx=e^x,\ \int\sec^2x\,dx=\tan x`},
+// Techniques
+{id:'symm',l:'Symmetry (odd / even)',c:'tech',x:1060,y:200,cue:'Symmetric limits [−a, a]',d:'An odd integrand on [−a, a] integrates to zero; an even one gives twice the half-interval.',f:R`f\text{ odd}:\int_{-a}^a f=0,\qquad f\text{ even}:\int_{-a}^a f=2\int_0^a f`},
+{id:'improper',l:'Improper integrals',c:'tech',x:1380,y:200,cue:'∞ as a limit, or a vertical asymptote inside [a, b]',d:'Replace the bad endpoint with a limit. Decide convergence with the p-test or a comparison.',f:R`\int_1^\infty\frac{dx}{x^p}\ \text{converges iff}\ p>1`},
+{id:'pf',l:'Partial fractions',c:'tech',x:1060,y:330,cue:'Polynomial ÷ factorable polynomial',d:'Split a proper rational function into simple pieces: linear factors give ln terms, irreducible quadratics give ln and arctan terms.',f:R`\frac{P(x)}{(x-a)(x^2+b^2)}=\frac{A}{x-a}+\frac{Bx+C}{x^2+b^2}`,ex:R`\int\frac{dx}{x^2-1}=\tfrac12\ln\left|\frac{x-1}{x+1}\right|+C`},
+{id:'quad',l:'Irreducible quadratic denominators',c:'tech',x:1380,y:330,cue:'1/(ax²+bx+c) with no real roots',d:'Complete the square, then split into an ln part (numerator matches the derivative) and an arctan part.',f:R`\int\frac{dx}{(x+2)^2+9}=\tfrac13\tan^{-1}\frac{x+2}{3}+C`},
+{id:'usub',l:'u-Substitution',c:'tech',x:1060,y:460,cue:'A function and its derivative (up to a constant) both present',d:'Replace an inner function u = g(x) whose derivative also appears in the integrand. Change the limits on a definite integral.',f:R`\int f(g(x))\,g'(x)\,dx=\int f(u)\,du`,ex:R`\int x\cos(x^2)\,dx=\tfrac12\sin(x^2)+C`},
+{id:'ratsub',l:'Rationalizing substitution',c:'tech',x:1380,y:460,cue:'ⁿ√(ax+b) in the integrand',d:'Set u equal to the radical so the integrand becomes a rational function of u.',f:R`u=\sqrt{x+1},\quad x=u^2-1,\quad dx=2u\,du`},
+{id:'parts',l:'Integration by parts',c:'tech',x:1060,y:590,cue:'Product of unlike function types; a lone ln x or tan⁻¹x',d:'Trade one integral for a simpler one. Choose u by LIATE: Log, Inverse trig, Algebraic, Trig, Exponential.',f:R`\int u\,dv=uv-\int v\,du`,ex:R`\int x e^x\,dx=xe^x-e^x+C`},
+{id:'tabular',l:'Tabular & cyclic parts',c:'tech',x:1380,y:590,cue:'xⁿ times eᵃˣ, sin, or cos; eᵃˣ sin bx',d:'Tabular: differentiate the polynomial to zero, integrate the other factor, alternate signs. Cyclic: apply parts twice and solve for the original integral.',f:R`\int e^x\sin x\,dx=\tfrac12e^x(\sin x-\cos x)+C`,ex:R`\int x^2e^x\,dx=e^x(x^2-2x+2)+C`},
+{id:'trigint',l:'Trig integrals (powers)',c:'tech',x:1060,y:720,cue:'sinᵐx cosⁿx, tanᵐx secⁿx, sin mx cos nx',d:'Odd power: save one factor and convert the rest with a Pythagorean identity, then u-sub. Both even: power-reduce.',f:R`\int\sin^3x\,dx=\int(1-\cos^2x)\sin x\,dx`,ex:R`\int\sin^3x\,dx=-\cos x+\tfrac13\cos^3x+C`},
+{id:'reduct',l:'Reduction formulas',c:'tech',x:1380,y:720,cue:'Large integer powers: sinⁿx, secⁿx, xⁿeˣ, (ln x)ⁿ',d:'Recursive formulas, derived by parts, that lower a power each step.',f:R`\int\sin^nx\,dx=-\frac{\sin^{n-1}x\cos x}{n}+\frac{n-1}{n}\int\sin^{n-2}x\,dx`},
+{id:'trigsub',l:'Trig substitution',c:'tech',x:1060,y:850,cue:'√(a²−x²): x = a sin θ;  √(a²+x²): x = a tan θ;  √(x²−a²): x = a sec θ',d:'Substitute so a Pythagorean identity removes the radical, integrate in θ, then return to x with a reference triangle.',f:R`\sqrt{a^2-x^2}\ \xrightarrow{\,x=a\sin\theta\,}\ a\cos\theta`,ex:R`\int\frac{dx}{x^2\sqrt{4-x^2}}=-\frac{\sqrt{4-x^2}}{4x}+C`},
+{id:'weier',l:'Weierstrass t = tan(x/2)',c:'tech',x:1380,y:850,cue:'Rational in sin x and cos x, nothing simpler works',d:'Converts any rational function of sin x and cos x into a rational function of t. A last resort that always succeeds.',f:R`\sin x=\frac{2t}{1+t^2},\quad\cos x=\frac{1-t^2}{1+t^2},\quad dx=\frac{2\,dt}{1+t^2}`},
+{id:'numer',l:'Numerical: trapezoid, Simpson',c:'tech',x:1060,y:980,cue:'No closed form (e^{−x²}, sin x / x) or tabulated data',d:'Approximate the Riemann sum with midpoint, trapezoid, or Simpson rules, and bound the error.',f:R`S_n=\tfrac{\Delta x}{3}[f_0+4f_1+2f_2+\cdots+4f_{n-1}+f_n],\quad|E_S|\le\frac{K(b-a)^5}{180n^4}`},
+{id:'series',l:'Power series term-by-term',c:'tech',x:1380,y:980,cue:'Non-elementary integrand with a known Taylor series',d:'Expand the integrand as a series and integrate each term inside the radius of convergence.',f:R`\int e^{-x^2}dx=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{n!\,(2n+1)}+C`},
+// Applications
+{id:'area',l:'Area between curves',c:'app',x:1800,y:160,d:'Integrate top minus bottom, or right minus left when slicing horizontally.',f:R`A=\int_a^b[f(x)-g(x)]\,dx`},
+{id:'vol',l:'Volumes: disk, washer, shell',c:'app',x:1800,y:260,d:'Slice perpendicular to the axis (disk, washer) or wrap cylindrical shells parallel to it.',f:R`V=\pi\int_a^b(R^2-r^2)\,dx,\qquad V=2\pi\int_a^b x\,f(x)\,dx`},
+{id:'arclen',l:'Arc length',c:'app',x:1800,y:360,d:'Length of a curve. The radicand often forces trig substitution or a numerical rule.',f:R`L=\int_a^b\sqrt{1+[f'(x)]^2}\,dx`},
+{id:'surfrev',l:'Surface area of revolution',c:'app',x:1800,y:460,d:'Circumference times the arc-length element.',f:R`S=2\pi\int_a^b f(x)\sqrt{1+[f'(x)]^2}\,dx`},
+{id:'work',l:'Work, pressure, center of mass',c:'app',x:1800,y:560,d:'Physical quantities as accumulated force or moment over a distance or region.',f:R`W=\int_a^b F(x)\,dx,\qquad\bar x=\frac{\int x\,dm}{\int dm}`},
+{id:'avg',l:'Average value',c:'app',x:1800,y:660,d:'Mean of a function over an interval; in 2D, divide by the area of the region.',f:R`f_{\text{avg}}=\frac{1}{b-a}\int_a^b f(x)\,dx`},
+// Beyond
+{id:'leib',l:'Differentiation under the integral',c:'adv',x:2250,y:160,cue:'Integrals such as ∫₀^∞ sin x / x dx',d:'Leibniz rule ("Feynman trick"): insert a parameter, differentiate with respect to it, integrate the simpler result.',f:R`\frac{d}{dt}\int_a^b f(x,t)\,dx=\int_a^b\frac{\partial f}{\partial t}\,dx`,ex:R`\int_0^\infty\frac{\sin x}{x}\,dx=\frac{\pi}{2}`},
+{id:'laplace',l:'Laplace transform',c:'adv',x:2250,y:260,cue:'Linear ODEs, circuits, step inputs',d:'An improper integral that turns linear ODEs into algebra. Inversion relies on partial fractions.',f:R`\mathcal{L}\{f\}(s)=\int_0^\infty e^{-st}f(t)\,dt`},
+{id:'fourier',l:'Fourier series & transform',c:'adv',x:2250,y:360,cue:'Periodic signals, frequency content',d:'Project a signal onto sines and cosines. Orthogonality follows from product-to-sum identities.',f:R`a_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos nx\,dx`},
+{id:'gamma',l:'Gamma & Beta functions',c:'adv',x:2250,y:460,cue:'xᵃe^{−x} on [0, ∞); sinᵐ cosⁿ on [0, π/2]',d:'Named improper integrals that evaluate entire families of integrals.',f:R`\Gamma(z)=\int_0^\infty t^{z-1}e^{-t}\,dt,\quad\Gamma(n+1)=n!,\quad\Gamma(\tfrac12)=\sqrt\pi`},
+{id:'residue',l:'Contour integration (residues)',c:'adv',x:2250,y:560,cue:'Rational or trig integrals over (−∞, ∞) or [0, 2π]',d:'Complex analysis: a real integral becomes 2πi times the sum of residues at the enclosed poles.',f:R`\oint_C f(z)\,dz=2\pi i\sum_k\operatorname{Res}(f,z_k)`},
+{id:'monte',l:'Monte Carlo integration',c:'adv',x:2250,y:660,cue:'High-dimensional integrals',d:'Average f at random sample points and multiply by the volume. Error falls as 1/√N regardless of dimension.',f:R`\int_V f\approx\frac{V}{N}\sum_{i=1}^N f(\mathbf x_i)`},
+// Calc 3
+{id:'param',l:'Parametric curves & ds',c:'c3',x:1100,y:1180,d:'A curve r(t) and its arc-length element: the bridge from Calc 2 arc length to line integrals.',f:R`ds=|\mathbf r'(t)|\,dt=\sqrt{x'(t)^2+y'(t)^2+z'(t)^2}\,dt`},
+{id:'vec',l:'Vectors: dot & cross product',c:'c3',x:1420,y:1180,d:'The dot product projects a field onto a path; the cross product gives surface normals and area elements.',f:R`\mathbf F\cdot d\mathbf r,\qquad|\mathbf r_u\times\mathbf r_v|\,du\,dv`},
+{id:'lineS',l:'Line integral ∫ f ds',c:'c3',x:1740,y:1180,cue:'Mass of a wire; ∫_C f ds',d:'Integrate a scalar along a curve: parametrize, replace ds with |r′(t)| dt, then apply single-variable techniques.',f:R`\int_C f\,ds=\int_a^b f(\mathbf r(t))\,|\mathbf r'(t)|\,dt`,ex:R`\int_C y^3ds,\ x=t^3,\ y=t:\ \int_0^2 t^3\sqrt{9t^4+1}\,dt=\frac{145^{3/2}-1}{54}\approx32.3`},
+{id:'lineV',l:'Line integral ∫ F·dr',c:'c3',x:2060,y:1180,cue:'Work or circulation along a path',d:'Work done by a vector field along a path.',f:R`\int_C\mathbf F\cdot d\mathbf r=\int_a^b\mathbf F(\mathbf r(t))\cdot\mathbf r'(t)\,dt`},
+{id:'ftcline',l:'Fund. theorem for line integrals',c:'c3',x:2370,y:1180,cue:'F = ∇f; check ∂P/∂y = ∂Q/∂x',d:'For a conservative field the integral depends only on the endpoints; around any closed curve it is zero.',f:R`\int_C\nabla f\cdot d\mathbf r=f(\mathbf r(b))-f(\mathbf r(a))`},
+{id:'dbl',l:'Double integrals (Fubini)',c:'c3',x:1100,y:1310,cue:'f(x, y) over a 2D region',d:'Integrate over a region as iterated single integrals. Type I: y between two curves; Type II: x between two curves.',f:R`\iint_R f\,dA=\int_a^b\!\int_{g_1(x)}^{g_2(x)}f(x,y)\,dy\,dx`},
+{id:'order',l:'Reversing order of integration',c:'c3',x:1420,y:1310,cue:'Inner integral like ∫e^{x²}dx or ∫sin(y²)dy',d:'Sketch the region and swap the order when the inner integral has no elementary antiderivative.',f:R`\int_0^1\!\int_y^1 e^{x^2}dx\,dy=\int_0^1\!\int_0^x e^{x^2}dy\,dx=\frac{e-1}{2}`},
+{id:'polar',l:'Polar double integrals',c:'c3',x:1740,y:1310,cue:'Disks, annuli, x² + y²',d:'Use for circular regions and x²+y² terms. The area element carries an extra factor of r.',f:R`dA=r\,dr\,d\theta`,ex:R`\int_{-\infty}^{\infty}e^{-x^2}dx=\sqrt\pi\ \ \text{(square it, convert to polar)}`},
+{id:'green',l:"Green's theorem",c:'c3',x:2060,y:1310,cue:'Closed curve in the plane, positively oriented',d:'Converts a closed line integral in the plane into a double integral over the enclosed region.',f:R`\oint_C P\,dx+Q\,dy=\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dA`},
+{id:'stokes',l:"Stokes' theorem",c:'c3',x:2370,y:1310,cue:'Hard 3D line integral, or flux of a curl',d:'Circulation around a boundary curve equals the flux of the curl through any surface it bounds.',f:R`\oint_C\mathbf F\cdot d\mathbf r=\iint_S(\nabla\times\mathbf F)\cdot d\mathbf S`},
+{id:'triple',l:'Triple integrals',c:'c3',x:1100,y:1440,cue:'f(x, y, z) over a solid',d:'Integrate over a solid; volume is ∭1 dV. Set limits from the projection onto a coordinate plane.',f:R`\iiint_E f\,dV=\iint_D\int_{u_1(x,y)}^{u_2(x,y)}f\,dz\,dA`},
+{id:'cylsph',l:'Cylindrical & spherical',c:'c3',x:1420,y:1440,cue:'Cylinders, cones, spheres',d:'Cylindrical for symmetry about an axis; spherical for spheres and cones.',f:R`dV=r\,dz\,dr\,d\theta,\qquad dV=\rho^2\sin\phi\,d\rho\,d\phi\,d\theta`},
+{id:'jac',l:'Change of variables (Jacobian)',c:'c3',x:1740,y:1440,cue:'Region bounded by lines like x+y=c, x−y=c',d:'General multivariable substitution. Polar, cylindrical, and spherical are special cases; u-substitution is the 1D version.',f:R`dA=\left|\frac{\partial(x,y)}{\partial(u,v)}\right|du\,dv`},
+{id:'surf',l:'Surface integrals',c:'c3',x:2060,y:1440,cue:'Flux through a surface; ∬_S',d:'Integrate over a parametrized surface r(u, v). Flux uses the normal vector r_u × r_v.',f:R`\iint_S\mathbf F\cdot d\mathbf S=\iint_D\mathbf F\cdot(\mathbf r_u\times\mathbf r_v)\,dA`},
+{id:'div',l:'Divergence theorem',c:'c3',x:2370,y:1440,cue:'Flux through a closed surface',d:'Outward flux through a closed surface equals the volume integral of the divergence.',f:R`\iint_S\mathbf F\cdot d\mathbf S=\iiint_E\nabla\cdot\mathbf F\,dV`}
+];
+const E=[['fact','pf','factor the denominator'],['longdiv','pf','make it proper first'],['sys','pf','solve for A, B, C'],['csq','quad','vertex form'],['csq','trigsub','reach a² ± u²'],['explog','table','ln|x| and eˣ forms'],['explog','parts','∫ln x dx'],['rat','ratsub','clear radicals'],
+['unit','trigsub','triangle back-substitution'],['pyth','trigsub','eliminate the root'],['pyth','trigint','convert odd powers'],['dblang','trigint','power reduction'],['p2s','trigint','sin mx cos nx'],['p2s','fourier','orthogonality'],['invtrig','quad','tan⁻¹ result'],['invtrig','trigsub','sin⁻¹ result'],['hyp','trigsub','hyperbolic alternative'],['unit','polar','x = r cos θ'],['dblang','weier','half-angle'],
+['riemann','ftc','evaluated by'],['deriv','ftc','antiderivative'],['deriv','chain',''],['deriv','product',''],['chain','usub','run backward'],['product','parts','run backward'],['ftc','table','basic forms'],['table','usub','target form'],['ftc','improper','limit of'],['riemann','numer','finite sum'],['riemann','dbl','2D Riemann sum'],['ftc','ftcline','generalizes'],['ftc','area','net area'],
+['usub','trigsub','inverse substitution'],['usub','jac','1D Jacobian'],['usub','weier','special case'],['usub','ratsub','special case'],['usub','trigint','after the identity'],['parts','tabular','repeated'],['parts','reduct','derives'],['trigint','reduct','high powers'],['trigsub','trigint','leaves a trig integral'],['pf','quad','quadratic factors'],['pf','laplace','inverse transform'],['pf','residue','poles'],['weier','pf','becomes rational'],['ratsub','pf','becomes rational'],['symm','fourier','odd/even coefficients'],['improper','gamma','defines'],['improper','laplace','defines'],['improper','residue','evaluates'],['leib','improper','evaluates'],['series','numer','approximation'],['numer','monte','random sampling'],['parts','laplace','transform of f′'],
+['area','dbl','A = ∬ dA'],['vol','dbl','V = ∬ f dA'],['vol','triple','V = ∭ dV'],['arclen','param','ds'],['arclen','trigsub','√(1 + f′²)'],['arclen','numer','often numerical'],['surfrev','surf','special case'],['work','lineV','W = ∫ F·dr'],['avg','dbl','2D average'],
+['param','lineS','supplies ds'],['vec','lineV','dot product'],['vec','surf','normal vector'],['lineS','lineV',''],['lineV','ftcline','conservative case'],['lineV','green','closed curve'],['dbl','green','region side'],['dbl','order',''],['dbl','polar',''],['dbl','triple',''],['triple','cylsph',''],['polar','cylsph',''],['polar','jac','special case'],['cylsph','jac','special case'],['green','stokes','3D version'],['green','div','flux form'],['surf','stokes',''],['surf','div',''],['triple','div','volume side'],['polar','gamma','Gaussian integral'],['lineS','usub','u = 9t⁴ + 1'],['triple','monte','high dimensions']];
+
+const W=2580,H=1540,ns='http://www.w3.org/2000/svg';
+const byId={};N.forEach(n=>{n.w=n.l.length*7.9+34;n.h=42;byId[n.id]=n;n.nb=[]});
+E.forEach((e,i)=>{byId[e[0]].nb.push([e[1],e[2],i]);byId[e[1]].nb.push([e[0],e[2],i])});
+const $=s=>document.getElementById(s),mk=(t,a)=>{const el=document.createElementNS(ns,t);for(const k in a)el.setAttribute(k,a[k]);return el};
+const cv=c=>`var(${CL[c][1]})`;
+
+// hulls
+const hT={};
+for(const c in CL){const ms=N.filter(n=>n.c===c);const x0=Math.min(...ms.map(n=>n.x-n.w/2))-30,x1=Math.max(...ms.map(n=>n.x+n.w/2))+30,y0=Math.min(...ms.map(n=>n.y-21))-66,y1=Math.max(...ms.map(n=>n.y+21))+30;
+ const g=mk('g',{'data-c':c});g.append(mk('rect',{class:'hull',x:x0,y:y0,width:x1-x0,height:y1-y0,rx:26,style:`fill:color-mix(in srgb,${cv(c)} 9%,transparent)`}));
+ const t=mk('text',{class:'htitle',x:x0+22,y:y0+40,style:`fill:${cv(c)}`});t.textContent=CL[c][0];g.append(t);hT[c]=t;$('hulls').append(g)}
+// edges
+const EP=E.map((e,i)=>{const a=byId[e[0]],b=byId[e[1]],dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1,o=Math.min(60,L*.12),cx=(a.x+b.x)/2-dy/L*o,cy=(a.y+b.y)/2+dx/L*o;
+ const p=mk('path',{class:'edge',d:`M${a.x},${a.y} Q${cx},${cy} ${b.x},${b.y}`});$('edges').append(p);
+ const t=mk('text',{class:'elab',x:(a.x+b.x)/4+cx/2,y:(a.y+b.y)/4+cy/2+4,'text-anchor':'middle'});t.textContent=e[2];$('elabs').append(t);return{p,t}});
+// nodes
+N.forEach(n=>{const g=mk('g',{class:'node',tabindex:0,role:'button','aria-label':n.l,'data-id':n.id,style:`--nc:${cv(n.c)}`});
+ g.append(mk('rect',{x:n.x-n.w/2,y:n.y-n.h/2,width:n.w,height:n.h,rx:12}));const t=mk('text',{x:n.x,y:n.y+5,'text-anchor':'middle'});t.textContent=n.l;g.append(t);
+ g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();select(n.id,true)}});n.g=g;$('nodes').append(g)});
+
+// view
+const map=$('map'),world=$('world');let k=1,tx=0,ty=0;
+const apply=()=>{world.setAttribute('transform',`translate(${tx},${ty}) scale(${k})`);const fs=Math.min(74,Math.max(24,15/k));for(const c in hT)hT[c].style.fontSize=fs+'px'};
+const zoomAt=(px,py,f)=>{const k2=Math.min(3,Math.max(.1,k*f));tx=px-(px-tx)*(k2/k);ty=py-(py-ty)*(k2/k);k=k2;apply()};
+const fit=()=>{const r=map.getBoundingClientRect();k=Math.min(r.width/W,r.height/H)*.96;tx=(r.width-W*k)/2;ty=(r.height-H*k)/2;apply()};
+const center=(n,k2)=>{const r=map.getBoundingClientRect();k=k2||Math.max(k,.9);tx=r.width/2-n.x*k;ty=r.height/2-n.y*k;apply()};
+map.addEventListener('wheel',ev=>{ev.preventDefault();const r=map.getBoundingClientRect();zoomAt(ev.clientX-r.left,ev.clientY-r.top,Math.exp(-ev.deltaY*.0015))},{passive:false});
+const P=new Map();let moved=0,downNode=null,pinch=null;
+map.addEventListener('pointerdown',ev=>{P.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});moved=0;downNode=ev.target.closest('.node');map.setPointerCapture(ev.pointerId);map.classList.add('drag');
+ if(P.size===2){const [a,b]=[...P.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y)}});
+map.addEventListener('pointermove',ev=>{if(!P.has(ev.pointerId))return;const pr=P.get(ev.pointerId),dx=ev.clientX-pr.x,dy=ev.clientY-pr.y;
+ if(P.size===1){tx+=dx;ty+=dy;moved+=Math.abs(dx)+Math.abs(dy);apply()}
+ P.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
+ if(P.size===2){const [a,b]=[...P.values()],d=Math.hypot(a.x-b.x,a.y-b.y),r=map.getBoundingClientRect();if(pinch)zoomAt((a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top,d/pinch);pinch=d;moved=99}});
+const up=ev=>{if(!P.has(ev.pointerId))return;P.delete(ev.pointerId);if(P.size<2)pinch=null;if(!P.size){map.classList.remove('drag');if(moved<5){downNode?select(downNode.dataset.id):select(null)}}};
+map.addEventListener('pointerup',up);map.addEventListener('pointercancel',up);
+map.addEventListener('keydown',ev=>{const s=60,r=map.getBoundingClientRect();const a={'+':()=>zoomAt(r.width/2,r.height/2,1.25),'=':()=>zoomAt(r.width/2,r.height/2,1.25),'-':()=>zoomAt(r.width/2,r.height/2,.8),'0':fit,ArrowLeft:()=>{tx+=s;apply()},ArrowRight:()=>{tx-=s;apply()},ArrowUp:()=>{ty+=s;apply()},ArrowDown:()=>{ty-=s;apply()},Escape:()=>select(null)}[ev.key];if(a){ev.preventDefault();a()}});
+$('zi').onclick=()=>{const r=map.getBoundingClientRect();zoomAt(r.width/2,r.height/2,1.3)};
+$('zo').onclick=()=>{const r=map.getBoundingClientRect();zoomAt(r.width/2,r.height/2,1/1.3)};
+$('fit').onclick=fit;
+
+// selection + panel
+let sel=null;
+const tex=(el,s)=>{try{if(window.katex)katex.render(s,el,{throwOnError:false,displayMode:true});else el.textContent=s}catch(e){el.textContent=s}};
+const panelHome=()=>{const p=$('panel');p.innerHTML=`<h2>How to read the map</h2><p>${N.length} concepts and ${E.length} connections. Each colour is a topic family; a line means one idea is used to build or evaluate the other.</p><p>Click any node to see its formula, the cue that tells you to use it, a worked example where useful, and everything it connects to.</p><div class="legend">${Object.keys(CL).map(c=>`<div style="--cc:${cv(c)}"><b></b><span><strong>${CL[c][0]}</strong> · ${N.filter(n=>n.c===c).length} nodes</span></div>`).join('')}</div><h3>Try</h3><div class="links">${['lineS','trigsub','parts','green'].map(id=>`<button data-go="${id}" style="--cc:${cv(byId[id].c)}">${byId[id].l}</button>`).join('')}</div>`};
+function select(id,go){sel=id;const set=new Set(id?[id,...byId[id].nb.map(x=>x[0])]:[]),es=new Set(id?byId[id].nb.map(x=>x[2]):[]);
+ N.forEach(n=>{n.g.classList.toggle('sel',n.id===id);n.g.classList.toggle('dim',!!id&&!set.has(n.id));n.g.classList.remove('match')});
+ EP.forEach((e,i)=>{e.p.classList.toggle('hot',es.has(i));e.p.classList.toggle('dim',!!id&&!es.has(i));e.t.classList.toggle('hot',es.has(i))});
+ if(!id){panelHome();return}
+ const n=byId[id],p=$('panel');
+ p.innerHTML=`<p class="tag" style="color:${cv(n.c)}">${CL[n.c][0]}</p><h2>${n.l}</h2><p>${n.d}</p>${n.cue?`<h3>Use when</h3><p>${n.cue}</p>`:''}<h3>Key formula</h3><div class="eq" id="ef"></div>${n.ex?`<h3>Example</h3><div class="eq" id="ee"></div>`:''}<h3>Connects to</h3><div class="links">${n.nb.map(([o,lab])=>`<button data-go="${o}" style="--cc:${cv(byId[o].c)}">${byId[o].l}${lab?`<small>${lab}</small>`:''}</button>`).join('')}</div>`;
+ tex($('ef'),n.f);if(n.ex)tex($('ee'),n.ex);p.scrollTop=0;if(go)center(n)}
+$('panel').addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)select(b.dataset.go,true)});
+
+// search
+$('q').addEventListener('input',ev=>{const q=ev.target.value.trim().toLowerCase();if(sel)select(null);
+ N.forEach(n=>{const m=q&&(n.l+' '+n.d+' '+(n.cue||'')).toLowerCase().includes(q);n.g.classList.toggle('match',!!m);n.g.classList.toggle('dim',!!q&&!m)});
+ EP.forEach(e=>e.p.classList.toggle('dim',!!q))});
+$('q').addEventListener('keydown',ev=>{if(ev.key==='Enter'){const m=N.find(n=>n.g.classList.contains('match'));if(m){$('q').value='';select(m.id,true)}}});
+
+// cluster chips
+const off=new Set();
+$('chips').innerHTML=Object.keys(CL).map(c=>`<button class="chip" aria-pressed="true" data-c="${c}" style="--cc:${cv(c)}">${CL[c][0].replace(' (Calc 3)','')}</button>`).join('');
+$('chips').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;const c=b.dataset.c;off.has(c)?off.delete(c):off.add(c);b.setAttribute('aria-pressed',!off.has(c));
+ N.forEach(n=>n.g.classList.toggle('off',off.has(n.c)));document.querySelectorAll('#hulls g').forEach(g=>g.classList.toggle('off',off.has(g.dataset.c)));
+ E.forEach((e,i)=>{const h=off.has(byId[e[0]].c)||off.has(byId[e[1]].c);EP[i].p.classList.toggle('off',h);EP[i].t.classList.toggle('off',h)})});
+
+// reference table
+const base=new Set(['alg','trig','c1']);
+$('tb').innerHTML=N.filter(n=>n.cue).map(n=>`<tr><td><button data-go="${n.id}" style="--cc:${cv(n.c)}">${n.l}</button></td><td>${n.cue}</td><td class="dep">${n.nb.filter(x=>base.has(byId[x[0]].c)||byId[x[0]].c==='tech'&&n.c!=='tech').map(x=>byId[x[0]].l).join(', ')||'–'}</td></tr>`).join('');
+$('tb').addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b){map.scrollIntoView({behavior:'smooth',block:'center'});select(b.dataset.go,true)}});
+
+panelHome();fit();
+const ro=new ResizeObserver(()=>{if(!sel)fit()});ro.observe(map);
+}
+</script>
+</body>
+</html>
